@@ -4,6 +4,7 @@ python run-experiments.py --model_name="tulu-rlvr" --model_path="allenai/Llama-3
 
 python run-experiments.py --model_name="tulu-rlvr" --model_path="allenai/Llama-3.1-Tulu-3-8B" --task="politeness" --task_version="mc" --framing="first" --batch_size=64
 
+python run-experiments.py --model_name="tulu-rlvr" --model_path="allenai/Llama-3.1-Tulu-3-8B" --task="politeness" --task_version="mc" --framing="third" --batch_size=64 --literal_semantics=True
 
 
 allenai/Llama-3.1-Tulu-3-8B-SFT

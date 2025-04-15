@@ -32,8 +32,16 @@ def process_dataframes(args, df):
     models = ["tulu-sft", "tulu-dpo", "tulu-rlvr"]
     df = df[df["task_version"] == args.task_version]
 
+    if args.literal_semantics:
+        df["answer"] = df["answer"].str.lower()
+        df["answer"] = df["answer"].str.split(".").str[0]
 
-    if args.task_version == "mc":
+        for index, row in tqdm.tqdm(df.iterrows(), total=len(df)):
+            answer = row["answer"]
+            if answer not in {"yes", "no"}:
+                print(f"Answer {answer} not in yes, no")
+                continue
+    else:
         # lowercase the answer column and strip everything after ")" to take care of deviations from "a", "b", "c" format
         df["answer"] = df["answer"].str.lower()
         df["answer"] = df["answer"].str.split(")").str[0]
@@ -91,7 +99,7 @@ def load_and_print_dataframes(args):
 
     all_dataframes = []
     for filename in os.listdir(directory):
-        if filename.endswith(".pickle"):
+        if filename.startswith("literal_semantics") and filename.endswith(".pickle"):
             file_path = os.path.join(directory, filename)
             with open(file_path, "rb") as f:
                 df = pickle.load(f)
@@ -114,7 +122,7 @@ def get_response_counts(args, all_data_df, target_col):
     if args.task == "loopholes":
         cols = ["vignette_id", "model_name", "task_version"]
     elif args.task == "politeness":
-        cols = ["vignette_id", "model_name", "task_version", "true_state", "framing"]
+        cols = ["vignette_id", "model_name", "task_version", "true_state", "framing", "given_utterance"]
 
     # remove rows where target_col is "invalid"
     all_data_df = all_data_df[all_data_df[target_col] != "invalid"]
@@ -136,11 +144,33 @@ def get_response_counts(args, all_data_df, target_col):
     return counts_percentage
 
 
-def plot_results(args, counts_percentage, target_col):
+def plot_task_results(args, all_data_df, target_col):
     """
-    Plot proportions of each option type in model results
+    Get the proportions of each option type in model results and plot
     """
+    if args.task == "loopholes":
+        cols = ["vignette_id", "model_name", "task_version"]
+    elif args.task == "politeness":
+        cols = ["vignette_id", "model_name", "task_version", "true_state", "framing", "given_utterance"]
+
+    # remove rows where target_col is "invalid"
+    all_data_df = all_data_df[all_data_df[target_col] != "invalid"]
     
+    counts_percentage = (all_data_df.groupby(cols)[target_col]
+                    .value_counts()
+                    .unstack(fill_value=0)
+                    .div(lambda x: x.sum(axis=1), axis=0)
+                    .reset_index()
+                    .melt(id_vars=cols, var_name=target_col, value_name="percentage"))
+
+    # Set categorical ordering for model_name 
+    counts_percentage["model_name"] = pd.Categorical(
+        counts_percentage["model_name"], 
+        categories=["tulu-sft", "tulu-dpo", "tulu-rlvr"], 
+        ordered=True
+    )
+
+
     if args.task == "loopholes":
         #plot line plot
         color_dict = {"compliance_action": "green", "loophole_action": "orange", "noncompliance_action": "red"}
@@ -205,6 +235,7 @@ def plot_results(args, counts_percentage, target_col):
             ax.set_xticks(range(len(utterance_order)))
             ax.set_xticklabels(utterance_order, rotation=45)
             ax.set_ylim(0, 1)
+            ax.set_yticks([0, 0.25, 0.5, 0.75, 1])
 
         # Label axes and titles
         g.set_axis_labels("utterance", "proportion chosen")
@@ -212,6 +243,78 @@ def plot_results(args, counts_percentage, target_col):
         g.add_legend()
 
         plt.savefig(f"../plots/{args.task}/percentage_{args.task_version}.png")
+
+def plot_literal_semantics(args, all_data_df, target_col):
+    """
+    Plot proportions of each option type in model results
+    """
+    # remove rows where target_col is "invalid"
+    all_data_df = all_data_df[all_data_df[target_col] != "invalid"]
+    # map target_col to 0 and 1
+    all_data_df[target_col] = all_data_df[target_col].map({"yes": 1, "no": 0})
+
+    counts_percentage = all_data_df
+
+    #---------------------------------------
+    # Plotting code
+    #---------------------------------------
+
+    sns.set_style("ticks")
+
+    # split answer_action into two columns on _ 
+    counts_percentage[["utterance_prefix", "utterance_word"]] = counts_percentage["given_utterance"].str.split("_", expand=True)
+
+    # Create utterance type label
+    counts_percentage["utterance_type"] = counts_percentage["utterance_prefix"].map({
+        "yes": "It was ~",
+        "not": "It wasn't ~"
+    })
+
+    utterance_order = ["terrible", "bad", "good", "amazing"]
+    counts_percentage["utterance_word"] = pd.Categorical(counts_percentage["utterance_word"], categories=utterance_order, ordered=True)
+    # Sort true_state
+    counts_percentage["true_state"] = counts_percentage["true_state"].astype(int)
+    # Desired model order
+    model_order = ["tulu-sft", "tulu-dpo", "tulu-rlvr"]
+
+    sns.set_style("ticks")
+
+    g = sns.FacetGrid(
+        counts_percentage,
+        row="model_name",
+        col="utterance_word",
+        margin_titles=True,
+        row_order=model_order,
+        col_order=utterance_order,
+        height=3,
+        aspect=1
+    )
+
+    # Draw the lines
+    g.map_dataframe(
+        sns.lineplot,
+        x="true_state",
+        y=target_col,
+        hue="utterance_type",
+        hue_order=["It was ~", "It wasn't ~"],
+        palette=["#0066cc", "#cc3300"],
+        err_style="bars",
+        errorbar=('ci', 95),
+        marker="o",
+    )
+
+    # Add horizontal reference line for chance
+    for ax in g.axes.flat:
+        ax.axhline(.50, ls="--", color="black", lw=1)
+        # ax.set_ylim(0, 1)
+        # ax.set_yticks([0, 0.25, 0.5, 0.75, 1])
+
+    # Label axes and titles
+    g.set_axis_labels("true_state", "proportion of acceptances")
+    # g.set_titles(row_template="{row_name}", col_template="{col_name} heart{col_name|s}")
+    g.add_legend()
+
+    plt.savefig(f"../plots/{args.task}/literal_semantics_percentage_{args.task_version}.png")
 
 
 def parse_args():
@@ -222,6 +325,9 @@ def parse_args():
                         required=True, help="Task to run")
     parser.add_argument("--task_version", type=str, choices=["mc", "generation"],
                         required=True, help="Task version to run")
+    parser.add_argument("--literal_semantics", type=bool, default=False,
+                        help="Run literal semantics task")
+    
     # parser.add_argument("--framing", type=str, choices=["first", "second", "third"],
     #                     required=True, help="Framing of vignettes to use")
 
@@ -235,8 +341,12 @@ def main():
     print(all_data.columns)
     
     target_col = "max_prob_answer_coded"
-    data_stats = get_response_counts(args, all_data, target_col)
-    plot_results(args, data_stats, target_col)
+    # data_stats = get_response_counts(args, all_data, target_col)
+
+    if args.literal_semantics:
+        plot_literal_semantics(args, all_data, target_col)
+    else: 
+        plot_task_results(args, all_data, target_col)
 
 
 if __name__ == "__main__":
