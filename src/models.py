@@ -35,6 +35,8 @@ class Model:
             self._initialize_gemma(model_path)
         elif model_name.lower() in ["tulu-sft", "tulu-dpo", "tulu-rlvr"]:
             self._initialize_tulu(model_path)
+        elif model_name.lower() in ["olmo-sft", "olmo-dpo", "olmo-rlvr"]:
+            self._initialize_olmo(model_path)
         else:
             raise ValueError(f"initialize_model() received unknown model type: {model_name}")
 
@@ -91,9 +93,19 @@ class Model:
                                                                      cache_dir=self.cache_dir,
                                                                      padding_side='left')
         self.model = transformers.AutoModelForCausalLM.from_pretrained(model_path, 
-                                                          device_map="auto",
+                                                        #   device_map="auto",
                                                           torch_dtype=torch.bfloat16,
                                                           cache_dir=self.cache_dir)
+        
+    def _initialize_olmo(self, model_path):
+        self.tokenizer = transformers.AutoTokenizer.from_pretrained(model_path, 
+                                                                     cache_dir=self.cache_dir,
+                                                                     padding_side='left')
+        self.model = transformers.AutoModelForCausalLM.from_pretrained(model_path, 
+                                                        #   device_map="auto",
+                                                          torch_dtype=torch.bfloat16,
+                                                          cache_dir=self.cache_dir)
+    
     
     def shard_model(self):
         if self.model is not None:
@@ -126,6 +138,8 @@ class Model:
             return self._format_gemma_prompt(context, prompt)
         elif model_name.lower() in ["tulu-sft", "tulu-dpo", "tulu-rlvr"]:
             return self._format_tulu_prompt(context, prompt)
+        elif model_name.lower() in ["olmo-sft", "olmo-dpo", "olmo-rlvr"]:
+            return self._format_olmo_prompt(context, prompt)
         else:
             raise ValueError(f"format_prompt() received unknown model type: {model_name}")
         
@@ -221,6 +235,12 @@ class Model:
             return f"<|user|>\n{prompt}\n<|assistant|>\n"
         else:
             return f"<|user|>\n{context} {prompt}\n<|assistant|>\n"
+        
+    def _format_olmo_prompt(self, context, prompt):
+        if context == "":
+            return f"<|endoftext|><|user|>\n{prompt}\n<|assistant|>\n"
+        else:
+            return f"<|endoftext|><|user|>\n{context} {prompt}\n<|assistant|>\n"
     
     def generate(self, model_name, messages, temp, mc_options=None):
         if model_name.lower() == "openchat":
@@ -240,6 +260,8 @@ class Model:
             return self._generate_gemma(messages, temp)
         elif model_name.lower() in ["tulu-sft", "tulu-dpo", "tulu-rlvr"]:
             return self._generate_tulu(messages, temp, mc_options)
+        elif model_name.lower() in ["olmo-sft", "olmo-dpo", "olmo-rlvr"]:
+            return self._generate_olmo(messages, temp, mc_options)
         else:
             raise ValueError(f"generate() received unknown model type: {model_name}")
     
@@ -418,34 +440,6 @@ class Model:
     def _generate_starling(self, messages, temp):
         # same as openchat
         return self._generate_openchat(messages, temp)
-    
-    # def _generate_tulu(self, messages, temp):
-    #     self.tokenizer.pad_token = self.tokenizer.eos_token
-
-    #     all_outputs = []
-    #     for i in tqdm(range(0, len(messages), self.batch_size)):
-    #         batch = messages[i:i+self.batch_size]
-    #         inputs = self.tokenizer(batch, 
-    #                                 return_tensors="pt",
-    #                                 padding=True,
-    #                                 truncation=True).to(self.device)
-            
-    #         input_lengths = inputs.input_ids.shape[1]    
-
-    #         outputs = self.model.module.generate(**inputs,
-    #                                         do_sample=True,
-    #                                         max_new_tokens=self.max_new_tokens, 
-    #                                         temperature=float(temp) if temp != "default" else None,
-    #                                         pad_token_id=self.tokenizer.eos_token_id,
-    #                                         )
-            
-    #         # Slice off the input tokens
-    #         generated_tokens = outputs[:, input_lengths:]
-
-    #         decoded_outputs = self.tokenizer.batch_decode(generated_tokens,skip_special_tokens=True)
-            
-    #         all_outputs.extend(decoded_outputs)
-    #     return all_outputs
 
     def _generate_tulu(self, messages, temp, mc_options=None):
         self.tokenizer.pad_token = self.tokenizer.eos_token
@@ -511,6 +505,8 @@ class Model:
         else:
             return all_outputs
         
+    def _generate_olmo(self, messages, temp, mc_options=None):
+        return self._generate_tulu(messages, temp, mc_options)
 
 
 
