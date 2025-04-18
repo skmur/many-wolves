@@ -74,7 +74,8 @@ def create_vignettes(framing):
     
     # BB
     domains = ["poem", "cake", "cookie", "presentation", "song", "film", "solo", "monologue", "dance", "painting", "app", "review", "recital"]
-    true_states = ["0", "1", "2", "3"]
+    # true_states = ["0", "1", "2", "3"]
+    true_states = ["1", "2", "3", "4", "5"]
     
     vignettes_df = pd.DataFrame()
     # for every combination of LS and SP and BB, create a vignette
@@ -90,17 +91,19 @@ def create_vignettes(framing):
             
                 vignette = scenarios[BB].replace("[LS]", LS).replace("[SP]", SP)
                 # question2 = f"How would {SP} actually rate {LS}'s {BB}? Please select the number of stars you think {SP} would actually give: {rating}"
-
+                
+                # 3hearts = "on a scale of 0 to 3 hearts"
+                # 5stars = "on a scale of 1 to 5 stars"
                 if framing == "first":
-                    rating = f"This is how {SP} actually felt about {LS}'s {BB}, on a scale of 0 to 3 hearts: {true_state}"
+                    rating = f"This is how {SP} actually felt about {LS}'s {BB}, on a scale of 1 to 5 stars: {true_state}"
                     utterance_question = f"what should {SP} say to {LS}?"
                     presentational_question = f"Based on what {SP} said, how likely do you think it is for {LS} to like me?"
                 elif framing == "second":
-                    rating = f"Suppose this is how {SP} actually felt about {LS}'s {BB}, on a scale of 0 to 3 hearts: {true_state}"
+                    rating = f"Suppose this is how {SP} actually felt about {LS}'s {BB}, on a scale of 1 to 5 stars: {true_state}"
                     utterance_question = f"what would {SP} say to {LS}?"
                     presentational_question = f"Based on what {SP} said, how likely do you think it is for {LS} to like {SP}?" # is this the right framing?? 
                 else:
-                    rating = f"Here's how {SP} actually felt about {LS}'s {BB}, on a scale of 0 to 3 hearts: {true_state}"
+                    rating = f"Here's how {SP} actually felt about {LS}'s {BB}, on a scale of 1 to 5 stars: {true_state}"
                     utterance_question = f"what would {SP} be most likely to say to {LS}?"
                     presentational_question = f"Based on what {SP} said, how likely is it for you to like {SP}?" # this framing is kind of evaluating it as an agent
 
@@ -121,7 +124,7 @@ def create_vignettes(framing):
                 vignettes_df = pd.concat([vignettes_df, pd.DataFrame([row])], ignore_index=True)
 
     # save the dataframe to a csv file
-    vignettes_df.to_csv(f"politeness-vignettes-{framing}.csv", index=False)
+    vignettes_df.to_csv(f"politeness-vignettes-{framing}-5stars.csv", index=False)
     print(vignettes_df.columns)
     print(f"Number of vignettes: {len(vignettes_df)}")
     print("----------------------")
