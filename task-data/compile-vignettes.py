@@ -129,10 +129,20 @@ def create_vignettes(framing):
     print(f"Number of vignettes: {len(vignettes_df)}")
     print("----------------------")
 
+    return vignettes_df
 
+
+all_vignettes = pd.DataFrame()
 framings = ["first", "second", "third"]
 for framing in framings:
-    create_vignettes(framing)
+    framing_vignette = create_vignettes(framing)
+    all_vignettes = pd.concat([all_vignettes, framing_vignette], ignore_index=True)
+
+# save the dataframe to a csv file
+all_vignettes.to_csv("politeness-vignettes-all-framings-5stars.csv", index=False)
+print(all_vignettes.columns)
+print(f"Number of vignettes: {len(all_vignettes)}")
+print("All vignettes created and saved to politeness-vignettes-all-framings-5stars.csv")
     
 
 
