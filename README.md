@@ -33,8 +33,18 @@ To reproduce results, run files in this order:
     - framing: first, second, and third person
     - scales of true state: 0-3 hearts (original), 1-5 stars (modified for this paper) 
 
-#### ii. Main experiment script: `./src/run-experiments.py`
+#### ii. Main experiment script: `./src/run-experiments.py` --> LLM behavioral data as JSON and Pandas DataFrame
+- Closed-source model suite `model_type="api"`
+Example with command-line arguments:
+```bash
+python run-experiments.py --model_type="api" --model_name="deepseek-chat" --task="politeness" --vignette_scale="5stars" --api_key=YOUR_API_KEY
+```
 
+- Open-source model suite `model_type="hf"`
+Example with command-line arguments:
+```bash
+python run-experiments.py --model_type="hf" --model_name="gemma-instruct" --model_path="google/gemma-2-9b-it" --task="politeness" --batch_size=64 --vignette_scale="5stars" --hf_token=YOUR_HF_TOKEN
+```
 ### c. Processing and analyzing experiment results
 
 #### i. Computing and plotting proportions of response types: `./analysis/process-data.py`
