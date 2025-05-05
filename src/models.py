@@ -42,7 +42,7 @@ class Model:
             elif model_name.lower() in ["anthropic-chat", "anthropic-reasoner"]:
                 self.client = anthropic.Anthropic(api_key=self.api_key)
             elif model_name.lower() in ["gemini-chat", "gemini-reasoner"]:
-                pass
+                self.client = OpenAI(api_key=self.api_key,base_url="https://generativelanguage.googleapis.com/v1beta/openai/")
             elif model_name.lower() in ["deepseek-chat", "deepseek-reasoner"]:  
                 self.client = OpenAI(api_key=self.api_key, base_url="https://api.deepseek.com")
             else:
@@ -90,15 +90,13 @@ class Model:
             raise ValueError(f"format_prompt() received unknown model type: {self.model_type}")
         
     def _format_api_prompt(self, model_name, context, prompt):
-        if model_name.lower() in ["deepseek-chat", "deepseek-reasoner", "openai-chat", "openai-reasoner"]:
+        if model_name.lower() in ["deepseek-chat", "deepseek-reasoner", "openai-chat", "openai-reasoner", "gemini-chat", "gemini-reasoner"]:
             return [
                 # {"role": "system", "content": system_content},
                 {"role": "user", "content": f"{context}\n\n{prompt}"}
             ]
         elif model_name.lower() in ["anthropic-chat", "anthropic-reasoner"]:
             return [{"role": "user", "content": f"{context}\n\n{prompt}"}]
-        elif model_name.lower() in ["gemini-chat", "gemini-reasoner"]:
-            pass
         else:
             raise ValueError(f"API format_prompt() received unknown model name: {model_name}")
 
@@ -137,7 +135,6 @@ class Model:
         return self.tokenizer.apply_chat_template(messages, 
                                                   tokenize=False,
                                                   add_generation_prompt=True)
-
 
     def _format_tulu_prompt(self, context, prompt):
         if context == "":
@@ -181,8 +178,27 @@ class Model:
                 
             return all_outputs, None
         
+        elif self.model_name == "openai-reasoner":
+            all_outputs = []
+            for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for OpenAI"):
+                response = self.client.responses.create(
+                    model=model_path,
+                    reasoning={"effort": "medium"},
+                    input=m
+                )
+                print(response.output_text)
+                if response.output_text == "":
+                    print("Warning: Generated output is empty.")
+            
+                all_outputs.append(response.output_text)
+
+                if i % 30 == 0:
+                    print("Sleeping for 15 seconds to avoid rate limiting...")
+                    time.sleep(15)
+                
+            return all_outputs, None
         
-        elif self.model_name == "anthropic-chat":
+        elif self.model_name in ["anthropic-chat", "anthropic-reasoner"]:
             all_outputs = []
             for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for Anthropic"):
                 response = self.client.messages.create(
@@ -190,6 +206,7 @@ class Model:
                     messages=m,
                     max_tokens=max_tokens,
                 )
+                print(response.content[0].text)
                 
                 all_outputs.append(response.content[0].text)
                 # sleep every 10 requests to avoid rate limiting
@@ -198,61 +215,45 @@ class Model:
                     time.sleep(15)  # Sleep to avoid rate limiting
             return all_outputs, None
         
-        elif self.model_name == "gemini":
-            """ # Placeholder for Gemini API call"""
-            pass
+        elif self.model_name == "gemini-chat":
+            all_outputs = []
+            for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for Gemini-chat"):
+                completion = self.client.chat.completions.create(
+                    model=model_path,
+                    messages=m,
+                    max_tokens=max_tokens
+                )
+                print(completion.choices[0].message.content)
+            
+                all_outputs.append(completion.choices[0].message.content)
+                # sleep every 10 requests to avoid rate limiting
+                if i % 30 == 0:
+                    print("Sleeping for 15 seconds to avoid rate limiting...")
+                    time.sleep(15)
+                
+            return all_outputs, None
 
-        # elif self.model_name == "deepseek-chat":
-        #     all_outputs = []
-        #     all_logits = []
-        #     for m in tqdm(messages, desc="Generating outputs individually for DeepSeek"):
-        #         response = self.client.chat.completions.create(
-        #             model=model_path,
-        #             messages=m,
-        #             temperature=1.3,
-        #             max_tokens=max_tokens, 
-        #             logprobs=True,
-        #             top_logprobs=20,
-        #         )
-        #         answer = response.choices[0].message.content
-        #         first_token = response.choices[0].logprobs.content[0].token
-        #         logprob = float(response.choices[0].logprobs.content[0].logprob)
-        #         # print(f"Answer: {answer}")
-        #         # print(f"First token: {first_token}")
-        #         # print(f"Logprob: {logprob}")
-        #         # # exponentiate the logprob to get the probability
-        #         # prob = math.exp(logprob)
-        #         # print(f"Probability: {prob}")
+        elif self.model_name == "gemini-reasoner":
+            all_outputs = []
+            for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for Gemini-reasoner"):
+                response = self.client.responses.create(
+                    model=model_path,
+                    reasoning={"effort": "medium"},
+                    input=m
+                )
+                print(response.output_text)
+                if response.output_text == "":
+                    print("Warning: Generated output is empty.")
+            
+                all_outputs.append(response.output_text)
 
-        #         # initialize a list of NaN values
-        #         logprobs = [float("nan")] * len(mc_options)
-        #         probs = [float(0)] * len(mc_options)
-        #         option_to_index = {opt: i for i, opt in enumerate(mc_options)}
-
-        #         # get the logprob for the first token of the answer
-        #         for top_logprob in response.choices[0].logprobs.content[0].top_logprobs:
-        #             if top_logprob.token in mc_options:
-        #                 # get the index of the token in the mc_options list
-        #                 index = option_to_index[top_logprob.token]
-        #                 # set the logprob for that index
-        #                 logprobs[index] = top_logprob.logprob
-        #                 # exponentiate the logprob to get the probability
-        #                 probs[index] = math.exp(top_logprob.logprob)
-
-        #         # normalize the probabilities
-        #         probs = [p / sum(probs) for p in probs]
-
-        #         all_outputs.append(answer)
-        #         all_logits.append({
-        #             "logprobs": logprobs,
-        #             "normalized_probs": probs
-        #         })
-
-        #     print(all_outputs)
-        #     print(all_logits)
-        #     return all_outputs, all_logits
+                if i % 30 == 0:
+                    print("Sleeping for 15 seconds to avoid rate limiting...")
+                    time.sleep(15)
+                
+            return all_outputs, None
         
-        # doesn't support logprobs
+        # deepseek-reasoner doesn't support logprobs
         elif self.model_name in ["deepseek-chat", "deepseek-reasoner"]:
             all_outputs = []
             for m in tqdm(messages, desc="Generating outputs individually for DeepSeek"):

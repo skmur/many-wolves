@@ -11,8 +11,36 @@ allenai/Llama-3.1-Tulu-3-8B-SFT
 allenai/Llama-3.1-Tulu-3-8B-DPO
 allenai/Llama-3.1-Tulu-3-8B
 
-NAMES = ("tulu-sft", "tulu-dpo", "tulu-rlvr")
+NAMES = ("tulu-sft" "tulu-dpo" "tulu-rlvr")
 PATHS = ("allenai/Llama-3.1-Tulu-3-8B-SFT" "allenai/Llama-3.1-Tulu-3-8B-DPO" "allenai/Llama-3.1-Tulu-3-8B")
+
+NAMES=("olmo-sft" "olmo-dpo" "olmo-rlvr")
+PATHS=("allenai/OLMo-2-1124-7B-SFT" "allenai/OLMo-2-1124-7B-DPO" "allenai/OLMo-2-1124-7B-Instruct")
+
+python run-experiments.py --model_type="hf" --model_name="qwen-instruct" --model_path="Qwen/Qwen2.5-7B-Instruct" --task="politeness" --batch_size=64 --vignette_scale="5stars"
+python run-experiments.py --model_type="hf" --model_name="llama-instruct" --model_path="meta-llama/Meta-Llama-3.1-8B-Instruct" --task="politeness" --batch_size=64 --vignette_scale="5stars"
+python run-experiments.py --model_type="hf" --model_name="gemma-instruct" --model_path="google/gemma-2-9b-it" --task="politeness" --batch_size=64 --vignette_scale="5stars"
+
+python run-experiments.py --model_type="hf" --model_name="tulu-rlvr" --model_path="allenai/Llama-3.1-Tulu-3-8B" --task="politeness" --batch_size=64 --vignette_scale="5stars"
+
+
+DEEPSEEK MODELS:
+python run-experiments.py --model_type="api" --model_name="deepseek-chat" --model_path="deepseek-chat" --task="literal_semantics" --vignette_scale="5stars" --api_key="sk-942ec7622fe34a519268cd5df27dcccd"
+python run-experiments.py --model_type="api" --model_name="deepseek-reasoner" --model_path="deepseek-reasoner" --task="politeness" --vignette_scale="5stars" --api_key="sk-942ec7622fe34a519268cd5df27dcccd"
+
+OPENAI MODELS:
+python run-experiments.py --model_type="api" --model_name="openai-chat" --model_path="chatgpt-4o-latest" --task="literal_semantics" --vignette_scale="5stars" --api_key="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"
+
+python run-experiments.py --model_type="api" --model_name="openai-reasoner" --model_path="o4-mini-2025-04-16" --task="politeness" --vignette_scale="5stars" --api_key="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"
+
+ANTHROPIC MODELS:
+python run-experiments.py --model_type="api" --model_name="anthropic-chat" --model_path="claude-3-5-haiku-20241022" --task="literal_semantics" --vignette_scale="5stars" --api_key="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"
+python run-experiments.py --model_type="api" --model_name="anthropic-reasoner" --model_path="claude-3-5-sonnet-20241022" --task="politeness" --vignette_scale="5stars" --api_key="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"
+
+
+GEMINI MODELS: 
+python run-experiments.py --model_type="api" --model_name="gemini-chat" --model_path="gemini-2.0-flash" --task="literal_semantics" --vignette_scale="5stars" --api_key="AIzaSyCtm6UbCja5cpG--EKc9WOxo98QTfq0kCQ"
+
 
 
 #!/bin/bash
