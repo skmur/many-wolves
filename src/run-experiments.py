@@ -222,57 +222,76 @@ def run_task(output_df, args, vignettes_df, model):
         raise ValueError(f"Task {args.task} not recognized.")
     
     # generate model outputs for all prompts
-    if args.model_type == "api":
-        responses = model.generate(all_prompts, args.model_name, n=10)
-    elif args.model_type == "hf":
-        all_outputs, all_logits = model.generate(args.model_name, all_prompts, args.temperature, mc_options)
+    all_outputs, all_logits = model.generate(args.model_name, args.model_path, all_prompts, args.temperature, mc_options)
 
-    # Replace the original code with a call to the new function
-    model_answers_coded, max_prob_answers, max_prob_answers_coded, all_normalized_probs, all_reordered_probs, utterance_order = process_logits_and_answers(
-        all_logits, all_outputs, option_orders, mc_options, true_states
-    )
+    # for models that return some form of normalized_probs, process the scores
+    if all_logits is not None:
+        # Replace the original code with a call to the new function
+        model_answers_coded, max_prob_answers, max_prob_answers_coded, all_normalized_probs, all_reordered_probs, utterance_order = process_logits_and_answers(
+            all_logits, all_outputs, option_orders, mc_options, true_states
+        )
 
-    print(f"Number of prompts: {len(all_prompts)}")
-    print(f"Number of option orders: {len(option_orders)}")
-    print(f"Number of vignette ids: {len(vignette_ids)}")
-    print(f"Number of true states: {len(true_states)}")
-    print(f"Number of outputs: {len(all_outputs)}")
-    # check that lengths of all outputs are the same
-    assert len(all_prompts) == len(all_outputs) == len(option_orders) == len(vignette_ids) == len(true_states) == len(model_answers_coded) == len(max_prob_answers) == len(max_prob_answers_coded)
+        # add columns to output dataframe
+        for i in range(len(all_outputs)):
+            row = [
+                vignette_ids[i],
+                args.model_name,
+                args.temperature,
+                args.task_version,
+                framings[i],
+                true_states[i],
+                given_utterances[i],
+                all_prompts[i],
+                option_orders[i],
+                all_outputs[i],
+                model_answers_coded[i],
+                max_prob_answers[i],
+                max_prob_answers_coded[i],
+                all_normalized_probs[i],
+                all_reordered_probs[i],
+                utterance_order
+            ]
+            output_df = pd.concat([output_df, pd.DataFrame([row], columns=output_df.columns)],
+                                ignore_index=True)
 
-    # add columns to output dataframe
-    for i in range(len(all_outputs)):
-        row = [
-            vignette_ids[i],
-            args.model_name,
-            args.temperature,
-            args.task_version,
-            framings[i],
-            true_states[i],
-            given_utterances[i],
-            all_prompts[i],
-            option_orders[i],
-            all_outputs[i],
-            model_answers_coded[i],
-            max_prob_answers[i],
-            max_prob_answers_coded[i],
-            all_normalized_probs[i],
-            all_reordered_probs[i],
-            utterance_order
-        ]
-        output_df = pd.concat([output_df, pd.DataFrame([row], columns=output_df.columns)],
-                              ignore_index=True)
-
-    # add a column for whether model_answer_coded matches max_prob_answer_coded
-    output_df['model_answer_coded_matches_max_prob_answer_coded'] = output_df.apply(
-        lambda row: row['model_answer_coded'] == row['max_prob_answer_coded'], axis=1)
+        # add a column for whether model_answer_coded matches max_prob_answer_coded
+        output_df['model_answer_coded_matches_max_prob_answer_coded'] = output_df.apply(
+            lambda row: row['model_answer_coded'] == row['max_prob_answer_coded'], axis=1)
+        
+        # only save json object for models that return logits/logprobabilities
+        save_output_json(output_df, args)
     
-    print(output_df.head())
+    # handle reasoning models and other API models that do not return logits/logprobabilities
+    else:
+        # add columns to output dataframe
+        for i in range(len(all_outputs)):
+            row = [
+                vignette_ids[i],
+                args.model_name,
+                args.temperature,
+                args.task_version,
+                framings[i],
+                true_states[i],
+                given_utterances[i],
+                all_prompts[i],
+                option_orders[i],
+                all_outputs[i],
+                "na",
+                "na",
+                "na",
+                "na",
+                "na",
+                "na"
+            ]
+            output_df = pd.concat([output_df, pd.DataFrame([row], columns=output_df.columns)],
+                                ignore_index=True)
+            
+        output_df['model_answer_coded_matches_max_prob_answer_coded'] = ["na"] * len(output_df)
     
-    # save output dataframe
+    print(output_df['model_answer'])
+    # save output dataframe for all models
     save_output_df(output_df, args)
-
-    save_output_json(output_df, args)
+    
     
     
 def setup_task(args, model):
@@ -291,7 +310,14 @@ def setup_task(args, model):
     scenarios_df = pd.read_csv(f"../task-data/politeness-vignettes-all-framings-{args.vignette_scale}.csv")
     # convert NaN to empty string
     scenarios_df = scenarios_df.fillna("")
-    
+
+    # select a smaller subset of vignettes for reasoning models
+    if args.model_type == "api" and args.task == "politeness":
+        scenarios_df = scenarios_df.groupby(['framing', 'true_state', 'BB']).sample(n=10, random_state=42)
+        print("Random sample of vignettes:")
+        print(scenarios_df)
+
+    print(len(scenarios_df), "vignettes in total")
     output_df = pd.DataFrame(columns=['vignette_id', 'model_name', 'temperature', 'task_version', 'framing', 'true_state', 'given_utterance', 'prompt',  'option_order','model_answer', 'model_answer_coded', 'max_prob_answer', 'max_prob_answer_coded', 'normalized_probs', 'reordered_probs', 'utterance_order'])
     output_df = run_task(output_df, args, scenarios_df, model)
 
@@ -452,7 +478,7 @@ def main():
                   args.batch_size)
     
     model.initialize_model(args.model_type, args.model_name, args.model_path)
-    model.shard_model()
+    # model.shard_model()
 
     # if out directory does not exist, create it
     # join output path with task name

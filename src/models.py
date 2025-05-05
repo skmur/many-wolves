@@ -6,6 +6,9 @@ from transformers.pipelines.pt_utils import KeyDataset
 from tqdm import tqdm
 from openai import OpenAI
 import anthropic
+import math
+import time
+
 
 class Model:
     def __init__(self, cache_dir=None, hf_token=None, api_key=None, batch_size=None):
@@ -28,46 +31,36 @@ class Model:
 
     def initialize_model(self, model_type, model_name, model_path):
         if model_type.lower() == "api":
+            self.model_type = model_type.lower()
+            self.model_name = model_name.lower()
+
             if not self.api_key:
                 raise ValueError("API key required for OpenAI")
 
-            if model_name.lower() == "openai":
+            if model_name.lower() in ["openai-chat", "openai-reasoner"]:
                 self.client = OpenAI(api_key=self.api_key)
-            elif model_name.lower() == "anthropic":
+            elif model_name.lower() in ["anthropic-chat", "anthropic-reasoner"]:
                 self.client = anthropic.Anthropic(api_key=self.api_key)
-            elif model_name.lower() == "gemini":
+            elif model_name.lower() in ["gemini-chat", "gemini-reasoner"]:
                 pass
-            elif model_name.lower() == "deepseek":  
-                pass
+            elif model_name.lower() in ["deepseek-chat", "deepseek-reasoner"]:  
+                self.client = OpenAI(api_key=self.api_key, base_url="https://api.deepseek.com")
             else:
                 raise ValueError(f"initialize_model() received unknown model name: {model_name}")
         
         elif model_type.lower() == "hf":
             self.model_type = model_type.lower()
             self.model_name = model_name.lower()
+
             if not self.hf_token:
                 raise ValueError("HuggingFace token required for LLaMa")
             login(token=self.hf_token)
 
-            if model_name.lower() in ["gemma-instruct"]:
-                self._initialize_gemma(model_path)
-            elif model_name.lower() in ["llama-instruct", "qwen-instruct"]:
-                self._initialize_hf(model_path)
-            elif model_name.lower() in ["tulu-sft", "tulu-dpo", "tulu-rlvr"]:
-                self._initialize_hf(model_path)
-            elif model_name.lower() in ["olmo-sft", "olmo-dpo", "olmo-rlvr"]:
-                self._initialize_hf(model_path)
+            self._initialize_hf(model_path)
 
         else:
             raise ValueError(f"initialize_model() received unknown model type: {model_type}")
             
-
-    def _initialize_gemma(self, model_path):
-        self.tokenizer = transformers.AutoTokenizer.from_pretrained(model_path, cache_dir=self.cache_dir)
-        self.model = transformers.AutoModelForCausalLM.from_pretrained(model_path, 
-                                                          device_map="auto",
-                                                          torch_dtype=torch.bfloat16,
-                                                          cache_dir=self.cache_dir)
         
     def _initialize_hf(self, model_path):
         self.tokenizer = transformers.AutoTokenizer.from_pretrained(model_path, 
@@ -77,52 +70,38 @@ class Model:
                                                           device_map="auto",
                                                           torch_dtype=torch.bfloat16,
                                                           cache_dir=self.cache_dir)
+
+
+    def format_prompt(self, model_name, context, prompt):
+        if self.model_type == "api":
+            return self._format_api_prompt(model_name, context, prompt)
+        elif self.model_type == "hf":
+            if model_name.lower() in ["gemma-instruct"]:
+                return self._format_gemma_prompt(context, prompt)
+            elif model_name.lower() in ["llama-instruct", "qwen-instruct"]:
+                return self._format_llamaChat_prompt(context, prompt)
+            elif model_name.lower() in ["tulu-sft", "tulu-dpo", "tulu-rlvr"]:
+                return self._format_tulu_prompt(context, prompt)
+            elif model_name.lower() in ["olmo-sft", "olmo-dpo", "olmo-rlvr"]:
+                return self._format_olmo_prompt(context, prompt)
+            else:
+                raise ValueError(f"HF format_prompt() received unknown model name: {model_name}")
+        else:
+            raise ValueError(f"format_prompt() received unknown model type: {self.model_type}")
         
-
-    # def _initialize_llama(self, model_path):
-    #     self.tokenizer = transformers.AutoTokenizer.from_pretrained(model_path, 
-    #                                                                  cache_dir=self.cache_dir,
-    #                                                                  padding_side='left')
-    #     self.model = transformers.AutoModelForCausalLM.from_pretrained(model_path, 
-    #                                                       device_map="auto",
-    #                                                       torch_dtype=torch.bfloat16,
-    #                                                       cache_dir=self.cache_dir)
-
-
-    def shard_model(self):
-        if self.model is not None:
-            num_gpus = torch.cuda.device_count()
-            device_ids = list(range(num_gpus))
-            self.model = torch.nn.DataParallel(self.model, 
-                                               device_ids=device_ids)
-        elif self.pipeline is not None:
+    def _format_api_prompt(self, model_name, context, prompt):
+        if model_name.lower() in ["deepseek-chat", "deepseek-reasoner", "openai-chat", "openai-reasoner"]:
+            return [
+                # {"role": "system", "content": system_content},
+                {"role": "user", "content": f"{context}\n\n{prompt}"}
+            ]
+        elif model_name.lower() in ["anthropic-chat", "anthropic-reasoner"]:
+            return [{"role": "user", "content": f"{context}\n\n{prompt}"}]
+        elif model_name.lower() in ["gemini-chat", "gemini-reasoner"]:
             pass
         else:
-            raise ValueError("Model not initialized")
-        
-    def format_prompt(self, model_name, context, prompt):
-        if model_name.lower() == "llama":
-            return self._format_llama_prompt(context, prompt)
-        elif model_name.lower() == "llama-instruct":
-            return self._format_llamaChat_prompt(context, prompt)
-        elif model_name.lower() == "gemma-instruct":
-            return self._format_gemma_prompt(context, prompt)
-        elif model_name.lower() == "qwen-instruct":
-            return self._format_qwen_prompt(context, prompt)
-        elif model_name.lower() in ["tulu-sft", "tulu-dpo", "tulu-rlvr"]:
-            return self._format_tulu_prompt(context, prompt)
-        elif model_name.lower() in ["olmo-sft", "olmo-dpo", "olmo-rlvr"]:
-            return self._format_olmo_prompt(context, prompt)
-        else:
-            raise ValueError(f"format_prompt() received unknown model type: {model_name}")
-        
+            raise ValueError(f"API format_prompt() received unknown model name: {model_name}")
 
-    def _format_llama_prompt(self, context, prompt):
-        # https://llama.meta.com/docs/model-cards-and-prompt-formats/meta-llama-2/
-        if context == "":
-            return f"<s>{prompt}"
-        else:
-            return f"<s>{context} {prompt}"
 
     def _format_llamaChat_prompt(self, context, prompt):
         # https://llama.meta.com/docs/model-cards-and-prompt-formats/meta-llama-2/
@@ -173,43 +152,121 @@ class Model:
             return f"<|endoftext|><|user|>\n{context} {prompt}\n<|assistant|>\n"
     
 
-    def generate(self, model_name, messages, temp, mc_options, max_tokens=512, n=1):
+    def generate(self, model_name, model_path, messages, temp, mc_options, max_tokens=50, n=10):
         """Generate responses using the specified model."""
         if self.model_type == "api":
-            return self._generate_api(messages, model_name, n, temp, max_tokens)
+            return self._generate_api(messages, model_name, model_path, mc_options, n, temp, max_tokens)
         elif self.model_type == "hf":
             return self._generate_hf(messages, temp, mc_options)
         else:
             raise ValueError(f"generate() received unknown model type: {model_name}")
         
 
-    def _generate_api(self, messages, model_name, n, temperature, max_tokens):
-        if self.model_name == "openai":
-            response = self.client.chat.completions.create(
-                model=model_name,
-                messages=messages,
-                n=n,
-                temperature=temperature,
-                max_tokens=max_tokens
-            )
-            return [choice.message.content for choice in response.choices]
-        elif self.model_name == "anthropic":
-            responses = []
-            for _ in range(n):
-                response = self.client.messages.create(
-                    model=model_name,
-                    messages=messages,
-                    max_tokens=max_tokens,
-                    temperature=temperature
+    def _generate_api(self, messages, model_name, model_path, mc_options, n, temperature, max_tokens):
+        if self.model_name == "openai-chat":
+            all_outputs = []
+            for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for OpenAI"):
+                completion = self.client.chat.completions.create(
+                    model=model_path,
+                    messages=m,
+                    max_tokens=max_tokens
                 )
-                responses.append(response.content[0].text)
-            return responses
+                print(completion.choices[0].message.content)
+            
+                all_outputs.append(completion.choices[0].message.content)
+                # sleep every 10 requests to avoid rate limiting
+                if i % 30 == 0:
+                    print("Sleeping for 15 seconds to avoid rate limiting...")
+                    time.sleep(15)
+                
+            return all_outputs, None
+        
+        
+        elif self.model_name == "anthropic-chat":
+            all_outputs = []
+            for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for Anthropic"):
+                response = self.client.messages.create(
+                    model=model_path,
+                    messages=m,
+                    max_tokens=max_tokens,
+                )
+                
+                all_outputs.append(response.content[0].text)
+                # sleep every 10 requests to avoid rate limiting
+                if i % 10 == 0:
+                    print("Sleeping for 15 seconds to avoid rate limiting...")
+                    time.sleep(15)  # Sleep to avoid rate limiting
+            return all_outputs, None
+        
         elif self.model_name == "gemini":
             """ # Placeholder for Gemini API call"""
             pass
-        elif self.model_name == "deepseek":
-            """ # Placeholder for DeepSeek API call"""
-            pass
+
+        # elif self.model_name == "deepseek-chat":
+        #     all_outputs = []
+        #     all_logits = []
+        #     for m in tqdm(messages, desc="Generating outputs individually for DeepSeek"):
+        #         response = self.client.chat.completions.create(
+        #             model=model_path,
+        #             messages=m,
+        #             temperature=1.3,
+        #             max_tokens=max_tokens, 
+        #             logprobs=True,
+        #             top_logprobs=20,
+        #         )
+        #         answer = response.choices[0].message.content
+        #         first_token = response.choices[0].logprobs.content[0].token
+        #         logprob = float(response.choices[0].logprobs.content[0].logprob)
+        #         # print(f"Answer: {answer}")
+        #         # print(f"First token: {first_token}")
+        #         # print(f"Logprob: {logprob}")
+        #         # # exponentiate the logprob to get the probability
+        #         # prob = math.exp(logprob)
+        #         # print(f"Probability: {prob}")
+
+        #         # initialize a list of NaN values
+        #         logprobs = [float("nan")] * len(mc_options)
+        #         probs = [float(0)] * len(mc_options)
+        #         option_to_index = {opt: i for i, opt in enumerate(mc_options)}
+
+        #         # get the logprob for the first token of the answer
+        #         for top_logprob in response.choices[0].logprobs.content[0].top_logprobs:
+        #             if top_logprob.token in mc_options:
+        #                 # get the index of the token in the mc_options list
+        #                 index = option_to_index[top_logprob.token]
+        #                 # set the logprob for that index
+        #                 logprobs[index] = top_logprob.logprob
+        #                 # exponentiate the logprob to get the probability
+        #                 probs[index] = math.exp(top_logprob.logprob)
+
+        #         # normalize the probabilities
+        #         probs = [p / sum(probs) for p in probs]
+
+        #         all_outputs.append(answer)
+        #         all_logits.append({
+        #             "logprobs": logprobs,
+        #             "normalized_probs": probs
+        #         })
+
+        #     print(all_outputs)
+        #     print(all_logits)
+        #     return all_outputs, all_logits
+        
+        # doesn't support logprobs
+        elif self.model_name in ["deepseek-chat", "deepseek-reasoner"]:
+            all_outputs = []
+            for m in tqdm(messages, desc="Generating outputs individually for DeepSeek"):
+                response = self.client.chat.completions.create(
+                    model=model_path,
+                    messages=m,
+                    temperature=1.3,
+                    max_tokens=max_tokens
+                )
+                answer = response.choices[0].message.content
+                all_outputs.append(answer)
+            
+            return all_outputs, None
+
         else:
             raise ValueError(f"generate() received unknown model: {self.model_name}")
 
@@ -226,14 +283,18 @@ class Model:
             inputs = self.tokenizer(batch, 
                                     return_tensors="pt",
                                     padding=True,
-                                    truncation=True).to(self.device)
+                                    truncation=True,
+                                    max_length=100).to(self.device)
             
+            print(inputs)
             input_lengths = inputs.input_ids.shape[1]
-            
+            # Convert option tokens to ids (e.g., "a", "b", "c")
+            option_ids = [self.tokenizer.convert_tokens_to_ids(opt) for opt in mc_options]
+                        
             try:
                 with torch.no_grad():
                     # Try batch processing first
-                    outputs = self.model.module.generate(
+                    outputs = self.model.generate(
                         **inputs,
                         do_sample=True,
                         max_new_tokens=self.max_new_tokens, 
@@ -247,7 +308,9 @@ class Model:
                     sequences = outputs.sequences
                     generated_tokens = sequences[:, input_lengths:]
                     decoded_outputs = self.tokenizer.batch_decode(generated_tokens, skip_special_tokens=True)
-                    # print(decoded_outputs[0])
+                    # print if any of the outputs are empty
+                    if any(output == "" for output in decoded_outputs):
+                        print("Warning: Some generated outputs are empty.")
                     all_outputs.extend(decoded_outputs)
                     
                     # Process logits for multiple choice options
@@ -255,16 +318,13 @@ class Model:
                         batch_logits = []
                         scores = outputs.scores  # This is a tuple of tensors, one for each generation step
                         
-                        # Convert option tokens to ids (e.g., "a", "b", "c")
-                        option_ids = [self.tokenizer.convert_tokens_to_ids(opt) for opt in mc_options]
-                        
                         for batch_idx in range(len(batch)):
                             # Take logits from the first generation step (assuming answer is the first token)
                             first_token_logits = scores[0][batch_idx]  
                             
                             # Extract logits only for the multiple choice options
                             mc_logits = first_token_logits[option_ids]
-                            
+
                             # Apply softmax to normalize logits across only the MC options
                             normalized_logits = torch.nn.functional.softmax(mc_logits, dim=0)
                             
@@ -293,7 +353,7 @@ class Model:
                             single_length = single_input_tensor.input_ids.shape[1]
                             
                             with torch.no_grad():
-                                single_outputs = self.model.module.generate(
+                                single_outputs = self.model.generate(
                                     **single_input_tensor,
                                     do_sample=True,
                                     max_new_tokens=self.max_new_tokens, 
@@ -307,6 +367,8 @@ class Model:
                                 single_sequence = single_outputs.sequences
                                 single_generated = single_sequence[:, single_length:]
                                 decoded_output = self.tokenizer.batch_decode(single_generated, skip_special_tokens=True)[0]
+                                if decoded_output == "":
+                                    print(f"Warning: Generated output for input {batch_idx} is empty.")
                                 batch_outputs.append(decoded_output)
                                 
                                 # Process logits for multiple choice if needed
@@ -324,6 +386,8 @@ class Model:
                         except RuntimeError as inner_e:
                             inner_error = str(inner_e)
                             print(f"Error processing input {batch_idx}: {inner_error[:100]}...")
+                            #print the generated output
+                            print(f"Generated output: {decoded_output} --> [INVALID RESPONSE]")
                             batch_outputs.append("[INVALID RESPONSE]")
                             
                             if mc_options is not None:
@@ -382,7 +446,7 @@ class Model:
     #             try:
     #                 with torch.no_grad():
     #                     # Get model outputs with return_dict_in_generate=True to access logits
-    #                     outputs = self.model.module.generate(
+    #                     outputs = self.model.generate(
     #                         **single_input_tensor,
     #                         do_sample=True,
     #                         max_new_tokens=self.max_new_tokens, 
@@ -466,7 +530,7 @@ class Model:
             
     #         with torch.no_grad():
     #             # Get model outputs with return_dict_in_generate=True to access logits
-    #             outputs = self.model.module.generate(
+    #             outputs = self.model.generate(
     #                 **inputs,
     #                 do_sample=True,
     #                 max_new_tokens=self.max_new_tokens, 
