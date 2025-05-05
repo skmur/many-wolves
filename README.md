@@ -36,18 +36,20 @@ To reproduce results, run files in this order:
 #### ii. Main experiment script: `./src/run-experiments.py`
 - Runs LLM behavioral data for polite speech task
 - For open-source model suite `model_type="hf"`: saves output as JSON (for RSA model) and Pandas DataFrame (for analysis)
-        Example with command-line arguments:
-        ```bash
-        python run-experiments.py
-            --model_type="hf"
-            --model_name="gemma-instruct"
-            --model_path="google/gemma-2-9b-it" 
-            --task="politeness"
-            --batch_size=64 
-            --vignette_scale="5stars" # default
-            --hf_token=YOUR_HF_TOKEN
-        ```
+
+    Example with command-line arguments:
+    ```bash
+    python run-experiments.py
+        --model_type="hf"
+        --model_name="gemma-instruct"
+        --model_path="google/gemma-2-9b-it" 
+        --task="politeness"
+        --batch_size=64 
+        --vignette_scale="5stars" # default
+        --hf_token=YOUR_HF_TOKEN
+    ```
 - For closed-source model suite `model_type="api"`: saves output only as Pandas DataFrame (for analysis), subsequent processing step will handle generating JSON format data for use in RSA model
+
     Example with command-line arguments:
     ```bash
     python run-experiments.py
