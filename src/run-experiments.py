@@ -316,6 +316,10 @@ def setup_task(args, model):
         scenarios_df = scenarios_df.groupby(['framing', 'true_state', 'BB']).sample(n=10, random_state=42)
         print("Random sample of vignettes:")
         print(scenarios_df)
+    elif args.model_type == "api" and args.task == "literal_semantics":
+        scenarios_df = scenarios_df.groupby(['framing', 'true_state', 'BB']).sample(n=4, random_state=42)
+        print("Random sample of vignettes:")
+        print(scenarios_df)
 
     print(len(scenarios_df), "vignettes in total")
     output_df = pd.DataFrame(columns=['vignette_id', 'model_name', 'temperature', 'task_version', 'framing', 'true_state', 'given_utterance', 'prompt',  'option_order','model_answer', 'model_answer_coded', 'max_prob_answer', 'max_prob_answer_coded', 'normalized_probs', 'reordered_probs', 'utterance_order'])
