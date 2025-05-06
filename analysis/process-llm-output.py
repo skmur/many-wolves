@@ -149,8 +149,8 @@ def convert_df_to_json(args, df):
     Convert a DataFrame with columns [model_name, framing, true_state, utterance, proportion]
     to a nested JSON structure of the format:
     {
-        "model_name": {
-            "framing_true_state": {
+        "model_name_framing": {
+            true_state: {
                 "utterance": proportion,
                 "utterance": proportion,
                 ...
@@ -161,21 +161,24 @@ def convert_df_to_json(args, df):
     # Initialize the result dictionary
     result = {}
     
-    # Group by model_name, framing, and true_state
+    # Group by model_name and framing combination first
     for model_name in df['model_name'].unique():
-        result[model_name] = {}
         model_data = df[df['model_name'] == model_name]
         
         for framing in model_data['framing'].unique():
+            # Create combined key for model_name and framing
+            model_framing_key = f"{model_name}_{framing}"
+            result[model_framing_key] = {}
+            
             framing_data = model_data[model_data['framing'] == framing]
             
             for true_state in framing_data['true_state'].unique():
-                # Create the key for this framing and true_state combination
-                key = f"{framing}_{true_state}"
+                # Use true_state directly as the key
+                # Convert to int if needed, otherwise keep as is
+                true_state_key = int(true_state) if str(true_state).isdigit() else true_state
                 
-                # Initialize the inner dictionary for this key
-                if key not in result[model_name]:
-                    result[model_name][key] = {}
+                # Initialize the inner dictionary for this true_state
+                result[model_framing_key][true_state_key] = {}
                 
                 # Get all utterances and their proportions for this combination
                 filtered_data = framing_data[framing_data['true_state'] == true_state]
@@ -183,7 +186,7 @@ def convert_df_to_json(args, df):
                 for _, row in filtered_data.iterrows():
                     utterance = row['utterance']
                     proportion = row['proportion']
-                    result[model_name][key][utterance] = proportion
+                    result[model_framing_key][true_state_key][utterance] = proportion
 
     # print the result
     print(json.dumps(result, indent=4))
