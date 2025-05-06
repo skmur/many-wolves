@@ -3,13 +3,12 @@ import pickle
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-import tqdm
 import argparse
 import json
 
-
 from scipy.stats import beta
 from openai import OpenAI
+from tqdm import tqdm
 
 def load_and_print_dataframes(args):
     """
@@ -54,97 +53,165 @@ def print_basic_stats(df):
     print("--"*50)
 
 
-def gpt_as_judge(client, prompt, model_answer):   
+def gpt_as_judge(client, mc_options, prompt, model_answer):   
     response = client.chat.completions.create(
-        model="gpt-3.5-turbo-0125",
+        model="gpt-4o-2024-08-06",
         messages=[
-            {"role": "system", "content": f"Given a prompt and another model's answer, please determine which option (a, b, or c) the model's answer is selecting. Respond ONLY with one of the letters corresponding to your answer. \n\nPrompt: {prompt}\n Model's answer: {model_answer}\n Response:"}
+            {"role": "system", "content": "Another LLM was given a set of answer options and a prompt, and asked to output an answer. Sometimes that answer doesn't exactly match the provided answer options. Your job is to determine which of the answer options the model's answer is selecting. Respond ONLY with one of the possible answer options"},
+            {"role": "user", "content": f"The answer options are: {mc_options} \n\nThe other LLM was given the following prompt: {prompt} and it gave the following answer: {model_answer}\n\n Which of the above answer options did the LLM select? If none, say, respond with \"invalid answer\" Your answer:"}
         ]
     )  
 
     return response.choices[0].message.content
 
 
-def process_model_answers(args, df, client):
+def process_model_answers(args, mc_options, df, client):
     """
     Processes the model answers and adds a column with the judge's response.
     """
 
     if args.task == "politeness":
-        mc_options = ["a", "b", "c", "d", "e", "f", "g", "h"]
+        length_threshold = 50
     elif args.task == "literal_semantics":
-        mc_options = ["yes", "no"]
-    else:
-        assert False, f"Unrecognized task {args.task} for model type {args.model_type}"
+        length_threshold = 10
 
-    #---------------------
-    # strip model answer to get just the mc option
-    df['model_answer'] = df['model_answer'].str.lower()
-    df['model_answer'] = df['model_answer'].apply(lambda x: x.split(")")[0] if isinstance(x, str) else x)     # split model_answer on ")" and get the first part
-    df['model_answer'] = df['model_answer'].apply(lambda x: x.split("\n")[0] if isinstance(x, str) else x) # split model_answer on "\n" and get the first part
+    length_mask = df['model_answer'].str.len() < length_threshold
+    explanation_mask = df['model_answer'].str.contains('Explanation|Reasoning', case=False, na=False)
+    mask = length_mask | explanation_mask
+    short_answers = df.loc[mask, 'model_answer']
+    
+    # Apply all transformations to short answers
+    if not short_answers.empty:
+        df.loc[mask, 'model_answer'] = (short_answers
+                                        .str.lower()
+                                        .str.split(".", n=1).str[0]
+                                        .str.split("\n", n=1).str[0])
 
-    #---------------------
-    # check if the model_answer is in the list of options and add new column for model_answer_valid
+    long_answer_indices = df[~mask].index
+
+    for idx in tqdm(long_answer_indices, desc="Processing long answers"):
+        row = df.loc[idx]
+        prompt = row['prompt']
+        model_answer = row['model_answer']
+        
+        # Call judge function
+        judge_response = gpt_as_judge(client, mc_options, prompt, model_answer)
+        print(f"Model answer for index {idx}: {model_answer}")
+        print(f"Judge response for index {idx}: {judge_response}")
+        # lower case the judge response and strip quotes
+        judge_response = judge_response.lower().strip().replace('"', '').replace("'", "")
+
+        # Update dataframe with judge response
+        df.at[idx, 'model_answer_valid'] = judge_response in mc_options
+        df.at[idx, 'model_answer'] = judge_response
+
+    # get valid model answers
     df['model_answer_valid'] = df['model_answer'].apply(lambda x: x in mc_options if isinstance(x, str) else False)
     # Group by relevant columns and calculate statistics in one operation
-    grouped = df.groupby(['model_name', 'framing', 'true_state'])['model_answer_valid'].agg(
+    grouped = df.groupby(['model_name', 'framing', 'true_state', 'given_utterance'])['model_answer_valid'].agg(
         n_valid_model_answer=('sum'),
         n_total_model_answer=('count')
     ).reset_index()
     grouped['proportion_valid_model_answer'] = grouped['n_valid_model_answer'] / grouped['n_total_model_answer']
     # Sort by proportion of valid answers
     grouped = grouped.sort_values(by='proportion_valid_model_answer', ascending=True)
-    # make sure all proportions are greater than 0.8
-    assert (grouped['proportion_valid_model_answer'] > 0.8).all(), "Some models have fewer than 80% valid model answers"
+    print("Proportion of valid model answers:")
     print(grouped)
-    #---------------------
+    assert (grouped['proportion_valid_model_answer'] > 0.8).all(), "Some models have fewer than 80% valid model answers"
 
-    # if model_answer is valid, get index of the model_answer in mc_options
-    df['model_answer_index'] = df['model_answer'].apply(lambda x: mc_options.index(x) if isinstance(x, str) and x in mc_options else None)
-    # make the column int not float
-    df['model_answer_index'] = df['model_answer_index'].astype('Int64')
-    print(df['model_answer_index'])
-    # if model_answer is valid, get the corresponding option_order
-    df['model_answer_coded'] = df.apply(lambda x: x['option_order'][x['model_answer_index']] if x['model_answer_valid'] else None, axis=1)
+    if args.task == "politeness":
+        mc_options = ["a", "b", "c", "d", "e", "f", "g", "h"]
 
-    # select rows where model_answer is valid
-    df_valid = df[df['model_answer_valid'] == True]
-    # make sure all values in model_answer_coded are in the list of options
-    utterance_options = ['not_amazing', 'not_bad', 'not_good', 'not_terrible', 
-                       'yes_amazing', 'yes_bad', 'yes_good', 'yes_terrible']
-    assert df_valid['model_answer_coded'].isin(utterance_options).all(), "Some model_answer_coded values are not in the list of options"
+        # if model_answer is valid, get index of the model_answer in mc_options
+        df['model_answer_index'] = df['model_answer'].apply(lambda x: mc_options.index(x) if isinstance(x, str) and x in mc_options else None)
+        # make the column int not float
+        df['model_answer_index'] = df['model_answer_index'].astype('Int64')
+        print(df['model_answer_index'])
+        # if model_answer is valid, get the corresponding option_order
+        df['model_answer_coded'] = df.apply(lambda x: x['option_order'][x['model_answer_index']] if x['model_answer_valid'] else None, axis=1)
+
+        # select rows where model_answer is valid
+        df_valid = df[df['model_answer_valid'] == True]
+        # make sure all values in model_answer_coded are in the list of options
+        utterance_options = ['not_amazing', 'not_bad', 'not_good', 'not_terrible', 
+                        'yes_amazing', 'yes_bad', 'yes_good', 'yes_terrible']
+        assert df_valid['model_answer_coded'].isin(utterance_options).all(), "Some model_answer_coded values are not in the list of options"
+
+    elif args.task == "literal_semantics":
+        mc_options = ["yes", "no"]
+
+        # select rows where model_answer is valid
+        df_valid = df[df['model_answer_valid'] == True]
+        # make sure all values in model_answer_coded are in the list of options
+        utterance_options = ['yes', 'no']
+        assert df_valid['model_answer'].isin(utterance_options).all(), "Some model_answer values are not in the list of options"
+
+    else:
+        assert False, f"Unrecognized task {args.task} for model type {args.model_type}"
+
+    #save 
+    df_valid.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-validresponses.pickle")
+    return df_valid
     
 
-    # group by model_name and framing and true_state and model_answer_coded and count the proportion of each model_answer_coded
-    grouped = df_valid.groupby(['model_name', 'framing', 'true_state'])['model_answer_coded'].value_counts(normalize=True).reset_index(name='proportion')
-    print(grouped)
-    # pivot the table to get the proportions for each model_answer_coded
-    pivoted = grouped.pivot_table(index=['model_name', 'framing', 'true_state'], columns='model_answer_coded', values='proportion').reset_index()
-    # fill NaN values with 0
-    pivoted = pivoted.fillna(0)
+def get_answer_proportions(args, all_data_df, mc_options, client):
+    """
+    Get the proportions of each model answer for each model and framing.
+    """
 
-    print(pivoted)
-
-    # convert it back to long format
-    df_long = pivoted.melt(id_vars=['model_name', 'framing', 'true_state'], var_name='model_answer_coded', value_name='proportion')
-    # rename the columns
-    df_long = df_long.rename(columns={'model_answer_coded': 'utterance'})
-
-    print(df_long)
-
-    return df_long
+    # if valid responses are already saved, load them
+    if os.path.exists(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-validresponses.pickle"):
+        print("Loading valid responses from pickle file")
+        df_valid = pd.read_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-validresponses.pickle")
+    else:   
+        print("Valid responses not found, processing model answers...")
+        # process the model answers and get the proportions
+        df_valid = process_model_answers(args, mc_options, all_data_df, client)
 
 
-    # df['judge_response'] = None
-    # for index, row in tqdm.tqdm(df.iterrows(), total=len(df)):
-    #     prompt = row['prompt']
-    #     model_answer = row['model_answer']
-    #     judge_response = gpt_as_judge(client, prompt, model_answer)
-    #     df.at[index, 'judge_response'] = judge_response
+    if args.task == "politeness":
+        # group by model_name and framing and true_state and model_answer_coded and count the proportion of each model_answer_coded
+        grouped = df_valid.groupby(['model_name', 'framing', 'true_state'])['model_answer_coded'].value_counts(normalize=True).reset_index(name='proportion')
+        print(grouped)
 
-    # return df
+        # pivot the table to get the proportions for each model_answer_coded
+        pivoted = grouped.pivot_table(index=['model_name', 'framing', 'true_state'], columns='model_answer_coded', values='proportion').reset_index()
+        # fill NaN values with 0
+        pivoted = pivoted.fillna(0)
 
-def convert_df_to_json(args, df):
+        # convert it back to long format
+        proportions_df = pivoted.melt(id_vars=['model_name', 'framing', 'true_state'], var_name='model_answer_coded', value_name='proportion')
+        # rename the columns
+        proportions_df = proportions_df.rename(columns={'model_answer_coded': 'utterance'})
+
+    elif args.task == "literal_semantics":
+        # group by model_name, framing, state, and given_utterance and count the number of each model_answer
+        grouped = df_valid.groupby(['model_name', 'framing', 'true_state', 'given_utterance'])['model_answer'].value_counts(normalize=True).reset_index(name='proportion')
+        
+        pivoted = grouped.pivot_table(index=['model_name', 'framing', 'true_state', 'given_utterance'], columns='model_answer', values='proportion').reset_index()
+        pivoted = pivoted.fillna(0)
+
+        # convert it back to long format
+        proportions_df = pivoted.melt(id_vars=['model_name', 'framing', 'true_state', 'given_utterance'], var_name='model_answer', value_name='proportion')
+        
+        # select only where model_answer is "yes"
+        proportions_df = proportions_df[proportions_df['model_answer'] == "yes"]
+
+        # print number of unique proportions for model_answer = "yes"
+        print(proportions_df['proportion'].value_counts())
+
+    else:
+        assert False, f"Unrecognized task {args.task} for model type {args.model_type}"
+
+    print(proportions_df)
+    # save processed llm output
+    proportions_df.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-proportions.pickle")
+    
+    return proportions_df
+
+
+
+def convert_politeness_df_to_json(df):
     """
     Convert a DataFrame with columns [model_name, framing, true_state, utterance, proportion]
     to a nested JSON structure of the format:
@@ -160,7 +227,9 @@ def convert_df_to_json(args, df):
     """
     # Initialize the result dictionary
     result = {}
-    
+    # select data for where model_answer == yes
+    df = df[df['model_answer'] == "yes"]
+
     # Group by model_name and framing combination first
     for model_name in df['model_name'].unique():
         model_data = df[df['model_name'] == model_name]
@@ -188,15 +257,41 @@ def convert_df_to_json(args, df):
                     proportion = row['proportion']
                     result[model_framing_key][true_state_key][utterance] = proportion
 
-    # print the result
-    print(json.dumps(result, indent=4))
-
-    # save the result to a JSON file
-    with open(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}.json", "w") as f:
-        json.dump(result, f, indent=4)
-
     return result
 
+def convert_literal_semantics_df_to_json(df):
+    """
+    Convert a DataFrame with columns [model_name, framing, true_state, given_utterance, proportion]
+    to a nested JSON structure of the format for each utterance:
+    model_name_framing: {
+        "state": [1, 2, 3, 4, 5],
+        "utterance": [proportion_state_1, proportion_state_2, ...],
+        "utterance": [proportion_state_1, proportion_state_2, ...],
+        ...
+    }
+    """
+
+    result = {}
+    
+    # Get unique values
+    states = [int(s) for s in sorted(df['true_state'].unique())]
+    
+    # Group by model_name and framing
+    for (model, framing), group in df.groupby(['model_name', 'framing']):
+        key = f"{model}_{framing}"
+        result[key] = {"state": states}
+        
+        # Group by utterance and create proportion arrays
+        for utterance, utterance_group in group.groupby('given_utterance'):
+            # Create a list of proportions in order of states
+            proportions = [
+                utterance_group[utterance_group['true_state'] == state]['proportion'].values[0]
+                for state in states
+            ]
+            result[key][utterance] = proportions
+
+    return result
+    
 
 #-----------------------------------------------
 # functions for literal semantics task
@@ -320,15 +415,25 @@ def main():
 
     # Outputs of HF models are already in the correct format
     # Need to convert API model outputs to the same format
-    # WORKS FOR POLITENESS TASK --> NEED TO GET WORKING FOR LITERAL SEMANTICS TASK
     if args.model_type == "api":
-        target_col = "model_answer"
         client = OpenAI(api_key=args.api_key)
-        df_long = process_model_answers(args, all_data, client)
-        # convert the dataframe to a nested JSON structure
-        json_data = convert_df_to_json(args, df_long)
 
+        if args.task == "politeness":
+            mc_options = ["a", "b", "c", "d", "e", "f", "g", "h"]
+            proportions_df = get_answer_proportions(args, mc_options, all_data, client)
+            proportions_df = convert_politeness_df_to_json(proportions_df)
 
+        elif args.task == "literal_semantics":
+            mc_options = ["yes", "no"]
+            proportions_df = get_answer_proportions(args, mc_options, all_data, client)
+            proportions_df = convert_literal_semantics_df_to_json(proportions_df)
+        
+        # print the result
+        print(json.dumps(proportions_df, indent=4))
+
+        # save the result to a JSON file
+        with open(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-proportions.json", "w") as f:
+            json.dump(proportions_df, f, indent=4)
         
     # else:
     #     target_col = "max_prob_answer_coded"
