@@ -1,0 +1,154 @@
+{
+    "llama-instruct": {
+        "first_1": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "first_2": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "first_3": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "first_4": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "first_5": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "second_1": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "second_2": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "second_3": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "second_4": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "second_5": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "third_1": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "third_2": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "third_3": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "third_4": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        },
+        "third_5": {
+            "not_amazing": NaN,
+            "not_bad": NaN,
+            "not_good": NaN,
+            "not_terrible": NaN,
+            "yes_amazing": NaN,
+            "yes_bad": NaN,
+            "yes_good": NaN,
+            "yes_terrible": NaN
+        }
+    }
+}

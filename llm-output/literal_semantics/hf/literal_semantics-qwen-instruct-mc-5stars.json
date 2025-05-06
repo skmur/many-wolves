@@ -1,0 +1,54 @@
+{
+    "qwen-instruct": {
+        "third_1": {
+            "not_amazing": 1.0,
+            "not_bad": 0.0,
+            "not_good": 1.0,
+            "not_terrible": 0.0,
+            "yes_amazing": NaN,
+            "yes_bad": 1.0,
+            "yes_good": NaN,
+            "yes_terrible": 1.0
+        },
+        "third_2": {
+            "not_amazing": 1.0,
+            "not_bad": 0.34293470054864883,
+            "not_good": 0.8938931751021972,
+            "not_terrible": 0.7536412558876551,
+            "yes_amazing": NaN,
+            "yes_bad": 0.6968591693043709,
+            "yes_good": 0.0,
+            "yes_terrible": NaN
+        },
+        "third_3": {
+            "not_amazing": 0.9992129536775443,
+            "not_bad": 1.0,
+            "not_good": NaN,
+            "not_terrible": 1.0,
+            "yes_amazing": 0.0,
+            "yes_bad": NaN,
+            "yes_good": 0.43527440334741885,
+            "yes_terrible": NaN
+        },
+        "third_4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.8776320016154876,
+            "not_good": 0.0,
+            "not_terrible": 1.0,
+            "yes_amazing": 0.0924868561900579,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "third_5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.8121101805567741,
+            "yes_amazing": 1.0,
+            "yes_bad": NaN,
+            "yes_good": 1.0,
+            "yes_terrible": NaN
+        }
+    }
+}
