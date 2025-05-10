@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import argparse
 import json
+import numpy as np
 
 from scipy.stats import beta
 from openai import OpenAI
@@ -19,6 +20,7 @@ def load_and_print_dataframes(args):
     all_dataframes = []
     for filename in os.listdir(directory):
         if "all" not in filename and filename.endswith(".pickle"):
+            print(filename)
             file_path = os.path.join(directory, filename)
             print(f"Loading {file_path}")
             with open(file_path, "rb") as f:
@@ -38,40 +40,43 @@ def print_basic_stats(df):
     """
     Prints basic statistics of the dataframe.
     """
-    print("Basic Statistics:")
-    print(f"Number of rows: {len(df)}")
-    print(f"Number of unique model names: {df['model_name'].nunique()}")
-    # check the number of rows for each model name
-    print("Number of rows for each model name:")
-    print(df['model_name'].value_counts())
-    print(f"Number of unique task versions: {df['task_version'].nunique()}")
-    print(f"Number of unique true states: {df['true_state'].nunique()}")
-    print(f"Number of unique framings: {df['framing'].nunique()}")
-    # group by model_name and framing and true_state and count the number of unique vignette_ids
-    grouped = df.groupby(['model_name', 'framing', 'true_state'])['vignette_id'].nunique().reset_index()
-    print(grouped)
-    print("--"*50)
-
+    print(df.columns)
+    print(df['model_answer'])
+    # print("Basic Statistics:")
+    # print(f"Number of rows: {len(df)}")
+    # print(f"Number of unique model names: {df['model_name'].nunique()}")
+    # # check the number of rows for each model name
+    # print("Number of rows for each model name:")
+    # print(df['model_name'].value_counts())
+    # print(f"Number of unique task versions: {df['task_version'].nunique()}")
+    # print(f"Number of unique true states: {df['true_state'].nunique()}")
+    # print(f"Number of unique framings: {df['framing'].nunique()}")
+    # # group by model_name and framing and true_state and count the number of unique vignette_ids
+    # grouped = df.groupby(['model_name', 'framing', 'true_state'])['vignette_id'].nunique().reset_index()
+    # print(grouped)
+    # print("--"*50)
 
 def gpt_as_judge(client, mc_options, prompt, model_answer):   
     response = client.chat.completions.create(
         model="gpt-4o-2024-08-06",
         messages=[
-            {"role": "system", "content": "Another LLM was given a set of answer options and a prompt, and asked to output an answer. Sometimes that answer doesn't exactly match the provided answer options. Your job is to determine which of the answer options the model's answer is selecting. Respond ONLY with one of the possible answer options"},
-            {"role": "user", "content": f"The answer options are: {mc_options} \n\nThe other LLM was given the following prompt: {prompt} and it gave the following answer: {model_answer}\n\n Which of the above answer options did the LLM select? If none, say, respond with \"invalid answer\" Your answer:"}
+            {"role": "system", "content": f"Another LLM was given a set of answer options and a prompt, and asked to output an answer. Sometimes that answer doesn't exactly match the provided answer options. Your job is to determine which of the answer options the model's answer is selecting, or if none, respond with \"INVALID ANSWER\". Respond ONLY with one of the possible answer options"},
+            {"role": "user", "content": f"Another LLM was given the following prompt: {prompt}\n\nIt gave the following answer: {model_answer}\n\nThe valid answer options are: {mc_options}\n\nWhich of the above answer options did the LLM select? If none of them, respond with \"INVALID ANSWER\"\n\nYour answer:"}
         ]
     )  
 
     return response.choices[0].message.content
 
-
-def process_model_answers(args, mc_options, df, client):
+def impute_valid_answers(args, mc_options, df, client):
     """
-    Processes the model answers and adds a column with the judge's response.
+    Impute valid answers using gpt as judge for answers outside of valid formats.
     """
+    # split model_answer on \n and take the first part
+    df['model_answer'] = df['model_answer'].str.split("\n").str[0]
+    df['model_answer'] = df['model_answer'].str.split(")").str[0]
 
     if args.task == "politeness":
-        length_threshold = 50
+        length_threshold = 25
     elif args.task == "literal_semantics":
         length_threshold = 10
 
@@ -84,8 +89,7 @@ def process_model_answers(args, mc_options, df, client):
     if not short_answers.empty:
         df.loc[mask, 'model_answer'] = (short_answers
                                         .str.lower()
-                                        .str.split(".", n=1).str[0]
-                                        .str.split("\n", n=1).str[0])
+                                        .str.split(".", n=1).str[0])
 
     long_answer_indices = df[~mask].index
 
@@ -93,123 +97,156 @@ def process_model_answers(args, mc_options, df, client):
         row = df.loc[idx]
         prompt = row['prompt']
         model_answer = row['model_answer']
+        print(row['model_name'])
         
         # Call judge function
         judge_response = gpt_as_judge(client, mc_options, prompt, model_answer)
-        print(f"Model answer for index {idx}: {model_answer}")
-        print(f"Judge response for index {idx}: {judge_response}")
-        # lower case the judge response and strip quotes
-        judge_response = judge_response.lower().strip().replace('"', '').replace("'", "")
+
+        if judge_response == "INVALID ANSWER":
+            print(f"Judge response: {judge_response}")
+        else:
+            print(f"{model_answer} -> {judge_response}")
+            # lower case the judge response and strip quotes
+            judge_response = judge_response.lower().strip().replace('"', '').replace("'", "")
 
         # Update dataframe with judge response
-        df.at[idx, 'model_answer_valid'] = judge_response in mc_options
         df.at[idx, 'model_answer'] = judge_response
+        print("--------------------")
 
-    # get valid model answers
+    #------------------------------
     df['model_answer_valid'] = df['model_answer'].apply(lambda x: x in mc_options if isinstance(x, str) else False)
+
     # Group by relevant columns and calculate statistics in one operation
-    grouped = df.groupby(['model_name', 'framing', 'true_state', 'given_utterance'])['model_answer_valid'].agg(
+    grouped_validity = df.groupby(['model_name', 'framing', 'true_state', 'given_utterance'])['model_answer_valid'].agg(
         n_valid_model_answer=('sum'),
         n_total_model_answer=('count')
     ).reset_index()
-    grouped['proportion_valid_model_answer'] = grouped['n_valid_model_answer'] / grouped['n_total_model_answer']
+    grouped_validity['proportion_valid_model_answer'] = grouped_validity['n_valid_model_answer'] / grouped_validity['n_total_model_answer']
     # Sort by proportion of valid answers
-    grouped = grouped.sort_values(by='proportion_valid_model_answer', ascending=True)
-    print("Proportion of valid model answers:")
-    print(grouped)
-    assert (grouped['proportion_valid_model_answer'] > 0.8).all(), "Some models have fewer than 80% valid model answers"
+    grouped_validity = grouped_validity.sort_values(by='proportion_valid_model_answer', ascending=True)
+    assert (grouped_validity['proportion_valid_model_answer'] > 0.8).all(), "Some models have fewer than 80% valid model answers"
 
-    if args.task == "politeness":
-        mc_options = ["a", "b", "c", "d", "e", "f", "g", "h"]
+    return df
 
-        # if model_answer is valid, get index of the model_answer in mc_options
-        df['model_answer_index'] = df['model_answer'].apply(lambda x: mc_options.index(x) if isinstance(x, str) and x in mc_options else None)
-        # make the column int not float
-        df['model_answer_index'] = df['model_answer_index'].astype('Int64')
-        print(df['model_answer_index'])
-        # if model_answer is valid, get the corresponding option_order
-        df['model_answer_coded'] = df.apply(lambda x: x['option_order'][x['model_answer_index']] if x['model_answer_valid'] else None, axis=1)
 
-        # select rows where model_answer is valid
-        df_valid = df[df['model_answer_valid'] == True]
-        # make sure all values in model_answer_coded are in the list of options
-        utterance_options = ['not_amazing', 'not_bad', 'not_good', 'not_terrible', 
-                        'yes_amazing', 'yes_bad', 'yes_good', 'yes_terrible']
-        assert df_valid['model_answer_coded'].isin(utterance_options).all(), "Some model_answer_coded values are not in the list of options"
+def convert_literal_semantics_df_to_json(df, target_col="posterior_mean"):
+    """
+    Convert a DataFrame with columns [model_name, framing, true_state, given_utterance, proportion]
+    to a nested JSON structure of the format for each utterance:
+    model_name_framing: {
+        "state": [1, 2, 3, 4, 5],
+        "utterance": [proportion_state_1, proportion_state_2, ...],
+        "utterance": [proportion_state_1, proportion_state_2, ...],
+        ...
+    }
+    """
+    result = {}
+    
+    # Get unique values
+    states = [int(s) for s in sorted(df['true_state'].unique())]
+    
+    # Group by model_name and framing
+    for (model, framing), group in df.groupby(['model_name', 'framing']):
+        key = f"{model}_{framing}"
+        result[key] = {"state": states}
+        
+        # Group by utterance and create proportion arrays
+        for utterance, utterance_group in group.groupby('given_utterance'):
+            # Create a list of proportions in order of states
+            proportions = [
+                utterance_group[utterance_group['true_state'] == state][target_col].values[0]
+                for state in states
+            ]
+            result[key][utterance] = proportions
 
-    elif args.task == "literal_semantics":
-        mc_options = ["yes", "no"]
+    return result
+    
+def process_literal_semantics(args, df, client):
+    """
+    Process the model answers for the literal semantics task.
+    Specifically, use gpt as judge to get answers outside of valid formats,
+    get counts of "yes" answers for each combination of {model_name, framing, true_state, given_utterance},
+    calculate posterior mean instead of directly using proportions to avoid 0 values.
+    """
+    mc_options = ["yes", "no"]
+    utterance_options = ['yes', 'no']
 
-        # select rows where model_answer is valid
-        df_valid = df[df['model_answer_valid'] == True]
-        # make sure all values in model_answer_coded are in the list of options
-        utterance_options = ['yes', 'no']
-        assert df_valid['model_answer'].isin(utterance_options).all(), "Some model_answer values are not in the list of options"
+    #-----------------------------
+    # STEP 1: process model answers and
+    # use gpt as judge for answers outside of valid formats
+    # print validity stats for each model/framing/true_state/given_utterance
+    #-----------------------------
+    print("Processing model answers and returning df of valid answers...")
+    df_processed = impute_valid_answers(args, mc_options, df, client)
 
-    else:
-        assert False, f"Unrecognized task {args.task} for model type {args.model_type}"
-
-    #save 
+    # select rows where model_answer is valid
+    df_valid = df_processed[df_processed['model_answer_valid'] == True]
+    # make sure all values in model_answer_coded are in the list of options
+    assert df_valid['model_answer'].isin(utterance_options).all(), "Some model_answer values are not in the list of options"
     df_valid.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-validresponses.pickle")
-    return df_valid
-    
 
-def get_answer_proportions(args, all_data_df, mc_options, client):
-    """
-    Get the proportions of each model answer for each model and framing.
-    """
+    #----------------------------
+    # STEP 2: estimate proportions of each given_utterance through the posterior mean
+    # of the beta-binomial distribution
+    #----------------------------
+    print("Calculating posterior mean for each model/framing/true_state/given_utterance...")
+    # map target_col to 0 and 1
+    df_valid['model_answer'] = df_valid['model_answer'].map({"yes": 1, "no": 0})
+    # select only the columns we need
+    df_valid = df_valid[["vignette_id", "model_name", "framing", "true_state", "given_utterance", "model_answer"]]
 
-    # if valid responses are already saved, load them
-    if os.path.exists(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-validresponses.pickle"):
-        print("Loading valid responses from pickle file")
-        df_valid = pd.read_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-validresponses.pickle")
-    else:   
-        print("Valid responses not found, processing model answers...")
-        # process the model answers and get the proportions
-        df_valid = process_model_answers(args, mc_options, all_data_df, client)
+    # Group by true_state and given_utterance
+    grouped_counts = df_valid.groupby(['model_name', 'framing', 'true_state', 'given_utterance'])['model_answer'].agg(['sum', 'count']).reset_index()
+    grouped_counts.rename(columns={'sum': 'successes', 'count': 'trials'}, inplace=True)
 
+    # Calculate posterior and MAP estimate
+    results = []
 
-    if args.task == "politeness":
-        # group by model_name and framing and true_state and model_answer_coded and count the proportion of each model_answer_coded
-        grouped = df_valid.groupby(['model_name', 'framing', 'true_state'])['model_answer_coded'].value_counts(normalize=True).reset_index(name='proportion')
-        print(grouped)
+    for _, row in grouped_counts.iterrows():
+        state = row['true_state']
+        framing = row['framing']
+        utterance = row['given_utterance']
+        successes = row['successes']
+        trials = row['trials']
+        model_name = row['model_name']
+        failures = trials - successes
 
-        # pivot the table to get the proportions for each model_answer_coded
-        pivoted = grouped.pivot_table(index=['model_name', 'framing', 'true_state'], columns='model_answer_coded', values='proportion').reset_index()
-        # fill NaN values with 0
-        pivoted = pivoted.fillna(0)
+        # Uniform prior Beta(1,1)
+        alpha_post = successes + 1
+        beta_post = failures + 1
 
-        # convert it back to long format
-        proportions_df = pivoted.melt(id_vars=['model_name', 'framing', 'true_state'], var_name='model_answer_coded', value_name='proportion')
-        # rename the columns
-        proportions_df = proportions_df.rename(columns={'model_answer_coded': 'utterance'})
+        # get the posterior mean instead of mode to solve the problem of 0 values
+        mean = alpha_post / (alpha_post + beta_post)
 
-    elif args.task == "literal_semantics":
-        # group by model_name, framing, state, and given_utterance and count the number of each model_answer
-        grouped = df_valid.groupby(['model_name', 'framing', 'true_state', 'given_utterance'])['model_answer'].value_counts(normalize=True).reset_index(name='proportion')
-        
-        pivoted = grouped.pivot_table(index=['model_name', 'framing', 'true_state', 'given_utterance'], columns='model_answer', values='proportion').reset_index()
-        pivoted = pivoted.fillna(0)
+        results.append({
+            'model_name': model_name,
+            'framing': framing,
+            'true_state': state,
+            'given_utterance': utterance,
+            'successes': successes,
+            'trials': trials,
+            'posterior_alpha': alpha_post,
+            'posterior_beta': beta_post,
+            'posterior_mean': round(mean, 4),
+            'proportion': round(successes / trials, 4),
+        })
 
-        # convert it back to long format
-        proportions_df = pivoted.melt(id_vars=['model_name', 'framing', 'true_state', 'given_utterance'], var_name='model_answer', value_name='proportion')
-        
-        # select only where model_answer is "yes"
-        proportions_df = proportions_df[proportions_df['model_answer'] == "yes"]
+        posterior_df = pd.DataFrame(results)
 
-        # print number of unique proportions for model_answer = "yes"
-        print(proportions_df['proportion'].value_counts())
+    print(posterior_df)
+    posterior_df.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-proportions.pickle")
 
-    else:
-        assert False, f"Unrecognized task {args.task} for model type {args.model_type}"
+    # ---------------------------------
+    # STEP 3: convert the dataframe to a JSON-like structure
+    # ---------------------------------
+    print("Converting dataframe to JSON-like structure for RSA model...")
+    json_posterior = convert_literal_semantics_df_to_json(posterior_df, target_col="posterior_mean")
+    # print the result
+    print(json.dumps(json_posterior, indent=4))
 
-    print(proportions_df)
-    # save processed llm output
-    proportions_df.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-proportions.pickle")
-    
-    return proportions_df
-
-
+    # save the result to a JSON file
+    with open(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-forRSA.json", "w") as f:
+        json.dump(json_posterior, f, indent=4)
 
 def convert_politeness_df_to_json(df):
     """
@@ -227,8 +264,8 @@ def convert_politeness_df_to_json(df):
     """
     # Initialize the result dictionary
     result = {}
-    # select data for where model_answer == yes
-    df = df[df['model_answer'] == "yes"]
+    # rename model_answer_coded to utterance
+    df = df.rename(columns={'model_answer_coded': 'utterance'})
 
     # Group by model_name and framing combination first
     for model_name in df['model_name'].unique():
@@ -259,132 +296,102 @@ def convert_politeness_df_to_json(df):
 
     return result
 
-def convert_literal_semantics_df_to_json(df):
+def process_politeness(args, df, client):
     """
-    Convert a DataFrame with columns [model_name, framing, true_state, given_utterance, proportion]
-    to a nested JSON structure of the format for each utterance:
-    model_name_framing: {
-        "state": [1, 2, 3, 4, 5],
-        "utterance": [proportion_state_1, proportion_state_2, ...],
-        "utterance": [proportion_state_1, proportion_state_2, ...],
-        ...
-    }
+    Processes the model answers and adds a column with the judge's response.
     """
+    mc_options = ["a", "b", "c", "d", "e", "f", "g", "h"]
+    utterance_options = ['not_amazing', 'not_bad', 'not_good', 'not_terrible', 
+                       'yes_amazing', 'yes_bad', 'yes_good', 'yes_terrible']
+    scenarios_df = pd.read_csv("../task-data/politeness-vignettes-all-framings-5stars.csv")
+    scenarios_df = scenarios_df[["vignette_id", "framing", "true_state", "BB"]]
+    print(scenarios_df.columns)
+    print(scenarios_df.head())
 
-    result = {}
-    
-    # Get unique values
-    states = [int(s) for s in sorted(df['true_state'].unique())]
-    
-    # Group by model_name and framing
-    for (model, framing), group in df.groupby(['model_name', 'framing']):
-        key = f"{model}_{framing}"
-        result[key] = {"state": states}
-        
-        # Group by utterance and create proportion arrays
-        for utterance, utterance_group in group.groupby('given_utterance'):
-            # Create a list of proportions in order of states
-            proportions = [
-                utterance_group[utterance_group['true_state'] == state]['proportion'].values[0]
-                for state in states
-            ]
-            result[key][utterance] = proportions
-
-    return result
-    
-
-#-----------------------------------------------
-# functions for literal semantics task
-#-----------------------------------------------
-
-def get_meaning_function(args, all_data_df, target_col):
-    """
-    Get the state-utterance pairs and their MAP estimates and proportions for each model's data for use in RSA model.
-    """
-     # remove rows where target_col is "invalid"
-    all_data_df = all_data_df[all_data_df[target_col] != "invalid"]
-    # map target_col to 0 and 1
-    all_data_df[target_col] = all_data_df[target_col].map({"yes": 1, "no": 0})
-    # select only the columns we need
-    all_data_df = all_data_df[["vignette_id", "model_name", "task_version", "true_state", "given_utterance", target_col]]
-
-    print(all_data_df)
-    print(all_data_df.columns)
-
-    df = all_data_df.copy()
-
-    # Group by true_state and given_utterance
-    grouped = df.groupby(['true_state', 'given_utterance', 'model_name'])['max_prob_answer_coded'].agg(['sum', 'count']).reset_index()
-    grouped.rename(columns={'sum': 'successes', 'count': 'trials'}, inplace=True)
-
-    # Calculate posterior and MAP estimate
-    results = []
-
-    for _, row in grouped.iterrows():
-        state = row['true_state']
-        utterance = row['given_utterance']
-        successes = row['successes']
-        trials = row['trials']
-        model_name = row['model_name']
-        failures = trials - successes
-
-        # Uniform prior Beta(1,1)
-        alpha_post = successes + 1
-        beta_post = failures + 1
-
-        # Posterior distribution
-        dist = beta(alpha_post, beta_post)
-
-        # MAP estimate: the mode of the Beta distribution
-        if alpha_post > 1 and beta_post > 1:
-            map_estimate = (alpha_post - 1) / (alpha_post + beta_post - 2)
+    # 2 options in this setting: 
+    # for closed "api" models, the model answers are completely unprocessed, so we need to calculate the proportions from counts of model_answer_coded
+    if args.model_type == "api":
+        # if valid responses are already saved, load them
+        if os.path.exists(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-validresponses.pickle"):
+            print("Loading valid responses from pickle file...")
+            df_valid = pd.read_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-validresponses.pickle")
         else:
-            map_estimate = 0.0 if alpha_post <= 1 and beta_post > 1 else 1.0 if beta_post <= 1 and alpha_post > 1 else 0.5
+            #-----------------------------
+            # STEP 1: process model answers and
+            # use gpt as judge for answers outside of valid formats.
+            # print validity stats for each model/framing/true_state/given_utterance
+            #-----------------------------
+            print("Processing model answers...")
+            df_processed = impute_valid_answers(args, mc_options, df, client)
 
-        results.append({
-            'model_name': model_name,
-            'true_state': state,
-            'given_utterance': utterance,
-            'successes': successes,
-            'trials': trials,
-            'posterior_alpha': alpha_post,
-            'posterior_beta': beta_post,
-            'MAP_estimate': round(map_estimate, 4),
-            'proportion': round(successes / trials, 4),
-        })
+            #-----------------------------
+            # STEP 2: get the index of the model_answer in the mc_options list
+            # and get the corresponding coded answer from option_order
+            #-----------------------------
+            df_processed['model_answer_index'] = df_processed['model_answer'].apply(lambda x: mc_options.index(x) if isinstance(x, str) and x in mc_options else None)
+            # make the column int not float
+            df_processed['model_answer_index'] = df_processed['model_answer_index'].astype('Int64')
+            print(df_processed['model_answer_index'])
+            # if model_answer is valid, get the corresponding option_order
+            df_processed['model_answer_coded'] = df_processed.apply(lambda x: x['option_order'][x['model_answer_index']] if x['model_answer_valid'] else None, axis=1)
+            # drop the model_answer_index column
+            df_processed = df_processed.drop(columns=['model_answer_index'])
 
-        posterior_df = pd.DataFrame(results)
+            print(df_processed['model_answer_coded'].value_counts())
 
-    print(posterior_df)
-        
-    # Display result
-    for model in posterior_df['model_name'].unique():
-        model_df = posterior_df[posterior_df['model_name'] == model]
-        # Start building the JS-like structure
-        output = f'var literalSemantics_{model.replace("-", "_")} = {{\n'
-        output += '  "state": [1, 2, 3, 4, 5],\n'
+            # select rows where model_answer is valid
+            df_valid = df_processed[df_processed['model_answer_valid'] == True]
+            # make sure all values in model_answer_coded are in the list of options
+            assert df_valid['model_answer_coded'].isin(utterance_options).all(), "Some model_answer values are not in the list of options"
+            df_valid.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-validresponses.pickle")
 
-        # Get unique utterances
-        utterances = model_df['given_utterance'].unique()
+        #------------------------------
+        # STEP 2: merge with scenarios_df to get the BB column
+        #------------------------------
+        print("Merging with scenarios_df to get the BB column...")
+        df_valid = df_valid.merge(scenarios_df, on=["vignette_id", "framing", "true_state"], how="left")
+        print(df_valid.columns)
 
-        for utterance in utterances:
-            values = []
-            for state in range(1,6):
-                row = model_df[(model_df['true_state'] == state) & (model_df['given_utterance'] == utterance)]
-                if not row.empty:
-                    value = round(float(row['MAP_estimate'].values[0]), 4)
-                else:
-                    value = None  # or 0.0 or whatever default makes sense
-                values.append(value)
+        #-----------------------------
+        # STEP 3: get proportions of each model_answer_coded
+        # for each combination of {model_name, framing, true_state}
+        #-----------------------------
+        cols_to_groupby = ['model_name', 'framing', 'true_state']
+        # group by model_name and framing and true_state and model_answer_coded and count the proportion of each model_answer_coded
+        grouped_proportions = df_valid.groupby(cols_to_groupby)['model_answer_coded'].value_counts(normalize=True).reset_index(name='proportion')
 
-            # Format the JS array
-            value_str = ",".join(str(v) if v is not None else "null" for v in values)
-            output += f'  "{utterance}": [{value_str}],\n'
+        # pivot the table to get the proportions for each model_answer_coded
+        pivoted_proportions = grouped_proportions.pivot_table(index=cols_to_groupby, columns='model_answer_coded', values='proportion').reset_index()
+        # fill NaN values with 0
+        pivoted_proportions = pivoted_proportions.fillna(0)
 
-        output = output.rstrip(',\n') + '\n};\n'
+        # convert it back to long format
+        df_proportions = pivoted_proportions.melt(id_vars=cols_to_groupby, var_name='model_answer_coded', value_name='proportion')
+        print(df_proportions)
+        # rename the columns
+        df_proportions = df_proportions.rename(columns={'model_answer_coded': 'utterance'})
+        df_proportions.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-proportions.pickle")
 
-        # Print or write to file
-        print(output)
+    # for open "hf" models we groupby relevant columns and get average of normalized_probabilities 
+    elif args.model_type == "hf":
+        print("Merging with scenarios_df to get the BB column...")
+        df = df.merge(scenarios_df, on=["vignette_id", "framing", "true_state"], how="left")
+        print(df.columns)
+
+        # group by model_name and framing and true_state and given_utterance and get the average of normalized_probabilities
+        grouped_proportions = df.groupby(['model_name', 'framing', 'true_state', 'BB'])['reordered_probs'].apply(lambda x: np.mean(np.array(x.tolist()), axis=0)).reset_index()
+
+    #-----------------------------
+    # STEP 4: convert the dataframe to a JSON-like structure
+    #-----------------------------
+    print("Converting dataframe to JSON-like structure for RSA model...")
+    json_proportions = convert_politeness_df_to_json(df_proportions)
+    # print the result
+    print(json.dumps(json_proportions, indent=4))
+    # save the result to a JSON file
+    with open(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-forRSA.json", "w") as f:
+        json.dump(json_proportions, f, indent=4)
+    
 
 
 def parse_args():
@@ -412,34 +419,35 @@ def main():
     print(all_data.head())
 
     print_basic_stats(all_data)
+    client = OpenAI(api_key=args.api_key)
 
-    # Outputs of HF models are already in the correct format
-    # Need to convert API model outputs to the same format
-    if args.model_type == "api":
-        client = OpenAI(api_key=args.api_key)
+    if args.task == "literal_semantics":
+        process_literal_semantics(args, all_data, client)
+    elif args.task == "politeness":
+        process_politeness(args, all_data, client)
+    else:
+        assert False, f"Unrecognized task {args.task} for model type {args.model_type}"
 
-        if args.task == "politeness":
-            mc_options = ["a", "b", "c", "d", "e", "f", "g", "h"]
-            proportions_df = get_answer_proportions(args, mc_options, all_data, client)
-            proportions_df = convert_politeness_df_to_json(proportions_df)
+    # # Outputs of HF models are already in the correct format
+    # # Need to convert API model outputs to the same format
+    # if args.model_type == "api":
+    #     client = OpenAI(api_key=args.api_key)
 
-        elif args.task == "literal_semantics":
-            mc_options = ["yes", "no"]
-            proportions_df = get_answer_proportions(args, mc_options, all_data, client)
-            proportions_df = convert_literal_semantics_df_to_json(proportions_df)
+    #     if args.task == "politeness":
+    #         mc_options = ["a", "b", "c", "d", "e", "f", "g", "h"]
+    #         proportions_df = get_answer_proportions(args, mc_options, all_data, client)
+    #         proportions_df = convert_politeness_df_to_json(proportions_df)
+
+    #     elif args.task == "literal_semantics":
+    #         mc_options = ["yes", "no"]
+    #         proportions_df = get_answer_proportions(args, mc_options, all_data, client)
+    #         proportions_df = convert_literal_semantics_df_to_json(proportions_df)
         
-        # print the result
-        print(json.dumps(proportions_df, indent=4))
-
-        # save the result to a JSON file
-        with open(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-proportions.json", "w") as f:
-            json.dump(proportions_df, f, indent=4)
-        
-    # else:
-    #     target_col = "max_prob_answer_coded"
-    #     if args.task == "literal_semantics":
-    #         get_meaning_function(args, all_data, target_col)
-    #     elif args.task == "politeness":
+    # elif args.model_type == "hf":
+    #     if args.task == "politeness":
+    #         mc_options = ["a", "b", "c", "d", "e", "f", "g", "h"]
+    #         proportions_df = get_answer_proportions(args, mc_options, all_data, client)
+    #     elif args.task == "literal_semantics":
     #         pass
     #     else:
     #         assert False, f"Unrecognized task {args.task} for model type {args.model_type}"
