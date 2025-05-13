@@ -1,0 +1,202 @@
+///fold:
+var utterances = [
+  "yes_terrible","yes_bad","yes_good","yes_amazing",
+  "not_terrible","not_bad","not_good","not_amazing"
+  ];
+  
+  var states = [1,2,3,4,5];
+  
+  var isNegation = function(utt){
+  return (utt.split("_")[0] == "not")
+  };
+  
+  var marginalize = function(dist, key){
+  return Infer({model: function(){ sample(dist)[key] }})
+  }
+  
+  var cost_yes = 1;
+  var cost_neg = 1;
+  // var speakerOptimality = 4.5;
+  
+  var round = function(x){
+  return Math.round(x * 100) / 100
+  }
+  
+  var weightBins = map(round, _.range(0,1, 0.05))
+  var phiWeights = repeat(weightBins.length, function(){1})
+  
+  var uttCosts = map(function(u) {
+  return isNegation(u) ? Math.exp(-cost_neg) : Math.exp(-cost_yes)
+  }, utterances)
+  
+  var utterancePrior = Infer({model: function(){
+  return utterances[discrete(uttCosts)]
+  }});
+  ///
+  
+  var mainTaskData = json.read('../llm-output/politeness/api/all-politeness-5stars-forRSA.json')
+  var literalSemanticsData = json.read('../llm-output/literal_semantics/api/all-literal_semantics-5stars-forRSA.json') 
+
+  // var mainTaskData = json.read('../llm-output/politeness/hf/all-politeness-dpo-5stars-forRSA.json')
+  // var literalSemanticsData = json.read('../llm-output/literal_semantics/hf/all-literal_semantics-dpo-5stars-forRSA.json')
+
+  var subdictKeys = Object.keys(mainTaskData)
+  // // var subdictKeys = subdictKeys.slice(subdictKeys.indexOf('qwen-instruct-checkpoint500_uf-dpo_first'))
+  // var subdictKeys = ['qwen-instruct-checkpoint500_hh-rlhf-dpo_first', 'qwen-instruct-checkpoint500_hh-rlhf-dpo_second', 'qwen-instruct-checkpoint500_hh-rlhf-dpo_third']
+  console.log(subdictKeys)
+  
+  // Loop over each subdictionary
+  map(function(key) {
+    console.log("\n\nProcessing subdictionary:", key)
+    // get model name and append "_third" to it since all literal_semantics data was gathered in third person framing
+    var keySplit = key.split("_");
+    console.log(keySplit)
+    
+    // // uncomment for "hf" models
+    // var model_name = keySplit[0];
+    // var alignment = keySplit[1];
+    // var framing = keySplit[2];
+    // console.log("model: " + model_name + " alignment: " + alignment + " framing: " + framing)
+    // var literalSemanticsKey = model_name + "_" + alignment + "_third"
+
+    // uncomment for "api" models
+    var model_name = keySplit[0];
+    var framing = keySplit[1];
+    console.log("model: " + model_name + "framing: " + framing)
+    var literalSemanticsKey = model_name + "_third"
+    console.log(literalSemanticsKey)
+    
+    // Create a new object for the current subdictionary
+    var currentMainTaskData = mainTaskData[key];
+    var currentLiteralSemanticsData = literalSemanticsData[literalSemanticsKey];
+  
+    // console.log("Data for", key, ":")
+    // console.log(currentLiteralSemanticsData)
+    // console.log(currentMainTaskData)
+
+    var meaning = function(words, state){
+      return flip(currentLiteralSemanticsData[words][state]);
+    };
+    
+    var listener0 = cache(function(utterance) {
+    Infer({model: function(){
+        var state = uniformDraw(states);
+        var m = meaning(utterance, state);
+        condition(m);
+        return state;
+    }})
+    }, 10000);
+    
+    var speaker1 = function(state, phi, speakerOptimality) {
+    Infer({model: function(){
+    
+        var utterance = sample(utterancePrior);
+        var L0 = listener0(utterance);
+    
+        var utilities = {
+        inf: L0.score(state), // log P(s | u)
+        soc: expectation(L0) // E[s]
+        }
+        var speakerUtility = phi * utilities.inf +
+            (1-phi) * utilities.soc;
+        
+        factor(speakerOptimality*speakerUtility);
+    
+        var utt = utterance.split("_")
+        return {
+        "utterance particle": utt[0], utterance: utt[1]
+        }
+    }})
+    };
+    
+    var utteranceDictList = [{"utterance particle":"not","utterance":"terrible"}, 
+        {"utterance particle":"yes","utterance":"terrible"}, 
+        {"utterance particle":"not","utterance":"bad"},
+        {"utterance particle":"not","utterance":"good"},
+        {"utterance particle":"yes","utterance":"bad"},
+        {"utterance particle":"not","utterance":"amazing"},
+        {"utterance particle":"yes","utterance":"good"},
+        {"utterance particle":"yes","utterance":"amazing"}]
+    
+    var inferWeightsFromData = function(data) {
+      return Infer({
+          method: 'MCMC',
+          samples: 5000,
+          burn: 1000,
+          model: function() {
+
+            var speakerOptimality = uniform(0,20); // following supp
+             
+            var phi = uniform(0,1);
+         
+            var result = map(function(state){
+              var modelSim = speaker1(state, phi, speakerOptimality);
+              // // Check that utterance probabilities are normalized --> they are
+              // var totalProb = sum(map(function(utt) {
+              //   return Math.exp(modelSim.score(utt));
+              // }, utteranceDictList));
+    
+              // console.log("Total probability for state " + state + ": " + totalProb);
+  
+              // Calculate KL divergence for this state
+              var stateKL = sum(map(function(utt){
+                  // Get model probability
+                  var modelProb = Math.exp(modelSim.score(utt));
+                
+                  // Get the corresponding data probability
+                  var expectedUtterance = utt["utterance particle"] + "_" + utt["utterance"];
+                  var dataProportion = data[state][expectedUtterance];
+                  
+                  // Handle edge cases to avoid mathematical errors
+                  if (dataProportion === 0) {
+                      return 0; // Convention: 0 * log(0/q) = 0
+                  }
+                  
+                  if (modelProb === 0) {
+                      return 100; // Large penalty instead of Infinity to keep MCMC stable
+                  }
+                  
+                  // KL formula: p * log(p/q)
+                  return dataProportion * Math.log(dataProportion / modelProb);
+              }, utteranceDictList));
+              
+              return stateKL;
+          }, [1, 2, 3, 4, 5]);
+  
+          var resultMean = listMean(result)
+          var beta = 500;
+  
+          // cost
+          factor(-resultMean*beta) 
+  
+          return {
+              phi: phi,
+              alpha: speakerOptimality
+          }
+        }
+      });
+    };
+
+    // Run inference on this subdictionary
+    var bigResult = inferWeightsFromData(currentMainTaskData)
+
+    var phi_dist = Infer({method: "enumerate", model: function(){
+      var params = sample(bigResult)
+      return params.phi
+    }})
+
+    json.write("../rsa-output/s1-beta=500-MCMC=5000-burnin=1000/api/" + key + "-phi.json", phi_dist)
+
+    var alpha_dist = Infer({method: "enumerate", model: function(){
+      var params = sample(bigResult)
+      return params.alpha
+    }})
+
+    json.write("../rsa-output/s1-beta=500-MCMC=5000-burnin=1000/api/" + key + "-alpha.json", alpha_dist)
+
+    console.log("finished running: " + key)
+    console.log()
+    
+    return key
+  }, subdictKeys)
+    
