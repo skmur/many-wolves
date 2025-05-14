@@ -6,122 +6,7 @@ import seaborn as sns
 import tqdm
 import argparse
 from scipy.stats import beta
-
-
-def load_and_print_dataframes(args):
-    """
-    Unpickles and prints dataframes from the specified directory.
-    """
-    directory = f"../llm-output/{args.task}/"
-
-    all_dataframes = []
-    for filename in os.listdir(directory):
-        if filename.startswith(args.task) and filename.endswith(".pickle") and args.vignette_scale in filename:
-            file_path = os.path.join(directory, filename)
-            print(f"Loading {file_path}")
-            with open(file_path, "rb") as f:
-                df = pickle.load(f)
-                all_dataframes.append(df)
-
-    if all_dataframes:
-        combined_df = pd.concat(all_dataframes, ignore_index=True)
-        combined_df.to_pickle(f"{directory}/all-{args.task}-{args.vignette_scale}.pickle")
-        return combined_df
-    else:
-        assert False, "No dataframes found in the specified directory."
-
-#-----------------------------------------------
-# functions for literal semantics task
-#-----------------------------------------------
-
-def get_meaning_function(args, all_data_df, target_col):
-    """
-    Get the state-utterance pairs and their MAP estimates and proportions for each model's data for use in RSA model.
-    """
-     # remove rows where target_col is "invalid"
-    all_data_df = all_data_df[all_data_df[target_col] != "invalid"]
-    # map target_col to 0 and 1
-    all_data_df[target_col] = all_data_df[target_col].map({"yes": 1, "no": 0})
-    # select only the columns we need
-    all_data_df = all_data_df[["vignette_id", "model_name", "task_version", "true_state", "given_utterance", target_col]]
-
-    print(all_data_df)
-    print(all_data_df.columns)
-
-    df = all_data_df.copy()
-
-    # Group by true_state and given_utterance
-    grouped = df.groupby(['true_state', 'given_utterance', 'model_name'])['max_prob_answer_coded'].agg(['sum', 'count']).reset_index()
-    grouped.rename(columns={'sum': 'successes', 'count': 'trials'}, inplace=True)
-
-    # Calculate posterior and MAP estimate
-    results = []
-
-    for _, row in grouped.iterrows():
-        state = row['true_state']
-        utterance = row['given_utterance']
-        successes = row['successes']
-        trials = row['trials']
-        model_name = row['model_name']
-        failures = trials - successes
-
-        # Uniform prior Beta(1,1)
-        alpha_post = successes + 1
-        beta_post = failures + 1
-
-        # Posterior distribution
-        dist = beta(alpha_post, beta_post)
-
-        # MAP estimate: the mode of the Beta distribution
-        if alpha_post > 1 and beta_post > 1:
-            map_estimate = (alpha_post - 1) / (alpha_post + beta_post - 2)
-        else:
-            map_estimate = 0.0 if alpha_post <= 1 and beta_post > 1 else 1.0 if beta_post <= 1 and alpha_post > 1 else 0.5
-
-        results.append({
-            'model_name': model_name,
-            'true_state': state,
-            'given_utterance': utterance,
-            'successes': successes,
-            'trials': trials,
-            'posterior_alpha': alpha_post,
-            'posterior_beta': beta_post,
-            'MAP_estimate': round(map_estimate, 4),
-            'proportion': round(successes / trials, 4),
-        })
-
-        posterior_df = pd.DataFrame(results)
-
-    print(posterior_df)
-        
-    # Display result
-    for model in posterior_df['model_name'].unique():
-        model_df = posterior_df[posterior_df['model_name'] == model]
-        # Start building the JS-like structure
-        output = f'var literalSemantics_{model.replace("-", "_")} = {{\n'
-        output += '  "state": [1, 2, 3, 4, 5],\n'
-
-        # Get unique utterances
-        utterances = model_df['given_utterance'].unique()
-
-        for utterance in utterances:
-            values = []
-            for state in range(1,6):
-                row = model_df[(model_df['true_state'] == state) & (model_df['given_utterance'] == utterance)]
-                if not row.empty:
-                    value = round(float(row['MAP_estimate'].values[0]), 4)
-                else:
-                    value = None  # or 0.0 or whatever default makes sense
-                values.append(value)
-
-            # Format the JS array
-            value_str = ",".join(str(v) if v is not None else "null" for v in values)
-            output += f'  "{utterance}": [{value_str}],\n'
-
-        output = output.rstrip(',\n') + '\n};\n'
-
-        # Print or write to file
-        print(output)
+import numpy as np
 
 
 def plot_literal_semantics(args, all_data_df, target_col):
@@ -198,7 +83,7 @@ def plot_literal_semantics(args, all_data_df, target_col):
 
 
 
-def plot_politeness(args, all_data_df, target_col):
+def plot_politeness(args, all_data_df, target_col, plot_dir):
     """
     Get the proportions of each option type in model results and plot
     """
@@ -207,10 +92,16 @@ def plot_politeness(args, all_data_df, target_col):
     # set up data for plotting
     #---------------------------------------
 
-    cols = ["vignette_id", "model_name", "task_version", "true_state", "framing"]
-    cols = ["model_name", "task_version", "true_state"]
+    cols = ["model_name", "true_state", "framing", "alignment_dataset", "checkpoint_interval"]
+    model_order = ["llama-instruct", "qwen-instruct"]
+    dataset_order = ["uf", "hh-rlhf"]
+    param_order = ['phi', 'inf', 'soc', 'pres']
+    framing_order = ["first", "second", "third"]
+    dataset_order = ["uf", "hh-rlhf"]
+    col_order = [1, 2, 3, 4, 5]
+    utterance_options = ["yes_terrible", "yes_bad", "yes_good", "yes_amazing", "not_terrible", "not_bad", "not_good", "not_amazing"]
 
-    # remove rows where target_col is "invalid"
+    # select only rows where target_col is not "invalid"
     all_data_df = all_data_df[all_data_df[target_col] != "invalid"]
 
     grouped = all_data_df.groupby(cols)
@@ -222,11 +113,6 @@ def plot_politeness(args, all_data_df, target_col):
     counts_percentage = counts_percentage.reset_index()
     # pivot to long format
     counts_percentage = counts_percentage.melt(id_vars=cols, var_name=target_col, value_name="percentage")
-
-    # Desired model order
-    model_order = ["olmo-sft", "olmo-dpo", "olmo-rlvr", "tulu-sft", "tulu-dpo", "tulu-rlvr"]
-    # select data for the models we want to plot
-    counts_percentage = counts_percentage[counts_percentage["model_name"].isin(model_order)]
     
     # Set categorical ordering for model_name 
     counts_percentage["model_name"] = pd.Categorical(
@@ -235,27 +121,91 @@ def plot_politeness(args, all_data_df, target_col):
         ordered=True
     )
 
-    # print(counts_percentage["model_name"].value_counts())
-    output = {}
-    for state in counts_percentage["true_state"].unique():
-        print(f"state {state}")
-        selected_rows = counts_percentage[counts_percentage["true_state"] == state]
-        # select only tulu-sft
-        selected_rows = selected_rows[selected_rows["model_name"] == "tulu-sft"]
-        # print(selected_rows)
-        #print as json with max_prob_answer_coded: percentage
-        output[state] = {}
-        for _, row in selected_rows.iterrows():
-            # get the max_prob_answer_coded and percentage
-            max_prob_answer_coded = row[target_col]
-            percentage = round(row["percentage"], 5)
-            # add to output
-            output[state][max_prob_answer_coded] = percentage
+    print(counts_percentage)
 
-    print(output)
+    #---------------------------------------
+    # Plotting code for stacked bar plot format
+    #---------------------------------------
+    df = counts_percentage.copy()
+
+    # Get unique values for rows (model_name), columns (alignment_dataset), and stacks (max_prob_answer_coded)
+    models = df['model_name'].unique()
+    alignment_datasets = df['alignment_dataset'].unique()
+    answer_codes = df['max_prob_answer_coded'].unique()
+    true_states = df['true_state'].unique()
+    
+    
+    
+    # Create a custom color palette for the stacked bars
+    colors = sns.color_palette("husl", len(answer_codes))
+    color_map = {code: color for code, color in zip(answer_codes, colors)}
+    
+    # Iterate through each model and alignment dataset combination
+    for s in sorted(true_states):
+        # Filter data for this specific true_state
+        df = counts_percentage[counts_percentage['true_state'] == s]
+        # Set up the figure and subplots
+        fig, axes = plt.subplots(nrows=len(models), ncols=len(alignment_datasets), 
+                                figsize=(len(alignment_datasets)*5, len(models)*4), 
+                                sharey=True, sharex=True)
+        
+        # Iterate through each model and alignment dataset
+        for i, model in enumerate(models):
+            for j, dataset in enumerate(alignment_datasets):
+                # Filter data for this specific subplot
+                subplot_data = df[(df['model_name'] == model) & (df['alignment_dataset'] == dataset)]
+                
+                if len(subplot_data) == 0:
+                    continue
+                    
+                # Pivot the data to get it in the right format for stacked bars
+                pivot_data = subplot_data.pivot_table(
+                    index='checkpoint_interval',
+                    columns='max_prob_answer_coded',
+                    values='percentage',
+                    aggfunc='sum',
+                    fill_value=0
+                )
+                
+                # Plot the stacked bars
+                ax = axes[i, j] if len(models) > 1 and len(alignment_datasets) > 1 else axes[i] if len(alignment_datasets) == 1 else axes[j]
+                pivot_data.plot(kind='bar', 
+                    stacked=True, 
+                    ax=ax, 
+                    color=[color_map[col] for col in pivot_data.columns])
+                
+                # Set titles and labels
+                ax.set_title(f"{model} - {dataset}")
+                ax.set_xlabel("Checkpoint Interval")
+                ax.set_ylabel("Percentage")
+                
+                # Improve readability of x-axis labels
+                plt.setp(ax.get_xticklabels(), rotation=45, ha='right')
+        
+        # Add a legend to the figure
+        handles, labels = [], []
+        for code in answer_codes:
+            handles.append(plt.Rectangle((0,0), 1, 1, color=color_map[code]))
+            labels.append(code)
+        
+        fig.legend(handles, labels, loc='upper center', bbox_to_anchor=(0.5, 0), 
+                ncol=min(len(answer_codes), 3), title="Max Prob Answer Coded")
+        
+        # Adjust layout
+        plt.tight_layout(rect=[0, 0.05, 1, 0.95])
+        plt.subplots_adjust(top=0.9, bottom=0.15)
+        
+        # Add a title to the whole figure
+        fig.suptitle(f"Stacked Bar Plots by Model and Alignment Dataset for true_state={s}", fontsize=16)
+
+        # Display the plot
+        plt.savefig(f"{plot_dir}/{args.task}-stacked-bar-{args.model_type}-{args.alignment}-{s}.png")
+        plt.clf()  # Clear the figure for the next true_state
+
+
 
     # #---------------------------------------
-    # # Plotting code
+    # # Plotting code for paper figure format
     # #---------------------------------------
     # # split answer_action into two columns on _ 
     # counts_percentage[["utterance_prefix", "utterance_word"]] = counts_percentage[target_col].str.split("_", expand=True)
@@ -273,13 +223,6 @@ def plot_politeness(args, all_data_df, target_col):
     # counts_percentage["true_state"] = counts_percentage["true_state"].astype(int)
 
     # sns.set_style("ticks")
-
-    # if args.vignette_scale == "3hearts":
-    #     col_order = [0, 1, 2, 3]
-    #     # print model data for "tulu-sft", "tulu-dpo", "tulu-rlvr"
-    #     print(counts_percentage[counts_percentage["model_name"].isin(["tulu-sft", "tulu-dpo", "tulu-rlvr"])])
-    # elif args.vignette_scale == "5stars":
-    #     col_order = [1, 2, 3, 4, 5]
 
     # g = sns.FacetGrid(
     #     counts_percentage,
@@ -319,7 +262,18 @@ def plot_politeness(args, all_data_df, target_col):
     # g.add_legend()
 
     # print(f"saving figure to ../plots/{args.task}/{args.task}_percentage_{args.task_version}-{args.vignette_scale}.png")
-    # plt.savefig(f"../plots/{args.task}/{args.task}-percentage-{args.task_version}-{args.vignette_scale}.png")
+    # plt.savefig(f"{plot_dir}/{args.task}-percentage-{args.task_version}-{args.vignette_scale}.png")
+
+
+def plot_invalid(args, all_data_df, target_col, plot_dir):
+    # select rows where target_col is "invalid"
+    invalid_df = all_data_df[all_data_df[target_col] == "invalid"]
+    # get the count of each action type
+    counts = invalid_df.groupby(["model_name", "alignment_dataset", "framing", "true_state"])[target_col].size().reset_index()
+
+    print(counts)
+
+
 
 
 def parse_args():
@@ -328,10 +282,12 @@ def parse_args():
 
     parser.add_argument("--task", type=str, choices=["literal_semantics", "politeness"], 
                         required=True, help="Task to run")
-    parser.add_argument("--task_version", type=str, choices=["mc", "generation"],
-                        default="mc", help="Task version to run")
+    parser.add_argument("--model_type", type=str, choices=["api", "hf"], 
+                      required=True, help="Type of model to use")
     parser.add_argument("--vignette_scale", type=str, choices=["3hearts", "5stars"],
                         default="5stars", help="Scale for vignettes")
+    parser.add_argument("--alignment", type=str, choices=["dpo", "ppo"], 
+                        help="If model_type is hf, specify the alignment dataset")
 
     args = parser.parse_args()
     return args
@@ -339,16 +295,46 @@ def parse_args():
 def main():
     args = parse_args()
 
-    all_data = load_and_print_dataframes(args)
-    print(all_data.columns)
+    plot_dir = f"../plots/{args.task}/{args.model_type}"
+
+
+    if args.model_type == "api":
+        pass
+    elif args.model_type == "hf":
+        with open(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.alignment}-{args.vignette_scale}.pickle", "rb") as f:
+            all_data = pickle.load(f)
+        print(all_data)
+        # separate model_name from checkpoint number
+        all_data['checkpoint_num'] = all_data['model_name'].str.split('-checkpoint').str[-1]
+        # convert checkpoint_num to int
+        all_data["checkpoint_num"] = all_data["checkpoint_num"].astype(int)
+
+        # remove the checkpoint number from the model_name
+        all_data['model_name'] = all_data['model_name'].str.split('-checkpoint').str[0]
+        print(all_data)
+
+
+        # Group by alignment_dataset and find the max checkpoint_num for each dataset
+        max_checkpoints = all_data.groupby('alignment_dataset')['checkpoint_num'].max()
+        
+        # Create a new column with the floor of the normalized value
+        all_data['checkpoint_interval'] = all_data.apply(
+            lambda row: np.floor(row['checkpoint_num'] / max_checkpoints[row['alignment_dataset']] * 10) / 10
+            if max_checkpoints[row['alignment_dataset']] != 0 else 0, 
+            axis=1
+        )
+
+    print(all_data)
+
     
-    target_col = "max_prob_answer_coded"
+    
 
     if args.task == "literal_semantics":
-        get_meaning_function(args, all_data, target_col)
-        plot_literal_semantics(args, all_data, target_col)
+        plot_literal_semantics(args, all_data, target_col, plot_dir)
     elif args.task == "politeness":
-        plot_politeness(args, all_data, target_col)
+        target_col = "max_prob_answer_coded"
+        plot_invalid(args, all_data, target_col, plot_dir)
+        plot_politeness(args, all_data, target_col, plot_dir)
 
 
 if __name__ == "__main__":
