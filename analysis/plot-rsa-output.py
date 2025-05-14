@@ -414,6 +414,9 @@ def plot_mean_ci(rsa_df, figure_dir):
         plt.savefig(f"{figure_dir}/all-params-{framing}-mean-ci.pdf")
         plt.close()
 
+
+
+
 #-----------------------------------------------------------
 # Plotting functions for HF models
 #-----------------------------------------------------------
