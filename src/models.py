@@ -37,11 +37,11 @@ class Model:
             if not self.api_key:
                 raise ValueError("API key required for OpenAI")
 
-            if model_name.lower() in ["openai-chat", "openai-reasoner"]:
+            if model_name.lower() in ["openai-chat", "openai-reasoner-low", "openai-reasoner-medium"]:
                 self.client = OpenAI(api_key=self.api_key)
-            elif model_name.lower() in ["anthropic-chat", "anthropic-reasoner"]:
+            elif model_name.lower() in ["anthropic-chat", "anthropic-reasoner-low", "anthropic-reasoner-medium"]:
                 self.client = anthropic.Anthropic(api_key=self.api_key)
-            elif model_name.lower() in ["gemini-chat", "gemini-reasoner"]:
+            elif model_name.lower() in ["gemini-chat", "gemini-reasoner-low", "gemini-reasoner-medium"]:
                 self.client = OpenAI(api_key=self.api_key,base_url="https://generativelanguage.googleapis.com/v1beta/openai/")
             elif model_name.lower() in ["deepseek-chat", "deepseek-reasoner"]:  
                 self.client = OpenAI(api_key=self.api_key, base_url="https://api.deepseek.com")
@@ -90,12 +90,12 @@ class Model:
             raise ValueError(f"format_prompt() received unknown model type: {self.model_type}")
         
     def _format_api_prompt(self, model_name, context, prompt):
-        if model_name.lower() in ["deepseek-chat", "deepseek-reasoner", "openai-chat", "openai-reasoner", "gemini-chat", "gemini-reasoner"]:
+        if model_name.lower() in ["deepseek-chat", "deepseek-reasoner", "openai-chat", "openai-reasoner-low", "openai-reasoner-medium", "gemini-chat", "gemini-reasoner-low", "gemini-reasoner-medium"]:
             return [
                 # {"role": "system", "content": system_content},
                 {"role": "user", "content": f"{context}\n\n{prompt}"}
             ]
-        elif model_name.lower() in ["anthropic-chat", "anthropic-reasoner"]:
+        elif model_name.lower() in ["anthropic-chat", "anthropic-reasoner-low", "anthropic-reasoner-medium"]:
             return [{"role": "user", "content": f"{context}\n\n{prompt}"}]
         else:
             raise ValueError(f"API format_prompt() received unknown model name: {model_name}")
@@ -149,17 +149,17 @@ class Model:
             return f"<|endoftext|><|user|>\n{context} {prompt}\n<|assistant|>\n"
     
 
-    def generate(self, model_name, model_path, messages, temp, mc_options, max_tokens=50, n=10):
+    def generate(self, model_name, model_path, messages, temp, mc_options, max_tokens=100, n=10):
         """Generate responses using the specified model."""
         if self.model_type == "api":
-            return self._generate_api(messages, model_name, model_path, mc_options, n, temp, max_tokens)
+            return self._generate_api(messages, model_name, model_path, max_tokens)
         elif self.model_type == "hf":
             return self._generate_hf(messages, temp, mc_options)
         else:
             raise ValueError(f"generate() received unknown model type: {model_name}")
         
 
-    def _generate_api(self, messages, model_name, model_path, mc_options, n, temperature, max_tokens):
+    def _generate_api(self, messages, model_name, model_path, max_tokens):
         if self.model_name == "openai-chat":
             all_outputs = []
             for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for OpenAI"):
@@ -178,12 +178,17 @@ class Model:
                 
             return all_outputs, None
         
-        elif self.model_name == "openai-reasoner":
+        elif self.model_name in ["openai-reasoner-low", "openai-reasoner-medium"]:
+            if self.model_name == "openai-reasoner-low":
+                reasoning_effort = "low"
+            if self.model_name == "openai-reasoner-medium":
+                reasoning_effort = "medium"
+                
             all_outputs = []
             for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for OpenAI"):
                 response = self.client.responses.create(
                     model=model_path,
-                    reasoning={"effort": "medium"},
+                    reasoning={"effort": reasoning_effort},
                     input=m
                 )
                 print(response.output_text)
@@ -198,54 +203,56 @@ class Model:
                 
             return all_outputs, None
         
-        elif self.model_name in ["anthropic-chat", "anthropic-reasoner"]:
+        elif self.model_name in ["anthropic-chat", "anthropic-reasoner-low", "anthropic-reasoner-medium"]:
+            if self.model_name == "anthropic-chat":
+                thinking_param = {"type": "disabled"}
+                num_tokens = max_tokens
+            if self.model_name == "anthropic-reasoner-low":
+                status = "enabled"
+                budget = 1024
+                thinking_param = {"type": status, "budget_tokens": budget}
+                num_tokens = max_tokens + budget
+            if self.model_name == "anthropic-reasoner-medium":
+                status = "enabled"
+                budget = 8000
+                thinking_param = {"type": status, "budget_tokens": budget}
+                num_tokens = max_tokens + budget
+
+            print(f"Model name: {model_name}, Total tokens: {num_tokens}")
+
             all_outputs = []
             for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for Anthropic"):
                 response = self.client.messages.create(
                     model=model_path,
-                    messages=m,
-                    max_tokens=max_tokens,
+                    max_tokens=num_tokens,
+                    thinking=thinking_param,
+                    messages=m
                 )
-                print(response.content[0].text)
+                print(response.content[1].text)
                 
-                all_outputs.append(response.content[0].text)
+                all_outputs.append(response.content[1].text)
                 # sleep every 10 requests to avoid rate limiting
                 if i % 10 == 0:
                     print("Sleeping for 15 seconds to avoid rate limiting...")
                     time.sleep(15)  # Sleep to avoid rate limiting
             return all_outputs, None
-        
-        elif self.model_name == "gemini-chat":
-            all_outputs = []
-            for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for Gemini-chat"):
-                completion = self.client.chat.completions.create(
-                    model=model_path,
-                    messages=m,
-                    max_tokens=max_tokens
-                )
-                print(completion.choices[0].message.content)
-            
-                all_outputs.append(completion.choices[0].message.content)
-                # sleep every 10 requests to avoid rate limiting
-                if i % 30 == 0:
-                    print("Sleeping for 15 seconds to avoid rate limiting...")
-                    time.sleep(15)
-                
-            return all_outputs, None
 
-        elif self.model_name == "gemini-reasoner":
+        elif self.model_name in ["gemini-chat", "gemini-reasoner-low", "gemini-reasoner-medium"]:
+            if self.model_name == "gemini-chat":
+                reasoning_effort = "none"
+            if self.model_name == "gemini-reasoner-low":
+                reasoning_effort = "low"
+            if self.model_name == "gemini-reasoner-medium":
+                reasoning_effort = "medium"
             all_outputs = []
             for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for Gemini-reasoner"):
-                response = self.client.responses.create(
+                response = self.client.chat.completions.create(
                     model=model_path,
-                    reasoning={"effort": "medium"},
-                    input=m
+                    reasoning_effort=reasoning_effort,
+                    messages=m
                 )
-                print(response.output_text)
-                if response.output_text == "":
-                    print("Warning: Generated output is empty.")
-            
-                all_outputs.append(response.output_text)
+                print(response.choices[0].message.content)
+                all_outputs.append(response.choices[0].message.content)
 
                 if i % 30 == 0:
                     print("Sleeping for 15 seconds to avoid rate limiting...")
