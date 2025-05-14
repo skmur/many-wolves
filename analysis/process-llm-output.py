@@ -31,7 +31,7 @@ def load_and_print_dataframes(args):
             with open(file_path, "rb") as f:
                 df = pickle.load(f)
                 all_dataframes.append(df)
-        elif (args.model_type=="hf") and ("all" not in filename) and (filename.endswith(".pickle")) and any(x in filename for x in str_to_match): 
+        elif (args.model_type=="hf") and ("all" not in filename) and ("[old]" not in filename) and (filename.endswith(".pickle")) and any(x in filename for x in str_to_match): 
             print(filename)
             file_path = os.path.join(directory, filename)
             print(f"Loading {file_path}")
@@ -56,6 +56,9 @@ def print_basic_stats(df):
     Prints basic statistics of the dataframe.
     """
     print(df.columns)
+    # group by model_name and alignmnet_dataset and count the number of rows
+    grouped = df.groupby(['model_name']).size().reset_index(name='counts')
+    print(grouped)
     print(df['model_answer'].value_counts())
 
 
@@ -446,7 +449,6 @@ def process_politeness(args, df, client):
         # STEP 2: get proportions of each model_answer_coded
         # for each combination of {model_name, framing, true_state}
         #-----------------------------
-        cols_to_groupby = ['model_name', 'framing', 'true_state', 'BB']
         # group by model_name and framing and true_state and model_answer_coded and count the proportion of each model_answer_coded
         grouped_proportions = df_valid.groupby(cols_to_groupby)['model_answer_coded'].value_counts(normalize=True).reset_index(name='proportion')
 
@@ -468,8 +470,11 @@ def process_politeness(args, df, client):
         print("Converting dataframe to JSON-like structure for RSA model...")
         json_proportions = convert_politeness_df_to_json_api(df_proportions)
 
+        # print keys of the json_proportions
+        print(json_proportions.keys())
+
         # print the result
-        print(json.dumps(json_proportions, indent=4))
+        # print(json.dumps(json_proportions, indent=4))
         # save the result to a JSON file
         with open(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-forRSA.json", "w") as f:
             json.dump(json_proportions, f, indent=4)
@@ -520,12 +525,17 @@ def parse_args():
 def main():
     args = parse_args()
 
-    # combine all dataframes for this model_type and task
-    all_data = load_and_print_dataframes(args)
+    if args.model_type == "api":
+        # load compiled pickle file directly (output of handle-filenames.py)
+        all_data = pd.read_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}.pickle")
+    elif args.model_type == "hf":
+        # combine all dataframes for this model_type and task
+        all_data = load_and_print_dataframes(args)
+
     print(f"Combined data for {args.model_type} and {args.task} has {len(all_data)} rows")
     print(all_data.head())
-
-    print_basic_stats(all_data)
+    print(all_data['model_name'].unique())
+    # print_basic_stats(all_data)
 
     client = OpenAI(api_key=args.api_key)
 
