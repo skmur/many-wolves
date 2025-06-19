@@ -69,7 +69,7 @@ To reproduce results, run files in this order:
 
 For our open sourced model suite results, we use the [OpenRLHF](https://github.com/OpenRLHF/OpenRLHF) implementations of SFT, DPO, and PPO. To reproduce the same model checkpoints used for our results, set up the OpenRLHF repository as-is; we provide some additional files in `finetune_utils`:
 
-* `finetune_utils/serve_rm_armo.py`: Run this model with the appropriate `--model_type` (`'qwen'` or `'llama'`) and copy the url for the `--remote_rm_url` argument in `train_ppo_ray.py` to serve the [ArmoRM](RLHFlow/ArmoRM-Llama3-8B-v0.1 reward model for PPO training.
+* `finetune_utils/serve_rm_armo.py`: Run this model with the appropriate `--model_type` (`'qwen'` or `'llama'`) and copy the url for the `--remote_rm_url` argument in `train_ppo_ray.py` to serve the [ArmoRM](https://huggingface.co/RLHFlow/ArmoRM-Llama3-8B-v0.1) reward model for PPO training.
 * `finetune_utils/slurm_sft_openrlhf.sh`: An example SLURM script which performs SFT on Anthropic's HH-RLHF dataset with Llama-3.1-8B-Instruct on 4 H100 GPUs.
 * `finetune_utils/slurm_dpo_openrlhf.sh`: An example SLURM script which performs DPO on Anthropic's HH-RLHF dataset with Llama-3.1-8B-Instruct on 4 H100 GPUs.
 * `finetune_utils/slurm_ppo_openrlhf.sh`: An example SLURM script which performs PPO on Anthropic's HH-RLHF dataset with Llama-3.1-8B-Instruct on 8 H100 GPUs (assumes 4-GPU nodes).
