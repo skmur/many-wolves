@@ -102,11 +102,18 @@ class Model:
 
 
     def _format_llamaChat_prompt(self, context, prompt):
-        # https://llama.meta.com/docs/model-cards-and-prompt-formats/meta-llama-2/
         if context == "":
-            return f"<s>[INST] {prompt} [/INST]"
+            messages = [
+                {"role": "user", "content": prompt},
+            ]
         else:
-            return f"<s>[INST] <<SYS>>\n {context}<</SYS>>\n\n{prompt} [/INST]"
+            messages = [
+                {"role": "user", "content": context + " " + prompt},
+            ]
+
+        return self.tokenizer.apply_chat_template(messages, 
+                                                  tokenize=False,
+                                                  add_generation_prompt=True)
 
     def _format_gemma_prompt(self, context, prompt):
         if context == "":
@@ -290,9 +297,7 @@ class Model:
             # print(batch[0])
             inputs = self.tokenizer(batch, 
                                     return_tensors="pt",
-                                    padding=True,
-                                    truncation=True,
-                                    max_length=100).to(self.device)
+                                    padding=True).to(self.device)
             
             print(inputs)
             input_lengths = inputs.input_ids.shape[1]
@@ -304,7 +309,7 @@ class Model:
                     # Try batch processing first
                     outputs = self.model.generate(
                         **inputs,
-                        do_sample=True,
+                        do_sample = False if temp=="default" else True,
                         max_new_tokens=self.max_new_tokens, 
                         temperature=float(temp) if temp != "default" else None,
                         pad_token_id=self.tokenizer.eos_token_id,
