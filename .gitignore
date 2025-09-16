@@ -1,12 +1,6 @@
 /src/logs/
-all-*.pickle
-llm-output/literal_semantics/hf/literal_semantics-hh-rlhf-dpo-5stars.pickle
-llm-output/literal_semantics/hf/literal_semantics-uf-dpo-5stars.pickle
-llm-output/literal_semantics/hf/literal_semantics-hh-rlhf-ppo-5stars.pickle
-llm-output/literal_semantics/hf/literal_semantics-uf-ppo-5stars.pickle
-llm-output/politeness/hf/politeness-hh-rlhf-dpo-5stars.pickle
-llm-output/politeness/hf/politeness-uf-dpo-5stars.pickle
-/src/__pycache__/models.cpython-39.pyc
+*.pickle
+*pycache*
 \[old\]loophole-task/
 /llm-output/politeness/test/
 /llm-output/literal_semantics/test/
