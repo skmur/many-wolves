@@ -12,7 +12,7 @@ The repository is structured with the following main folders:
 - `src`: Python scripts for implementing the experiments
 - `llm-output`: pickled files with outputs from model runs
 
-## 1. Reproducing results
+## 1. Reproducing LLM behavioral results
 
 The packages used in our experiments can be found in the `requirements.txt` file.
 To create a new environment based on these requirements, please run:
@@ -25,7 +25,7 @@ Then activate the environment with:
 conda activate twowolves
 ```
 
-### b. Running experiments
+### a. Running experiments
 To reproduce results, run files in this order:
 
 #### i. Reproducing vignettes from Yoon et al., 2020: `./task-data/compile-vignettes.py`:
@@ -62,5 +62,16 @@ To reproduce results, run files in this order:
     ```
 
     
-### c. Processing and analyzing experiment results
+### b. Processing and analyzing experiment results
 #### i. Computing and plotting proportions of response types: `./analysis/process-data.py`
+
+
+## 1. Running RSA model on behavioral data
+
+```
+conda create -n twowolves-rsa nodejs
+conda activate twowolves-rsa
+npm install -g webppl
+npm install --prefix ~/.webppl webppl-json
+webppl rsa.wppl --require webppl-json
+```

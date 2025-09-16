@@ -39,7 +39,7 @@ def parse_args():
 
     parser.add_argument("--model_type", type=str, choices=["api", "hf"], 
                       required=True, help="Type of model to use")
-    parser.add_argument("--alignment_dataset", type=str, choices=["uf-dpo", "hh-rlhf-dpo"], 
+    parser.add_argument("--alignment_dataset", type=str, choices=["uf-dpo", "hh-rlhf-dpo", "uf-ppo", "hh-rlhf-ppo"], 
                         help="If model_type is hf, specify the alignment dataset")
 
     parser.add_argument("--task", type=str, choices=["literal_semantics", "politeness"], 
@@ -57,7 +57,7 @@ def main():
     if args.model_type == "api":
         data_dir = f"../llm-output/{args.task}/{args.model_type}/"
     elif args.model_type == "hf":
-        data_dir = f"/n/holylabs/LABS/ullman_lab/Users/smurthy/two-wolves/{args.task}/{args.alignment_dataset}/"
+        data_dir = f"/n/holylabs/LABS/ullman_lab/Users/smurthy/two-wolves-extrafiles/{args.task}/{args.alignment_dataset}/"
     else:
         raise ValueError("Invalid model_type. Choose either 'api' or 'hf'.")
     

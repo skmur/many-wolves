@@ -3,7 +3,7 @@
 # platform: linux-64
 _libgcc_mutex=0.1=conda_forge
 _openmp_mutex=4.5=2_gnu
-accelerate=0.25.0=pypi_0
+accelerate=1.6.0=pypi_0
 aiohttp=3.9.5=py39h5eee18b_0
 aiosignal=1.2.0=pyhd3eb1b0_0
 annotated-types=0.7.0=pypi_0
@@ -186,7 +186,7 @@ patsy=0.5.6=pyhd8ed1ab_0
 peft=0.12.0=pypi_0
 pillow=10.4.0=py39h5eee18b_0
 pingouin=0.5.5=pyhd8ed1ab_1
-pip=25.0.1=pypi_0
+pip=25.1=pypi_0
 preshed=3.0.9=pypi_0
 protobuf=5.28.2=pypi_0
 psutil=6.0.0=pypi_0

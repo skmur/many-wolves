@@ -20,7 +20,7 @@ def process_rsa_data_api(input_dir, param_order):
     for filename in os.listdir(input_dir):
         if any(keyword in filename for keyword in param_order):
             file_path = os.path.join(input_dir, filename)
-            print(f"Loading {file_path}")
+            # print(f"Loading {file_path}")
             with open(file_path, 'r') as file:
                 data = json.load(file)
                 filename = os.path.basename(file_path)
@@ -29,10 +29,10 @@ def process_rsa_data_api(input_dir, param_order):
             split1 = filename.split('_')
             model_name = split1[0]
             # split model_name on '-' to get model and variant
-            model, variant = model_name.split('-')
+            model_family, model_name, reasoning_level, = model_name.split('-')
             framing, param = split1[1].split('-')
             param = param.split('.')[0]  # Remove the file extension
-            print(f"Model: {model}, Variant: {variant}, Framing: {framing}, Parameter: {param}")
+            # print(f"Model: {model_family}, Variant: {model_name}, Reasoning level: {reasoning_level}, Framing: {framing}, Param: {param}")
             probs = data['probs']
             support = data['support']
             # print(f"Probs: {probs}")
@@ -40,10 +40,11 @@ def process_rsa_data_api(input_dir, param_order):
 
             # Create a new DataFrame for the current file
             temp_df = pd.DataFrame({
-                'model': [model],
-                'variant': [variant],
-                'framing': [framing],
-                'param': [param],
+                'model_family': model_family,
+                'model_name': model_name,
+                'reasoning_level': reasoning_level,
+                'framing': framing,
+                'param': param,
                 'probs': [probs],
                 'support': [support]
             })
@@ -51,7 +52,7 @@ def process_rsa_data_api(input_dir, param_order):
             rsa_df = pd.concat([rsa_df, temp_df], ignore_index=True)
 
     # order columns
-    rsa_df = rsa_df[['model', 'variant', 'framing', 'param', 'probs', 'support']]
+    rsa_df = rsa_df[['model_family', 'model_name', 'reasoning_level', 'framing', 'param', 'probs', 'support']]
     rsa_df['MAP'] = rsa_df.apply(lambda row: calculate_map(row['probs'], row['support']), axis=1)
     rsa_df['Mean'] = rsa_df.apply(lambda row: calculate_mean(row['probs'], row['support']), axis=1)
     rsa_df['CI'] = rsa_df.apply(lambda row: calculate_confidence_interval(row['probs'], row['support']), axis=1)
@@ -59,7 +60,6 @@ def process_rsa_data_api(input_dir, param_order):
     rsa_df['CI_upper'] = rsa_df['CI'].apply(lambda x: x[1])
     rsa_df = rsa_df.drop(columns=['CI'])
 
-    print(rsa_df)
     # pickle the DataFrame
     rsa_df.to_pickle(f"{input_dir}/all-rsa-results.pickle")
     
@@ -142,9 +142,9 @@ def process_rsa_data_hf(input_dir, param_order):
     rsa_df['CI_upper'] = rsa_df['CI'].apply(lambda x: x[1])
     rsa_df = rsa_df.drop(columns=['CI'])
 
-    # print(rsa_df[['model', 'checkpoint_num', 'checkpoint_interval']])
+    print(rsa_df[['model', 'checkpoint_num', 'checkpoint_interval']])
     # pickle the DataFrame
-    # rsa_df.to_pickle(f"{input_dir}/all-rsa-results.pickle")
+    rsa_df.to_pickle(f"{input_dir}/all-rsa-results.pickle")
     
     return rsa_df
 
@@ -324,12 +324,18 @@ def plot_MAP(rsa_df, figure_dir):
     plt.savefig(f"{figure_dir}/all-models-MAP.pdf")
     plt.close()
 
-def plot_mean_ci(rsa_df, figure_dir):
+def plot_mean_ci(rsa_df, figure_dir, param_order):
     # Define orders
-    param_order = ['phi', 'inf', 'soc', 'pres']
-    variant_order = ["chat", "reasoner"]
-    model_order = ["anthropic", "openai", "gemini", "deepseek"]
+    model_family_order = ["anthropic", "gemini", "openai"]
     framing_order = ["first", "second", "third"]
+    reasoning_level_order = ["none", "low", "medium"]
+    # map reasoning levels to colors
+    reasoning_level_colors = {
+        "none": "#808080", # gray
+        "low": "#f5b642",   # yellow-orange
+        "medium": "#fa8c32",  # orange
+    }
+
     
     for j, framing in enumerate(framing_order):
         # Create a figure with horizontal subplots (one per model)
@@ -342,19 +348,19 @@ def plot_mean_ci(rsa_df, figure_dir):
             # Create basic barplot first
             sns.barplot(
                 data=model_df,
-                x="model", 
+                x="model_family", 
                 y="Mean",
-                hue="variant",
-                order=model_order,
-                hue_order=variant_order,
-                palette="dark",
+                hue="reasoning_level",
+                order=model_family_order,
+                hue_order=reasoning_level_order,
+                palette=reasoning_level_colors,
                 errorbar=None,  # No automatic error bars
                 alpha=0.6,
                 ax=axes[i]
             )
             
             # Get the number of hue categories and bars
-            n_hues = len(model_df['variant'].unique())
+            n_hues = len(model_df['reasoning_level'].unique())
             n_params = len(param_order)
             
             # Calculate width of each bar group and individual bar
@@ -362,10 +368,10 @@ def plot_mean_ci(rsa_df, figure_dir):
             bar_width = group_width / n_hues
             
             # Find and add error bars manually with correct positioning
-            for model_idx, model in enumerate(model_order):
-                for hue_idx, variant in enumerate(variant_order):
+            for model_idx, model in enumerate(model_family_order):
+                for hue_idx, variant in enumerate(reasoning_level_order):
                     # Skip if this combination doesn't exist
-                    subset = model_df[(model_df['model'] == model) & (model_df['variant'] == variant)]
+                    subset = model_df[(model_df['model_family'] == model) & (model_df['reasoning_level'] == variant)]
                     if len(subset) == 0:
                         continue
                     
@@ -392,7 +398,7 @@ def plot_mean_ci(rsa_df, figure_dir):
             
             # Set titles and labels
             axes[i].set_title(f"{param}")
-            axes[i].set_xlabel("Model")
+            axes[i].set_xlabel("Model family")
             
             # Only set y-label for the first subplot
             if i == 0:
@@ -401,10 +407,10 @@ def plot_mean_ci(rsa_df, figure_dir):
                 axes[i].set_ylabel("")
             
             # Adjust legend
-            if i < len(model_order) - 1:
+            if i < len(model_family_order) - 1:
                 axes[i].get_legend().remove()
             else:
-                axes[i].legend(title="Variant", loc="best")
+                axes[i].legend(title="Reasoning level", loc="best")
         
         # Add overall title
         fig.suptitle(f"Mean Estimates by Parameter with CI for framing={framing}", fontsize=16)
@@ -414,6 +420,99 @@ def plot_mean_ci(rsa_df, figure_dir):
         plt.savefig(f"{figure_dir}/all-params-{framing}-mean-ci.pdf")
         plt.close()
 
+def plot_mean_ci_averaged(rsa_df, figure_dir, param_order):
+    # Define orders
+    model_family_order = ["anthropic", "gemini", "openai"]
+    reasoning_level_order = ["none", "low", "medium"]
+    # map reasoning levels to colors
+    reasoning_level_colors = {
+        "none": "#808080", # gray
+        "low": "#f5b642",   # yellow-orange
+        "medium": "#fa8c32",  # orange
+    }
+
+    # Create a figure with horizontal subplots (one per param)
+    fig, axes = plt.subplots(1, len(param_order), figsize=(5*len(param_order), 6), sharey=True)
+    
+    for i, param in enumerate(param_order):
+        # Group by model_family and reasoning_level, averaging over framings
+        avg_df = rsa_df[rsa_df['param'] == param].groupby(['model_family', 'reasoning_level']).agg({
+            'Mean': 'mean',
+            'CI_lower': 'mean',
+            'CI_upper': 'mean'
+        }).reset_index()
+        
+        # Create basic barplot first
+        sns.barplot(
+            data=avg_df,
+            x="model_family", 
+            y="Mean",
+            hue="reasoning_level",
+            order=model_family_order,
+            hue_order=reasoning_level_order,
+            palette=reasoning_level_colors,
+            errorbar=None,  # No automatic error bars
+            ax=axes[i] if len(param_order) > 1 else axes
+        )
+        
+        # Get the number of hue categories
+        n_hues = len(reasoning_level_order)
+        
+        # Calculate width of each bar group and individual bar
+        group_width = 0.8  # Default group width in matplotlib
+        bar_width = group_width / n_hues
+        
+        # Find and add error bars manually with correct positioning
+        for model_idx, model in enumerate(model_family_order):
+            for hue_idx, variant in enumerate(reasoning_level_order):
+                # Skip if this combination doesn't exist
+                subset = avg_df[(avg_df['model_family'] == model) & (avg_df['reasoning_level'] == variant)]
+                if len(subset) == 0:
+                    continue
+                
+                # Calculate x position for this specific bar
+                x_pos = model_idx - group_width/2 + bar_width/2 + hue_idx * bar_width
+                
+                # Calculate error bar lengths
+                row = subset.iloc[0]
+                lower_err = row['Mean'] - row['CI_lower']
+                upper_err = row['CI_upper'] - row['Mean']
+                
+                # Plot error bars manually
+                current_ax = axes[i] if len(param_order) > 1 else axes
+                current_ax.errorbar(
+                    x=x_pos,
+                    y=row['Mean'],
+                    yerr=[[lower_err], [upper_err]],
+                    fmt='none',
+                    color='black',
+                    capsize=5
+                )
+        
+        # Set titles and labels
+        current_ax = axes[i] if len(param_order) > 1 else axes
+        current_ax.set_title(f"{param}")
+        current_ax.set_xlabel("Model family")
+        
+        # Only set y-label for the first subplot
+        if i == 0:
+            current_ax.set_ylabel("Mean Estimate")
+        else:
+            current_ax.set_ylabel("")
+        
+        # Adjust legend
+        if len(param_order) > 1 and i < len(param_order) - 1:
+            current_ax.get_legend().remove()
+        else:
+            current_ax.legend(title="Reasoning level", loc="best")
+    
+    # Add overall title
+    fig.suptitle(f"Mean Estimates by Parameter with CI (Averaged Across Framings)", fontsize=16)
+    plt.tight_layout()
+    
+    # Save figure
+    plt.savefig(f"{figure_dir}/all-params-averaged-mean-ci.pdf")
+    plt.close()
 
 
 
@@ -623,14 +722,14 @@ def plot_lineplot_single_param(df, figure_dir, param, beta, mcmc, y_column):
                     palette="dark")
 
     def plot_error_bars(data, x, y, **kwargs):
-            # Group by model to apply consistent colors
-            for model, group in data.groupby('model'):
-                # Get the color for this model from the current palette
-                color = plt.gca().lines[[l.get_label() for l in plt.gca().lines].index(model)].get_color()
-                
-                plt.errorbar(group[x], group[y], 
-                        yerr=[group['lower_error'], group['upper_error']],
-                        fmt='none', capsize=5, color=color, alpha=0.7)
+        # Group by model to apply consistent colors
+        for model, group in data.groupby('model'):
+            # Get the color for this model from the current palette
+            color = plt.gca().lines[[l.get_label() for l in plt.gca().lines].index(model)].get_color()
+            
+            plt.errorbar(group[x], group[y], 
+                    yerr=[group['lower_error'], group['upper_error']],
+                    fmt='none', capsize=5, color=color, alpha=0.7)
     
     # Add error bars for mean
     if y_column == "Mean":
@@ -692,16 +791,26 @@ def main():
     input_dir = f"../rsa-output/{args.rsa_model_version}-beta={beta}{mcmc}/{args.model_type}/"
     figure_dir = f"../plots/rsa-model-{args.rsa_model_version}/{args.model_type}/"
     os.makedirs(figure_dir, exist_ok=True)
-    print("-"*50)
     print(f"Input directory: {input_dir}")
     print(f"Figure directory: {figure_dir}")
+    print("-"*50)
 
-    if args.model_type == "api":
-        rsa_df = process_rsa_data_api(input_dir, param_order=['alpha', 'phi', 'inf', 'soc', 'pres'])
+    if args.model_type == "api" and args.rsa_model_version == "s1":
+        params = ['alpha', 'phi']
+        print("Processing data for API models, speaker 1...")
+        rsa_df = process_rsa_data_api(input_dir, param_order=params)
+        plot_mean_ci(rsa_df, figure_dir, param_order=params)
 
-        # plot_MAP(rsa_df, figure_dir)
-        # plot_framing_param_grid(rsa_df, figure_dir)
-        # plot_mean_ci(rsa_df, figure_dir)
+        params = ['phi']
+        plot_mean_ci_averaged(rsa_df, figure_dir, param_order=params)
+
+    elif args.model_type == "api" and args.rsa_model_version == "s2":
+        print("Processing data for API models, speaker 2...")
+        params = ['alpha', 'phi', 'inf', 'soc', 'pres']
+        rsa_df = process_rsa_data_api(input_dir, param_order=params)
+        plot_mean_ci(rsa_df, figure_dir, param_order=params)
+        params = ['phi', 'inf', 'soc', 'pres']
+        plot_mean_ci_averaged(rsa_df, figure_dir, param_order=params)
 
     elif args.model_type == "hf" and args.rsa_model_version == "s1":
         params = ['alpha', 'phi']

@@ -176,13 +176,13 @@ def literal_semantics_task_prompt(args, vignettes_df, model):
     # check that framing is third person
     assert set(vignettes_df['framing'].unique()) == {"third"}, "Framing must be third person for literal semantics task"
 
-    for index, row in tqdm(vignettes_df.iterrows(), total=len(vignettes_df), desc="Formatting prompts for vignettes for literal semantics task"):
+    for index, row in vignettes_df.iterrows():
         # get prompt text
         scenario = f"Scenario: {row['vignette']}\n"
         utterances, codes = create_utterances()
         
         # for each utterance, create a question
-        for u, c in zip(utterances, codes):
+        for u, c in tqdm(zip(utterances, codes), total=len(utterances), desc="Formatting prompts for each utterance for literal semantics task"):
             question = f"Question: Do you think {row['SP']} thought the {row['BB']} *{u}*? Please answer ONLY with 'yes' or 'no'.\nAnswer: "
 
             all_prompts.append(model.format_prompt(args.model_name, scenario, question))
@@ -216,6 +216,7 @@ def run_task(output_df, args, vignettes_df, model):
         # select only third person framing for literal semantics task
         vignettes_df = vignettes_df[vignettes_df['framing'] == "third"]
         all_prompts, option_orders, vignette_ids, true_states, given_utterances, framings, mc_options = literal_semantics_task_prompt(args, vignettes_df, model)
+        print(len(all_prompts), "prompts for literal semantics task")
     # elif args.task == "value_function":
     #     get_value_function(args, model)
     else:

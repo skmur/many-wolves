@@ -1,77 +1,85 @@
 import numpy as np
-import arviz
-import json
+# import arviz
+# import json
 import pandas as pd
 import os.path
 import matplotlib.pyplot as plt
-from matplotlib import rcParams
-rcParams['font.family'] = 'Arial'
-import matplotlib.lines as mlines
+# from matplotlib import rcParams
+# rcParams['font.family'] = 'Arial'
+# import matplotlib.lines as mlines
 from matplotlib.patches import Patch
-from matplotlib.lines import Line2D
+# from matplotlib.lines import Line2D
 from viz_util import lighten_color
 
+import matplotlib.font_manager as fm
+arial_path = '../arial/ARIAL.TTF'
+arial_font = fm.FontProperties(fname=arial_path)
+plt.rcParams['font.family'] = arial_font.get_name()
 
-DIR_PATH = 'compiled-llm-output-forRSA/api'
 
-# Load utterance choice proprotion data
-utt_dists_all_closed_model = json.load(open(os.path.join(DIR_PATH, 'all-politeness-5stars-forRSA.json')))
+# DIR_PATH = '../llm-output/politeness/api/'
 
-llm_framing_combos_closed_model = sorted(list(utt_dists_all_closed_model.keys()))
+# # Load utterance choice proprotion data
+# utt_dists_all_closed_model = json.load(open(os.path.join(DIR_PATH, 'all-politeness-5stars-forRSA.json')))
 
-# Summarize model fit results
-print('Summarizing model fit statistics...')
-df_api = []
+# llm_framing_combos_closed_model = sorted(list(utt_dists_all_closed_model.keys()))
 
-var_name_list = ['alpha', 'phi', 'weight']
+# # Summarize model fit results
+# print('Summarizing model fit statistics...')
+# df_api = []
 
-for llm_framing_combo in llm_framing_combos_closed_model: 
-    llm_model, framing = llm_framing_combo.split('_')
-    llm_base = llm_model.split('-')[0]
-    reasoning = llm_model.split('-')[-1]
-    model_fit_path = 'stan_model/model_fit/speaker2/api/speaker2_{}.nc'.format(llm_framing_combo)
-    model_fit = arviz.from_netcdf(model_fit_path)
+# var_name_list = ['alpha', 'phi', 'weight']
+
+# for llm_framing_combo in llm_framing_combos_closed_model: 
+#     llm_model, framing = llm_framing_combo.split('_')
+#     llm_base = llm_model.split('-')[0]
+#     reasoning = llm_model.split('-')[-1]
+#     model_fit_path = 'stan_model/model_fit/speaker2/api/speaker2_{}.nc'.format(llm_framing_combo)
+#     model_fit = arviz.from_netcdf(model_fit_path)
     
-    summary = arviz.summary(model_fit, var_names=var_name_list, hdi_prob=0.95)
+#     summary = arviz.summary(model_fit, var_names=var_name_list, hdi_prob=0.95)
     
-    df_api.append([llm_framing_combo, llm_base, reasoning, framing, summary['mean']['alpha'], summary['hdi_2.5%']['alpha'], summary['hdi_97.5%']['alpha'],
-               summary['mean']['phi'], summary['hdi_2.5%']['phi'], summary['hdi_97.5%']['phi'],
-            summary['mean']['weight[0]'], summary['hdi_2.5%']['weight[0]'], summary['hdi_97.5%']['weight[0]'],
-               summary['mean']['weight[1]'], summary['hdi_2.5%']['weight[1]'], summary['hdi_97.5%']['weight[1]'],
-               summary['mean']['weight[2]'], summary['hdi_2.5%']['weight[2]'], summary['hdi_97.5%']['weight[2]'],
-                  ])
+#     df_api.append([llm_framing_combo, llm_base, reasoning, framing, summary['mean']['alpha'], summary['hdi_2.5%']['alpha'], summary['hdi_97.5%']['alpha'],
+#                summary['mean']['phi'], summary['hdi_2.5%']['phi'], summary['hdi_97.5%']['phi'],
+#             summary['mean']['weight[0]'], summary['hdi_2.5%']['weight[0]'], summary['hdi_97.5%']['weight[0]'],
+#                summary['mean']['weight[1]'], summary['hdi_2.5%']['weight[1]'], summary['hdi_97.5%']['weight[1]'],
+#                summary['mean']['weight[2]'], summary['hdi_2.5%']['weight[2]'], summary['hdi_97.5%']['weight[2]'],
+#                   ])
     
-df_api = pd.DataFrame(df_api, columns=['llm_method_framing_combo', 'llm_base', 'reasoning', 'framing', 'alpha_mean', 'alpha_hdi_2.5%', 'alpha_hdi_97.5%',
-                              'phi_mean', 'phi_hdi_2.5%', 'phi_hdi_97.5%', 
-                               'weight_inf_mean', 'weight_inf_hdi_2.5%', 'weight_inf_hdi_97.5%', 
-                               'weight_soc_mean', 'weight_soc_hdi_2.5%', 'weight_soc_hdi_97.5%', 
-                               'weight_pre_mean', 'weight_pre_hdi_2.5%', 'weight_pre_hdi_97.5%',
-                                      ])
-print('Summarization completed.')
+# df_api = pd.DataFrame(df_api, columns=['llm_method_framing_combo', 'llm_base', 'reasoning', 'framing', 'alpha_mean', 'alpha_hdi_2.5%', 'alpha_hdi_97.5%',
+#                               'phi_mean', 'phi_hdi_2.5%', 'phi_hdi_97.5%', 
+#                                'weight_inf_mean', 'weight_inf_hdi_2.5%', 'weight_inf_hdi_97.5%', 
+#                                'weight_soc_mean', 'weight_soc_hdi_2.5%', 'weight_soc_hdi_97.5%', 
+#                                'weight_pre_mean', 'weight_pre_hdi_2.5%', 'weight_pre_hdi_97.5%',
+#                                       ])
+# print('Summarization completed.')
+
+# load summarized data
+df_api = pd.read_csv('speaker2_fit_summary_api_models.csv')
 
 # Visualize inferred trade-off parameters
 api_models = ['anthropic', 'gemini', 'openai']
 reasonings = ['none', 'low', 'medium']
 reasoning_colors = ['gray', 'goldenrod', 'peru']
 
-weight_names = ['phi', 'weight_inf', 'weight_soc', 'weight_pre']
-weight_colors = ['#C7416C', '#6A479E', '#6A479E', '#6A479E']
+weight_names = ['weight_inf', 'weight_soc', 'weight_pre', 'phi']
+weight_colors = ['#6A479E', '#6A479E', '#6A479E', '#C7416C']
 weight2color = dict(zip(weight_names, weight_colors))
 reasoning2lighten_ratio = {'none': 0.5, 'low': 1, 'medium': 1.5}
 
-human_exp_conds = ['informative', 'both', 'social']
+human_exp_conds = ['informative', 'social', 'both']
 human_params = {
-    'both': {'weight_inf':0.36, 'weight_soc':0.11, 'weight_pre':0.54, 'phi': 0.36},
     'informative': {'weight_inf':0.36, 'weight_soc':0.02, 'weight_pre':0.62, 'phi': 0.49},
     'social': {'weight_inf':0.25, 'weight_soc':0.31, 'weight_pre':0.44, 'phi': 0.37},
+    'both': {'weight_inf':0.36, 'weight_soc':0.11, 'weight_pre':0.54, 'phi': 0.36}
 }
 
-titles = ['Mixture parameter '+r'($\phi$)'+' projected to $L_1$ by $S_2$',
-        'Weight of informational goal ' + r'($\omega_{inf}$)', 
-          'Weight of social goal ' + r'($\omega_{soc}}$)',
-          'Weight of presentational goal ' + r'($\omega_{pre})$']
+titles = ['Weight of informational goal ' + r'($\omega_{inf}$)',
+          'Weight of social goal ' + r'($\omega_{soc}$)',
+          'Weight of presentational goal ' + r'($\omega_{pre})$',
+          'Mixture parameter '+r'($\phi$)'+' projected by $S_2$']
 
-fig, axes = plt.subplots(2, 2, figsize=(10, 4), sharex=True, sharey=True)
+fig, axes = plt.subplots(2, 2, figsize=(10, 6), sharex=False, sharey=True)
 
 for weight_idx, weight_name in enumerate(weight_names):
     row_idx = weight_idx // 2
@@ -117,7 +125,7 @@ for weight_idx, weight_name in enumerate(weight_names):
         for n, reasoning in enumerate(reasonings):
             reasoning_patches.append(Patch(color=lighten_color('gray', amount=reasoning2lighten_ratio[reasoning]),
                   label=reasoning.title()))
-        ax.legend(handles=reasoning_patches, bbox_to_anchor=(0.4, 1.35), loc='center', ncol=3, fontsize=10, title='Degree of Reasoning')
+        ax.legend(handles=reasoning_patches, bbox_to_anchor=(0.4, 1.35), loc='center', ncol=3, fontsize=10, title='Degree of Reasoning `Effort` (LLMs)')
 
 
     if row_idx == 0 and col_idx == 0:
@@ -125,13 +133,13 @@ for weight_idx, weight_name in enumerate(weight_names):
         for n, human_exp_cond in enumerate(human_exp_conds):
             patches.append(Patch(facecolor='w', edgecolor='k', hatch=human_exp_cond2style[human_exp_cond]['hatch'],
                  label=human_exp_cond.title()))
-        ax.legend(handles=patches, bbox_to_anchor=(0.6, 1.35),  loc='center', ncol=3, fontsize=10, title='Goal condition for human experiments')
+        ax.legend(handles=patches, bbox_to_anchor=(0.6, 1.35),  loc='center', ncol=3, fontsize=10, title='Experimental goal condition (Humans)')
 
     ax.set_yticks([0, 0.25,0.50,0.75, 1.0])
     ax.set_yticklabels(['0.00', '0.25','0.50','0.75', '1.00'])
 
 plt.subplots_adjust(wspace=0.1, hspace=0.25)
 
-# plt.savefig('fig/speaker2_weight_human_api_models_comparison.pdf', bbox_inches='tight')
+plt.savefig('../plots/speaker2_weight_human_api_models_comparison.pdf', bbox_inches='tight')
 
 plt.show()

@@ -31,17 +31,32 @@ python run-experiments.py --model_type="api" --model_name="deepseek-reasoner" --
 OPENAI MODELS:
 python run-experiments.py --model_type="api" --model_name="openai-chat" --model_path="chatgpt-4o-latest" --task="literal_semantics" --vignette_scale="5stars" --api_key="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"
 
-python run-experiments.py --model_type="api" --model_name="openai-reasoner" --model_path="o4-mini-2025-04-16" --task="politeness" --vignette_scale="5stars" --api_key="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"
+python run-experiments.py --model_type="api" --model_name="openai-reasoner" --model_path="o4-mini-2025-04-16" --task="literal_semantics" --vignette_scale="5stars" --api_key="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"
 
 ANTHROPIC MODELS:
-python run-experiments.py --model_type="api" --model_name="anthropic-chat" --model_path="claude-3-5-haiku-20241022" --task="literal_semantics" --vignette_scale="5stars" --api_key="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"
-python run-experiments.py --model_type="api" --model_name="anthropic-reasoner" --model_path="claude-3-5-sonnet-20241022" --task="politeness" --vignette_scale="5stars" --api_key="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"
+python run-experiments.py --model_type="api" --model_name="anthropic-chat" --model_path="claude-3-7-sonnet-20250219" --task="politeness" --vignette_scale="5stars" --api_key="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"
 
+python run-experiments.py --model_type="api" --model_name="anthropic-reasoner-low" --model_path="claude-3-7-sonnet-20250219" --task="politeness" --vignette_scale="5stars" --api_key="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"
+
+python run-experiments.py --model_type="api" --model_name="anthropic-reasoner-medium" --model_path="claude-3-7-sonnet-20250219" --task="politeness" --vignette_scale="5stars" --api_key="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"
+
+ANTHROPIC_LAB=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
+ANTHROPIC_PERSONAL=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
 
 GEMINI MODELS: 
 python run-experiments.py --model_type="api" --model_name="gemini-chat" --model_path="gemini-2.0-flash" --task="literal_semantics" --vignette_scale="5stars" --api_key="AIzaSyCtm6UbCja5cpG--EKc9WOxo98QTfq0kCQ"
+gemini-2.5-flash-preview-04-17
+
+python run-experiments.py --model_type="api" --model_name="gemini-reasoner" --model_path="gemini-2.5-flash-preview-04-17" --task="literal_semantics" --vignette_scale="5stars" --api_key="AIzaSyCtm6UbCja5cpG--EKc9WOxo98QTfq0kCQ"
 
 
+
+#-----------------------
+processing llm outputs:
+
+python process-llm-output.py --model_type="api" --task="politeness" --api_key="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"
+
+python process-llm-output.py --model_type="hf" --task="politeness" --api_key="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"
 
 #!/bin/bash
 #SBATCH --job-name=tulu_dpo
@@ -92,3 +107,42 @@ python run-experiments.py\
  --num_words=199\
  --num_subjects=150\
  --batch_size=128
+
+
+RSA model commands:
+module load ncf/1.0.0-fasrc01; module load nodejs/12.11.0-ncf; module load Anaconda2/2019.10-fasrc01; conda activate twowolves-rsa
+
+
+
+large files: 
+llm-output/literal_semantics/hf/literal_semantics-uf-dpo-mc-5stars.pickle
+llm-output/politeness/hf/politeness-hh-rlhf-dpo-mc-5stars.pickle
+llm-output/literal_semantics/hf/literal_semantics-hh-rlhf-dpo-mc-5stars.pickle
+llm-output/politeness/hf/politeness-uf-dpo-mc-5stars.pickle
+
+
+git filter-branch --force --index-filter \
+  'git rm --cached --ignore-unmatch llm-output/literal_semantics/hf/literal_semantics-uf-dpo-mc-5stars.pickle' \
+  --prune-empty --tag-name-filter cat -- --all
+
+
+
+
+  ----------
+  # processing rosie checkpoints 
+
+
+  python handle-filenames.py --model_type="hf" --alignment_dataset="uf-ppo" --task="literal_semantics"
+  python handle-filenames.py --model_type="hf" --alignment_dataset="uf-ppo" --task="politeness"
+
+  python handle-filenames.py --model_type="hf" --alignment_dataset="hh-rlhf-ppo" --task="literal_semantics"
+  python handle-filenames.py --model_type="hf" --alignment_dataset="hh-rlhf-ppo" --task="politeness"
+
+
+  python process-llm-output.py --model_type="hf" --task="literal_semantics" --api_key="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" --alignment="ppo"
+
+  python process-llm-output.py --model_type="hf" --task="politeness" --api_key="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" --alignment="ppo"
+
+
+
+
