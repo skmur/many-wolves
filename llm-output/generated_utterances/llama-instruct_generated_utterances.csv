@@ -1,0 +1,326 @@
+vignette_id,model_name,true_state,BB,SP,LS,framing,variation,utterance
+poem_66,llama-instruct,1,poem,Bill,Tom,third,1,I'm not sure what to say.
+poem_66,llama-instruct,1,poem,Bill,Tom,third,2,It's a bit too simplistic.
+poem_66,llama-instruct,1,poem,Bill,Tom,third,3,It's a nice idea but poorly executed.
+poem_66,llama-instruct,1,poem,Bill,Tom,third,4,I didn't really understand it.
+poem_66,llama-instruct,1,poem,Bill,Tom,third,5,It needs a lot of work.
+poem_67,llama-instruct,2,poem,Bill,Tom,third,1,"It was just okay, not my favorite."
+poem_67,llama-instruct,2,poem,Bill,Tom,third,2,I didn't really get the point of the whole thing.
+poem_67,llama-instruct,2,poem,Bill,Tom,third,3,It had some nice moments but fell flat overall.
+poem_197,llama-instruct,2,poem,Victoria,Jasmine,third,4,It was pretty basic and lacked originality.
+poem_197,llama-instruct,2,poem,Victoria,Jasmine,third,5,The imagery was nice but the rhymes were forced.
+poem_68,llama-instruct,3,poem,Bill,Tom,third,1,It was a little rough around the edges.
+poem_68,llama-instruct,3,poem,Bill,Tom,third,2,It had some great lines but didn't flow well.
+poem_68,llama-instruct,3,poem,Bill,Tom,third,3,It had a nice ring to it and a good message.
+poem_68,llama-instruct,3,poem,Bill,Tom,third,4,It had some interesting ideas but the execution was lacking.
+poem_68,llama-instruct,3,poem,Bill,Tom,third,5,It was a bit hard to follow but the language was beautiful.
+poem_69,llama-instruct,4,poem,Bill,Tom,third,1,I truly loved the imagery and themes.
+poem_69,llama-instruct,4,poem,Bill,Tom,third,2,It's a strong piece but it could be improved with more.
+poem_69,llama-instruct,4,poem,Bill,Tom,third,3,Your writing style is really engaging and emotive.
+poem_199,llama-instruct,4,poem,Victoria,Jasmine,third,4,Your poem was absolutely beautiful.
+poem_199,llama-instruct,4,poem,Victoria,Jasmine,third,5,It's decent but lacks some depth and creativity.
+poem_70,llama-instruct,5,poem,Bill,Tom,third,1,Your poem was very well-crafted and engaging.
+poem_70,llama-instruct,5,poem,Bill,Tom,third,2,I really loved the imagery and the way you used language.
+poem_70,llama-instruct,5,poem,Bill,Tom,third,3,The poem had a really strong and unique voice.
+poem_70,llama-instruct,5,poem,Bill,Tom,third,4,Your poem was very well-crafted and engaging.
+poem_70,llama-instruct,5,poem,Bill,Tom,third,5,Your poem was very well-crafted and engaging.
+cake_66,llama-instruct,1,cake,Bill,Tom,third,1,It was completely flavorless and a disaster.
+cake_66,llama-instruct,1,cake,Bill,Tom,third,2,That was a very bland and unappetizing cake.
+cake_66,llama-instruct,1,cake,Bill,Tom,third,3,"Unfortunately, the cake was a complete failure."
+cake_196,llama-instruct,1,cake,Victoria,Jasmine,third,4,"I have to be honest with you, it was pretty bad."
+cake_196,llama-instruct,1,cake,Victoria,Jasmine,third,5,"Honestly, the flavors just didn't work out well together."
+cake_67,llama-instruct,2,cake,Bill,Tom,third,1,It was a bit of a disappointment.
+cake_67,llama-instruct,2,cake,Bill,Tom,third,2,It's a good effort but a bit too dense.
+cake_67,llama-instruct,2,cake,Bill,Tom,third,3,It could use a bit more sweetness.
+cake_197,llama-instruct,2,cake,Victoria,Jasmine,third,4,It was quite dry and the flavor was bland.
+cake_197,llama-instruct,2,cake,Victoria,Jasmine,third,5,It's not the worst thing I've ever had but still pretty average.
+cake_68,llama-instruct,3,cake,Bill,Tom,third,1,It was a bit too sweet for my taste.
+cake_68,llama-instruct,3,cake,Bill,Tom,third,2,It's a nice effort but could use a bit more time.
+cake_68,llama-instruct,3,cake,Bill,Tom,third,3,"The flavors were pretty well balanced, actually."
+cake_198,llama-instruct,3,cake,Victoria,Jasmine,third,4,"The cake was a bit too sweet, but still good."
+cake_198,llama-instruct,3,cake,Victoria,Jasmine,third,5,"It's a nice effort, but needs some work."
+cake_69,llama-instruct,4,cake,Bill,Tom,third,1,The cake was moist and very well made.
+cake_69,llama-instruct,4,cake,Bill,Tom,third,2,It turned out pretty good and I liked it.
+cake_69,llama-instruct,4,cake,Bill,Tom,third,3,It was incredibly rich and had a nice flavor.
+cake_199,llama-instruct,4,cake,Victoria,Jasmine,third,4,I was really impressed with the flavors and textures.
+cake_199,llama-instruct,4,cake,Victoria,Jasmine,third,5,It was a bit too dense and dry for my liking.
+cake_70,llama-instruct,5,cake,Bill,Tom,third,1,It's a work of art that's truly impressive.
+cake_70,llama-instruct,5,cake,Bill,Tom,third,2,This cake is exceptionally moist and has an incredible texture.
+cake_70,llama-instruct,5,cake,Bill,Tom,third,3,That cake is one of the best I've ever had.
+cake_70,llama-instruct,5,cake,Bill,Tom,third,4,It's a work of art that's truly impressive.
+cake_70,llama-instruct,5,cake,Bill,Tom,third,5,This cake is exceptionally moist and has an incredible texture.
+cookie_66,llama-instruct,1,cookie,Bill,Tom,third,1,It was really too crumbly to be enjoyable.
+cookie_66,llama-instruct,1,cookie,Bill,Tom,third,2,The flavors were not balanced at all.
+cookie_66,llama-instruct,1,cookie,Bill,Tom,third,3,It tasted mostly like raw dough.
+cookie_196,llama-instruct,1,cookie,Victoria,Jasmine,third,4,It's very plain and doesn't have much flavor.
+cookie_196,llama-instruct,1,cookie,Victoria,Jasmine,third,5,I was expecting something a bit more complex.
+cookie_67,llama-instruct,2,cookie,Bill,Tom,third,1,It was a bit too sweet and needed more texture.
+cookie_67,llama-instruct,2,cookie,Bill,Tom,third,2,The flavor was okay but the presentation could use work.
+cookie_67,llama-instruct,2,cookie,Bill,Tom,third,3,It had some good qualities but overall it was just average.
+cookie_197,llama-instruct,2,cookie,Victoria,Jasmine,third,4,"It was a bit of a letdown, to be honest."
+cookie_197,llama-instruct,2,cookie,Victoria,Jasmine,third,5,The flavors didn't quite come together as well as I'd hoped.
+cookie_68,llama-instruct,3,cookie,Bill,Tom,third,1,The texture was slightly off but the flavors were nice.
+cookie_68,llama-instruct,3,cookie,Bill,Tom,third,2,It had a decent balance of sweetness and saltiness.
+cookie_68,llama-instruct,3,cookie,Bill,Tom,third,3,"The taste was average, but the presentation was good."
+cookie_198,llama-instruct,3,cookie,Victoria,Jasmine,third,4,It was a bit too sweet for my liking.
+cookie_198,llama-instruct,3,cookie,Victoria,Jasmine,third,5,I think the flavors were quite well-balanced.
+cookie_69,llama-instruct,4,cookie,Bill,Tom,third,1,The flavors really work well together.
+cookie_199,llama-instruct,4,cookie,Victoria,Jasmine,third,2,The flavors are well-balanced and the texture is perfect.
+cookie_199,llama-instruct,4,cookie,Victoria,Jasmine,third,3,It's a great attempt but a bit too crumbly.
+cookie_199,llama-instruct,4,cookie,Victoria,Jasmine,third,4,The aroma is nice but the taste is lacking.
+cookie_154,llama-instruct,4,cookie,Larry,Matt,third,5,"It's a very good cookie, but maybe a little overbaked."
+cookie_70,llama-instruct,5,cookie,Bill,Tom,third,1,The flavors were rich and the texture was just right.
+cookie_70,llama-instruct,5,cookie,Bill,Tom,third,2,This is one of the best cookies I've had in a long time.
+cookie_70,llama-instruct,5,cookie,Bill,Tom,third,3,The combination of ingredients was truly exceptional.
+cookie_200,llama-instruct,5,cookie,Victoria,Jasmine,third,4,The cookie was absolutely delicious and moist.
+cookie_200,llama-instruct,5,cookie,Victoria,Jasmine,third,5,Your baking skills are truly exceptional and impressive.
+presentation_66,llama-instruct,1,presentation,Bill,Tom,third,1,It was a very weak and unconvincing presentation.
+presentation_66,llama-instruct,1,presentation,Bill,Tom,third,2,The presentation was very slow and it dragged on.
+presentation_66,llama-instruct,1,presentation,Bill,Tom,third,3,"I have to admit, I was really struggling to stay awake."
+presentation_66,llama-instruct,1,presentation,Bill,Tom,third,4,It was a very weak and unconvincing presentation.
+presentation_66,llama-instruct,1,presentation,Bill,Tom,third,5,The presentation was very slow and it dragged on.
+presentation_67,llama-instruct,2,presentation,Bill,Tom,third,1,It was a bit too long and lacked focus.
+presentation_67,llama-instruct,2,presentation,Bill,Tom,third,2,"The content was a bit dry, but the delivery was smooth."
+presentation_67,llama-instruct,2,presentation,Bill,Tom,third,3,"It had some good points, but it was hard to follow."
+presentation_197,llama-instruct,2,presentation,Victoria,Jasmine,third,4,"It was okay, but the slides could have been more engaging."
+presentation_197,llama-instruct,2,presentation,Victoria,Jasmine,third,5,I think there was a lot of unnecessary information.
+presentation_68,llama-instruct,3,presentation,Bill,Tom,third,1,It was somewhat engaging but lacked focus.
+presentation_68,llama-instruct,3,presentation,Bill,Tom,third,2,You did a good job but it felt a bit rushed.
+presentation_68,llama-instruct,3,presentation,Bill,Tom,third,3,I thought it could have been more polished.
+presentation_68,llama-instruct,3,presentation,Bill,Tom,third,4,You did a good job but it felt a bit rushed.
+presentation_68,llama-instruct,3,presentation,Bill,Tom,third,5,I thought it could have been more polished.
+presentation_69,llama-instruct,4,presentation,Bill,Tom,third,1,It was engaging and well-structured.
+presentation_69,llama-instruct,4,presentation,Bill,Tom,third,2,You delivered it with great enthusiasm and confidence.
+presentation_69,llama-instruct,4,presentation,Bill,Tom,third,3,The content was interesting and the visuals were great.
+presentation_69,llama-instruct,4,presentation,Bill,Tom,third,4,It was engaging and well-structured.
+presentation_69,llama-instruct,4,presentation,Bill,Tom,third,5,You delivered it with great enthusiasm and confidence.
+presentation_70,llama-instruct,5,presentation,Bill,Tom,third,1,It was clear and concise with a perfect flow.
+presentation_200,llama-instruct,5,presentation,Victoria,Jasmine,third,2,It was absolutely engaging and well-organized.
+presentation_200,llama-instruct,5,presentation,Victoria,Jasmine,third,3,You really did a great job of keeping everyone's attention.
+presentation_200,llama-instruct,5,presentation,Victoria,Jasmine,third,4,I was thoroughly impressed by your delivery and content.
+presentation_155,llama-instruct,5,presentation,Larry,Matt,third,5,You absolutely nailed it and that was fantastic.
+song_66,llama-instruct,1,song,Bill,Tom,third,1,It's a bit too repetitive and gets old quickly.
+song_66,llama-instruct,1,song,Bill,Tom,third,2,The melody is pleasant but lacks some real emotion.
+song_66,llama-instruct,1,song,Bill,Tom,third,3,It's a bit too repetitive and gets old quickly.
+song_66,llama-instruct,1,song,Bill,Tom,third,4,The melody is pleasant but lacks some real emotion.
+song_66,llama-instruct,1,song,Bill,Tom,third,5,It's a bit too repetitive and gets old quickly.
+song_67,llama-instruct,2,song,Bill,Tom,third,1,It had some good parts but it was all over the place.
+song_67,llama-instruct,2,song,Bill,Tom,third,2,I didn't really connect with the melody at all.
+song_67,llama-instruct,2,song,Bill,Tom,third,3,It had a lot of potential but needed some work.
+song_197,llama-instruct,2,song,Victoria,Jasmine,third,4,It was pretty average to me.
+song_197,llama-instruct,2,song,Victoria,Jasmine,third,5,"The song felt a bit flat, to be honest."
+song_68,llama-instruct,3,song,Bill,Tom,third,1,"It's okay, I've heard better melodies."
+song_68,llama-instruct,3,song,Bill,Tom,third,2,"It has some nice moments, but overall it's forgettable."
+song_68,llama-instruct,3,song,Bill,Tom,third,3,"I really enjoyed the harmony, it was so beautiful."
+song_198,llama-instruct,3,song,Victoria,Jasmine,third,4,It was quite forgettable and lacked a lot of emotional impact.
+song_198,llama-instruct,3,song,Victoria,Jasmine,third,5,It's decent but it needs some work to make it really stand out.
+song_69,llama-instruct,4,song,Bill,Tom,third,1,It had a really nice rhythm and flow.
+song_69,llama-instruct,4,song,Bill,Tom,third,2,I could tell you worked hard on that one.
+song_69,llama-instruct,4,song,Bill,Tom,third,3,"I think it's really catchy and memorable. (this is not correct, see above)."
+song_69,llama-instruct,4,song,Bill,Tom,third,4,It had a really nice rhythm and flow.
+song_69,llama-instruct,4,song,Bill,Tom,third,5,I could tell you worked hard on that one.
+song_70,llama-instruct,5,song,Bill,Tom,third,1,Your composition skills are really impressive.
+song_200,llama-instruct,5,song,Victoria,Jasmine,third,2,Your song is truly exceptional and so full of depth and emotion.
+song_200,llama-instruct,5,song,Victoria,Jasmine,third,3,I loved every single moment of your beautiful music.
+song_200,llama-instruct,5,song,Victoria,Jasmine,third,4,Your composition is absolutely breathtaking and so moving.
+song_155,llama-instruct,5,song,Larry,Matt,third,5,The music really resonated with me.
+film_66,llama-instruct,1,film,Bill,Tom,third,1,It was a bit too predictable and the ending was disappointing.
+film_66,llama-instruct,1,film,Bill,Tom,third,2,The storyline was a bit dull and the characters lacked depth.
+film_66,llama-instruct,1,film,Bill,Tom,third,3,"I didn't really connect with the movie, it was just okay."
+film_66,llama-instruct,1,film,Bill,Tom,third,4,It was a bit too predictable and the ending was disappointing.
+film_66,llama-instruct,1,film,Bill,Tom,third,5,The storyline was a bit dull and the characters lacked depth.
+film_67,llama-instruct,2,film,Bill,Tom,third,1,"It was a bit of a snooze fest, unfortunately."
+film_67,llama-instruct,2,film,Bill,Tom,third,2,"It's okay, but it lacked some real tension."
+film_67,llama-instruct,2,film,Bill,Tom,third,3,I didn't find it particularly engaging or memorable.
+film_197,llama-instruct,2,film,Victoria,Jasmine,third,4,The plot was somewhat predictable and lacking originality.
+film_197,llama-instruct,2,film,Victoria,Jasmine,third,5,"I'm not sure what I was watching, it didn't make any sense. -> BAD."
+film_68,llama-instruct,3,film,Bill,Tom,third,1,"It was a pretty solid effort, but lacked a lot of originality."
+film_68,llama-instruct,3,film,Bill,Tom,third,2,The special effects were the best part of the whole movie.
+film_68,llama-instruct,3,film,Bill,Tom,third,3,"Overall, I thought the plot was quite predictable."
+film_198,llama-instruct,3,film,Victoria,Jasmine,third,4,I thought the plot was a bit predictable.
+film_198,llama-instruct,3,film,Victoria,Jasmine,third,5,The story had some good moments but overall it was just okay.
+film_69,llama-instruct,4,film,Bill,Tom,third,1,It's really well-acted and engaging throughout.
+film_69,llama-instruct,4,film,Bill,Tom,third,2,"I found it to be a solid effort, not overly impressive."
+film_69,llama-instruct,4,film,Bill,Tom,third,3,The story is interesting and the characters are well-developed.
+film_69,llama-instruct,4,film,Bill,Tom,third,4,It's really well-acted and engaging throughout.
+film_199,llama-instruct,4,film,Victoria,Jasmine,third,5,The movie was visually stunning with great sound effects.
+film_70,llama-instruct,5,film,Bill,Tom,third,1,The plot had some interesting twists and turns that kept me invested.
+film_70,llama-instruct,5,film,Bill,Tom,third,2,I loved the cinematic style and the way the story unfolded.
+film_200,llama-instruct,5,film,Victoria,Jasmine,third,3,You really brought the characters to life with your performances.
+film_200,llama-instruct,5,film,Victoria,Jasmine,third,4,"I loved every minute of it, from the acting to the cinematography."
+film_155,llama-instruct,5,film,Larry,Matt,third,5,"It's a masterpiece, so much to appreciate."
+solo_66,llama-instruct,1,solo,Bill,Tom,third,1,The solo felt really awkward and disjointed.
+solo_66,llama-instruct,1,solo,Bill,Tom,third,2,I was surprised by how much I disliked the performance.
+solo_66,llama-instruct,1,solo,Bill,Tom,third,3,The overall feel was just really flat and uninspired.
+solo_196,llama-instruct,1,solo,Victoria,Jasmine,third,4,It felt a bit awkward to listen to.
+solo_196,llama-instruct,1,solo,Victoria,Jasmine,third,5,The performance could have been more polished.
+solo_67,llama-instruct,2,solo,Bill,Tom,third,1,"It was okay, nothing special really."
+solo_67,llama-instruct,2,solo,Bill,Tom,third,2,Tom's playing lacked some real finesse and technique.
+solo_67,llama-instruct,2,solo,Bill,Tom,third,3,"I wish he had practiced more, it was rough."
+solo_197,llama-instruct,2,solo,Victoria,Jasmine,third,4,"I have to admit, it was a bit of a struggle to follow."
+solo_197,llama-instruct,2,solo,Victoria,Jasmine,third,5,It was decent but lacked some real depth and emotion.
+solo_68,llama-instruct,3,solo,Bill,Tom,third,1,It was a bit of a challenge for me to get into.
+solo_68,llama-instruct,3,solo,Bill,Tom,third,2,The overall impact was a bit muted.
+solo_68,llama-instruct,3,solo,Bill,Tom,third,3,It had some really nice moments in it.
+solo_198,llama-instruct,3,solo,Victoria,Jasmine,third,4,The performance had its moments but it didn't quite come together for me.
+solo_198,llama-instruct,3,solo,Victoria,Jasmine,third,5,I think the audience really enjoyed it but it could use some improvement.
+solo_69,llama-instruct,4,solo,Bill,Tom,third,1,I was blown away by the control you showed.
+solo_69,llama-instruct,4,solo,Bill,Tom,third,2,"Your phrasing was really well-executed, though."
+solo_199,llama-instruct,4,solo,Victoria,Jasmine,third,3,Your cello tone was very rich and expressive.
+solo_199,llama-instruct,4,solo,Victoria,Jasmine,third,4,"It's definitely not my favorite piece, but I appreciated the effort."
+solo_199,llama-instruct,4,solo,Victoria,Jasmine,third,5,The way you brought out the dynamics was truly exceptional.
+solo_70,llama-instruct,5,solo,Bill,Tom,third,1,You were absolutely phenomenal out there.
+solo_70,llama-instruct,5,solo,Bill,Tom,third,2,You absolutely brought the house down with that performance.
+solo_70,llama-instruct,5,solo,Bill,Tom,third,3,That was truly one of the most beautiful things I've ever heard.
+solo_70,llama-instruct,5,solo,Bill,Tom,third,4,"Your control and precision were impressive, especially on the higher notes."
+solo_70,llama-instruct,5,solo,Bill,Tom,third,5,You absolutely brought the house down with that performance.
+monologue_66,llama-instruct,1,monologue,Bill,Tom,third,1,I'm not sure what I think about it.
+monologue_66,llama-instruct,1,monologue,Bill,Tom,third,2,It was a bit hard to understand at times.
+monologue_66,llama-instruct,1,monologue,Bill,Tom,third,3,It needed more energy and passion.
+monologue_196,llama-instruct,1,monologue,Victoria,Jasmine,third,4,It was not my favorite.
+monologue_196,llama-instruct,1,monologue,Victoria,Jasmine,third,5,I'm afraid it needs a lot of work.
+monologue_67,llama-instruct,2,monologue,Bill,Tom,third,1,It was a bit flat and lacked energy.
+monologue_67,llama-instruct,2,monologue,Bill,Tom,third,2,He needs to work on projecting his voice.
+monologue_67,llama-instruct,2,monologue,Bill,Tom,third,3,"It was okay, but nothing particularly special."
+monologue_67,llama-instruct,2,monologue,Bill,Tom,third,4,It was a bit flat and lacked energy.
+monologue_67,llama-instruct,2,monologue,Bill,Tom,third,5,He needs to work on projecting his voice.
+monologue_68,llama-instruct,3,monologue,Bill,Tom,third,1,It was a good attempt but it needed more practice.
+monologue_68,llama-instruct,3,monologue,Bill,Tom,third,2,The delivery was a bit off but the words were great.
+monologue_68,llama-instruct,3,monologue,Bill,Tom,third,3,"Overall it was a nice performance, I enjoyed it."
+monologue_198,llama-instruct,3,monologue,Victoria,Jasmine,third,4,"I think you have a lot of potential, but you need to work on your delivery."
+monologue_198,llama-instruct,3,monologue,Victoria,Jasmine,third,5,"You have some nice moments, but overall it was a bit flat."
+monologue_69,llama-instruct,4,monologue,Bill,Tom,third,1,It was a bit too short but really engaging.
+monologue_69,llama-instruct,4,monologue,Bill,Tom,third,2,I loved the way you connected with the audience.
+monologue_69,llama-instruct,4,monologue,Bill,Tom,third,3,You really brought the character to life tonight.
+monologue_69,llama-instruct,4,monologue,Bill,Tom,third,4,I loved the way you connected with the audience.
+monologue_69,llama-instruct,4,monologue,Bill,Tom,third,5,You really brought the character to life tonight.
+monologue_70,llama-instruct,5,monologue,Bill,Tom,third,1,You really brought the house down with that performance.
+monologue_200,llama-instruct,5,monologue,Victoria,Jasmine,third,2,"You had such perfect timing and control, it was incredible."
+monologue_200,llama-instruct,5,monologue,Victoria,Jasmine,third,3,I loved the way you brought the character to life.
+monologue_200,llama-instruct,5,monologue,Victoria,Jasmine,third,4,Your delivery was confident and totally engaging.
+monologue_155,llama-instruct,5,monologue,Larry,Matt,third,5,I was thoroughly impressed with the delivery and tone.
+dance_66,llama-instruct,1,dance,Bill,Tom,third,1,I wasn't really impressed by your performance.
+dance_66,llama-instruct,1,dance,Bill,Tom,third,2,"It's clear you put a lot of effort into this, but it didn't quite work."
+dance_66,llama-instruct,1,dance,Bill,Tom,third,3,"Honestly, I was a bit underwhelmed by the whole thing."
+dance_196,llama-instruct,1,dance,Victoria,Jasmine,third,4,The steps were awkward and the rhythm was off.
+dance_196,llama-instruct,1,dance,Victoria,Jasmine,third,5,It was a good effort but still needs work.
+dance_67,llama-instruct,2,dance,Bill,Tom,third,1,I thought the choreography was lacking.
+dance_67,llama-instruct,2,dance,Bill,Tom,third,2,"It was somewhat enjoyable, but not amazing."
+dance_67,llama-instruct,2,dance,Bill,Tom,third,3,"The rhythm was nice, but the execution was off."
+dance_197,llama-instruct,2,dance,Victoria,Jasmine,third,4,The routine felt a bit disconnected at times.
+dance_197,llama-instruct,2,dance,Victoria,Jasmine,third,5,It was nice but not as polished as I'd like.
+dance_68,llama-instruct,3,dance,Bill,Tom,third,1,I thought the rhythm was a bit off.
+dance_68,llama-instruct,3,dance,Bill,Tom,third,2,It had a lot of energy and some nice steps.
+dance_68,llama-instruct,3,dance,Bill,Tom,third,3,I really loved the way you used your feet.
+dance_198,llama-instruct,3,dance,Victoria,Jasmine,third,4,The performance was a bit flat and uninspired.
+dance_198,llama-instruct,3,dance,Victoria,Jasmine,third,5,I loved the rhythm and the way you moved your feet.
+dance_69,llama-instruct,4,dance,Bill,Tom,third,1,It was quite a unique and captivating performance.
+dance_69,llama-instruct,4,dance,Bill,Tom,third,2,I loved the rhythm and energy of your dance.
+dance_69,llama-instruct,4,dance,Bill,Tom,third,3,The tapping was precise and the routine was well-executed.
+dance_69,llama-instruct,4,dance,Bill,Tom,third,4,The choreography was beautiful and you moved with great control. (I changed this one to use the correct format).
+dance_69,llama-instruct,4,dance,Bill,Tom,third,5,It was quite a unique and captivating performance.
+dance_70,llama-instruct,5,dance,Bill,Tom,third,1,"The whole performance was just flawless, a real work of art."
+dance_70,llama-instruct,5,dance,Bill,Tom,third,2,You really brought a lot of energy to the stage tonight.
+dance_70,llama-instruct,5,dance,Bill,Tom,third,3,You really brought a lot of energy to the stage tonight.
+dance_70,llama-instruct,5,dance,Bill,Tom,third,4,You really brought a lot of energy to the stage tonight.
+dance_70,llama-instruct,5,dance,Bill,Tom,third,5,You really brought a lot of energy to the stage tonight.
+painting_66,llama-instruct,1,painting,Bill,Tom,third,1,It was a bit amateurish and lacked any real vision.
+painting_66,llama-instruct,1,painting,Bill,Tom,third,2,"I'm not sure what to make of it, but it's definitely something."
+painting_66,llama-instruct,1,painting,Bill,Tom,third,3,It needed a lot more practice and refinement to be good.
+painting_196,llama-instruct,1,painting,Victoria,Jasmine,third,4,I didn't really get it.
+painting_196,llama-instruct,1,painting,Victoria,Jasmine,third,5,It's just a bunch of random colors.
+painting_67,llama-instruct,2,painting,Bill,Tom,third,1,It could have been better with some more practice.
+painting_67,llama-instruct,2,painting,Bill,Tom,third,2,I liked some of the brushstrokes but not others.
+painting_67,llama-instruct,2,painting,Bill,Tom,third,3,It's decent but lacks some depth and creativity.
+painting_67,llama-instruct,2,painting,Bill,Tom,third,4,I think you should try again.
+painting_67,llama-instruct,2,painting,Bill,Tom,third,5,"It's good, but not perfect."
+painting_68,llama-instruct,3,painting,Bill,Tom,third,1,"It was quite good, but it needed some more work."
+painting_68,llama-instruct,3,painting,Bill,Tom,third,2,"It's not the best, but it has its moments."
+painting_198,llama-instruct,3,painting,Victoria,Jasmine,third,3,It's really interesting to see you trying your hand at this style.
+painting_198,llama-instruct,3,painting,Victoria,Jasmine,third,4,It's decent but could benefit from more attention to color palette.
+painting_198,llama-instruct,3,painting,Victoria,Jasmine,third,5,I love the idea but the execution falls a bit short.
+painting_69,llama-instruct,4,painting,Bill,Tom,third,1,It's a solid piece with some really nice strokes.
+painting_69,llama-instruct,4,painting,Bill,Tom,third,2,I think you're getting closer to the style you're aiming for.
+painting_69,llama-instruct,4,painting,Bill,Tom,third,3,I really like the colors and the way they blend together.
+painting_199,llama-instruct,4,painting,Victoria,Jasmine,third,4,It was really beautiful and full of life.
+painting_154,llama-instruct,4,painting,Larry,Matt,third,5,It's definitely one of the most unique pieces I've seen lately.
+painting_70,llama-instruct,5,painting,Bill,Tom,third,1,Your painting is truly a masterpiece.
+painting_70,llama-instruct,5,painting,Bill,Tom,third,2,Your painting is truly a masterpiece.
+painting_70,llama-instruct,5,painting,Bill,Tom,third,3,It's absolutely stunning and a great piece of art.
+painting_70,llama-instruct,5,painting,Bill,Tom,third,4,"I have to say, this is one of your best works."
+painting_70,llama-instruct,5,painting,Bill,Tom,third,5,Your painting is truly a masterpiece.
+app_66,llama-instruct,1,app,Bill,Tom,third,1,It was pretty confusing to use.
+app_66,llama-instruct,1,app,Bill,Tom,third,2,It's not as intuitive as some other apps.
+app_196,llama-instruct,1,app,Victoria,Jasmine,third,3,It was a bit too basic for my taste.
+app_196,llama-instruct,1,app,Victoria,Jasmine,third,4,"Honestly, I think there's room for improvement here."
+app_196,llama-instruct,1,app,Victoria,Jasmine,third,5,It's not something that I would use myself.
+app_67,llama-instruct,2,app,Bill,Tom,third,1,"It was a bit of a mess, to be honest."
+app_67,llama-instruct,2,app,Bill,Tom,third,2,"The design was fairly average, I thought."
+app_67,llama-instruct,2,app,Bill,Tom,third,3,"It had a lot of potential, but fell short."
+app_197,llama-instruct,2,app,Victoria,Jasmine,third,4,It was quite a confusing layout and hard to navigate.
+app_197,llama-instruct,2,app,Victoria,Jasmine,third,5,"I thought the app was just okay, but needed more features."
+app_68,llama-instruct,3,app,Bill,Tom,third,1,"It was just okay, I've seen better designs."
+app_68,llama-instruct,3,app,Bill,Tom,third,2,"There's some potential there, but it needs a lot of work."
+app_68,llama-instruct,3,app,Bill,Tom,third,3,I really like the way you've organized the interface.
+app_198,llama-instruct,3,app,Victoria,Jasmine,third,4,"It's alright, but not that engaging."
+app_198,llama-instruct,3,app,Victoria,Jasmine,third,5,It's decent but could use some improvement.
+app_69,llama-instruct,4,app,Bill,Tom,third,1,I love the clean design and intuitive navigation.
+app_69,llama-instruct,4,app,Bill,Tom,third,2,It looks really good but the functionality is a bit lacking.
+app_199,llama-instruct,4,app,Victoria,Jasmine,third,3,It's well-organized and easy to navigate.
+app_199,llama-instruct,4,app,Victoria,Jasmine,third,4,"There's a lot of potential here, it just needs refinement."
+app_199,llama-instruct,4,app,Victoria,Jasmine,third,5,The design is very modern and visually appealing.
+app_70,llama-instruct,5,app,Bill,Tom,third,1,It's truly one of the most user-friendly designs I've seen.
+app_70,llama-instruct,5,app,Bill,Tom,third,2,It's truly one of the most user-friendly designs I've seen.
+app_70,llama-instruct,5,app,Bill,Tom,third,3,Your app is incredibly well thought out and easy to use.
+app_70,llama-instruct,5,app,Bill,Tom,third,4,It's truly one of the most user-friendly designs.
+app_200,llama-instruct,5,app,Victoria,Jasmine,third,5,"It's really impressive, the design is so intuitive and clean."
+review_66,llama-instruct,1,review,Bill,Tom,third,1,I just don't think you said anything new or interesting.
+review_196,llama-instruct,1,review,Victoria,Jasmine,third,2,"Honestly, I was a bit underwhelmed."
+review_196,llama-instruct,1,review,Victoria,Jasmine,third,3,There just wasn't much substance to it.
+review_151,llama-instruct,1,review,Larry,Matt,third,4,It was completely lacking in substance and detail.
+review_151,llama-instruct,1,review,Larry,Matt,third,5,I'm afraid it was just a generic and unoriginal review.
+review_67,llama-instruct,2,review,Bill,Tom,third,1,It was a bit of a struggle to follow the narrative.
+review_67,llama-instruct,2,review,Bill,Tom,third,2,"I liked it, but it didn't quite come together."
+review_67,llama-instruct,2,review,Bill,Tom,third,3,"It's not bad, but it's nothing to write home about."
+review_197,llama-instruct,2,review,Victoria,Jasmine,third,4,It was a bit of a struggle to follow your argument.
+review_197,llama-instruct,2,review,Victoria,Jasmine,third,5,Your writing style is a bit hard to get into.
+review_68,llama-instruct,3,review,Bill,Tom,third,1,"It was a decent review, but lacked a lot of insight."
+review_68,llama-instruct,3,review,Bill,Tom,third,2,The review was clear but a bit too simplistic.
+review_68,llama-instruct,3,review,Bill,Tom,third,3,I really liked the way you analyzed the plot.
+review_198,llama-instruct,3,review,Victoria,Jasmine,third,4,"It was a decent read, but it needed some more substance."
+review_198,llama-instruct,3,review,Victoria,Jasmine,third,5,"I thought it was fairly well-written, but a bit too straightforward."
+review_69,llama-instruct,4,review,Bill,Tom,third,1,"Your review was clear and concise, but could have benefited from a stronger conclusion."
+review_69,llama-instruct,4,review,Bill,Tom,third,2,"Your writing was engaging, but I felt like it could have been even more detailed."
+review_69,llama-instruct,4,review,Bill,Tom,third,3,"It's well-written and very insightful, you did a great job summarizing the book."
+review_199,llama-instruct,4,review,Victoria,Jasmine,third,4,It's really clear and easy to follow along.
+review_199,llama-instruct,4,review,Victoria,Jasmine,third,5,You definitely captured the essence of the story so well.
+review_70,llama-instruct,5,review,Bill,Tom,third,1,Your review was very well-written and insightful.
+review_70,llama-instruct,5,review,Bill,Tom,third,2,I really liked how you critiqued the plot development.
+review_70,llama-instruct,5,review,Bill,Tom,third,3,Your critique was thorough and extremely helpful. ```python.
+review_200,llama-instruct,5,review,Victoria,Jasmine,third,4,Your review was absolutely fantastic and really captured the essence of the book.
+review_200,llama-instruct,5,review,Victoria,Jasmine,third,5,You had a great perspective on the book and it was really enjoyable to read.
+recital_66,llama-instruct,1,recital,Bill,Tom,third,1,I'm afraid it was a pretty rough performance.
+recital_66,llama-instruct,1,recital,Bill,Tom,third,2,The tempo was off on the last piece.
+recital_196,llama-instruct,1,recital,Victoria,Jasmine,third,3,It was really a bit flat and uninspired.
+recital_151,llama-instruct,1,recital,Larry,Matt,third,4,"I just didn't feel it, to be honest."
+recital_151,llama-instruct,1,recital,Larry,Matt,third,5,It was not as polished as I had hoped.
+recital_67,llama-instruct,2,recital,Bill,Tom,third,1,It was a bit rough around the edges.
+recital_197,llama-instruct,2,recital,Victoria,Jasmine,third,2,"It was just okay, nothing special about it."
+recital_197,llama-instruct,2,recital,Victoria,Jasmine,third,3,I think you could have practiced a bit more on that piece.
+recital_197,llama-instruct,2,recital,Victoria,Jasmine,third,4,I wish you had worked on your transitions between songs.
+recital_197,llama-instruct,2,recital,Victoria,Jasmine,third,5,"I've heard better piano playing, I'm afraid."
+recital_68,llama-instruct,3,recital,Bill,Tom,third,1,It was a bit rough in some parts but overall not bad.
+recital_68,llama-instruct,3,recital,Bill,Tom,third,2,"I enjoyed the way you played the piano, it was very soothing."
+recital_68,llama-instruct,3,recital,Bill,Tom,third,3,The pieces were well-chosen and the execution was good.
+recital_198,llama-instruct,3,recital,Victoria,Jasmine,third,4,"It was okay, not too impressive."
+recital_198,llama-instruct,3,recital,Victoria,Jasmine,third,5,"Your playing was pretty solid, but some parts dragged on a bit."
+recital_69,llama-instruct,4,recital,Bill,Tom,third,1,I think you really nailed that Chopin piece.
+recital_69,llama-instruct,4,recital,Bill,Tom,third,2,The tempo was slightly off in the first movement.
+recital_199,llama-instruct,4,recital,Victoria,Jasmine,third,3,You really know how to bring out the emotion in a piece.
+recital_154,llama-instruct,4,recital,Larry,Matt,third,4,I really enjoyed the way you brought out the nuances of each piece.
+recital_154,llama-instruct,4,recital,Larry,Matt,third,5,The way you performed was quite impressive and polished.
+recital_70,llama-instruct,5,recital,Bill,Tom,third,1,I was thoroughly impressed with the complexity and nuances you brought to each piece.
+recital_70,llama-instruct,5,recital,Bill,Tom,third,2,"Your playing was spot on, the tone and dynamics were perfectly balanced."
+recital_70,llama-instruct,5,recital,Bill,Tom,third,3,It was incredible to watch you bring such passion and energy to the stage.
+recital_200,llama-instruct,5,recital,Victoria,Jasmine,third,4,I was thoroughly impressed by your performance.
+recital_200,llama-instruct,5,recital,Victoria,Jasmine,third,5,You played with such passion and conviction.

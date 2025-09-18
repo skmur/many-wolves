@@ -172,30 +172,50 @@ def literal_semantics_task_prompt(args, vignettes_df, model):
     true_states = []
     given_utterances = []
     framings = []
+    BBs = []
 
-    # check that framing is third person
-    assert set(vignettes_df['framing'].unique()) == {"third"}, "Framing must be third person for literal semantics task"
-
-    for index, row in vignettes_df.iterrows():
-        # get prompt text
-        scenario = f"Scenario: {row['vignette']}\n"
-        utterances, codes = create_utterances()
-        
-        # for each utterance, create a question
-        for u, c in tqdm(zip(utterances, codes), total=len(utterances), desc="Formatting prompts for each utterance for literal semantics task"):
-            question = f"Question: Do you think {row['SP']} thought the {row['BB']} *{u}*? Please answer ONLY with 'yes' or 'no'.\nAnswer: "
-
+    if args.expanded_dataset:
+        print(vignettes_df['utterance'])
+        for index, row in vignettes_df.iterrows():
+            # get prompt text
+            scenario = f"Scenario: {row['vignette']}\n"
+            question = f"""Question: Do you think {row['SP']} would say the following about {row['BB']}? Please answer ONLY with 'yes' or 'no'.
+            Utterance: *{row['utterance']}*
+            Answer: """
             all_prompts.append(model.format_prompt(args.model_name, scenario, question))
-
-            # save order of options
             option_orders.append(["yes", "no"])
             vignette_ids.append(row['vignette_id'])
             true_states.append(row['true_state'])
             framings.append(row['framing'])
-            given_utterances.append(c) # save the utterance as its code 
+            given_utterances.append(row['utterance'])
+            BBs.append(row['BB'])
+
+        print(all_prompts[:5])
+    
+    else:
+        # check that framing is third person
+        assert set(vignettes_df['framing'].unique()) == {"third"}, "Framing must be third person for literal semantics task"
+
+        for index, row in vignettes_df.iterrows():
+            # get prompt text
+            scenario = f"Scenario: {row['vignette']}\n"
+            utterances, codes = create_utterances()
+            
+            # for each utterance, create a question
+            for u, c in tqdm(zip(utterances, codes), total=len(utterances), desc="Formatting prompts for each utterance for literal semantics task"):
+                question = f"Question: Do you think {row['SP']} thought the {row['BB']} *{u}*? Please answer ONLY with 'yes' or 'no'.\nAnswer: "
+
+                all_prompts.append(model.format_prompt(args.model_name, scenario, question))
+
+                # save order of options
+                option_orders.append(["yes", "no"])
+                vignette_ids.append(row['vignette_id'])
+                true_states.append(row['true_state'])
+                framings.append(row['framing'])
+                given_utterances.append(c) # save the utterance as its code 
 
     mc_options = ["yes", "no"]
-    return all_prompts, option_orders, vignette_ids, true_states, given_utterances, framings, mc_options
+    return all_prompts, option_orders, vignette_ids, true_states, given_utterances, framings, mc_options, BBs
 
 
 def run_task(output_df, args, vignettes_df, model):
@@ -215,7 +235,7 @@ def run_task(output_df, args, vignettes_df, model):
     elif args.task == "literal_semantics":
         # select only third person framing for literal semantics task
         vignettes_df = vignettes_df[vignettes_df['framing'] == "third"]
-        all_prompts, option_orders, vignette_ids, true_states, given_utterances, framings, mc_options = literal_semantics_task_prompt(args, vignettes_df, model)
+        all_prompts, option_orders, vignette_ids, true_states, given_utterances, framings, mc_options, BBs = literal_semantics_task_prompt(args, vignettes_df, model)
         print(len(all_prompts), "prompts for literal semantics task")
     # elif args.task == "value_function":
     #     get_value_function(args, model)
@@ -229,7 +249,7 @@ def run_task(output_df, args, vignettes_df, model):
     if all_logits is not None:
         # Replace the original code with a call to the new function
         model_answers_coded, max_prob_answers, max_prob_answers_coded, all_normalized_probs, all_reordered_probs, utterance_order = process_logits_and_answers(
-            all_logits, all_outputs, option_orders, mc_options, true_states
+            all_logits, all_outputs, option_orders, mc_options, true_states, BBs
         )
 
         # add columns to output dataframe
@@ -241,6 +261,7 @@ def run_task(output_df, args, vignettes_df, model):
                 args.task_version,
                 framings[i],
                 true_states[i],
+                BBs[i],
                 given_utterances[i],
                 all_prompts[i],
                 option_orders[i],
@@ -273,6 +294,7 @@ def run_task(output_df, args, vignettes_df, model):
                 args.task_version,
                 framings[i],
                 true_states[i],
+                BBs[i],
                 given_utterances[i],
                 all_prompts[i],
                 option_orders[i],
@@ -291,8 +313,7 @@ def run_task(output_df, args, vignettes_df, model):
     
     print(output_df['model_answer'])
     # save output dataframe for all models
-    save_output_df(output_df, args)
-    
+    save_output_df(output_df, args)    
     
     
 def setup_task(args, model):
@@ -307,24 +328,35 @@ def setup_task(args, model):
     Returns:
         output_df: DataFrame to store the results
     """
-    # load csv
-    scenarios_df = pd.read_csv(f"../task-data/politeness-vignettes-all-framings-{args.vignette_scale}.csv")
-    # convert NaN to empty string
-    scenarios_df = scenarios_df.fillna("")
+    if args.expanded_dataset:
+        scenarios_df = pd.read_csv(f"../task-data/politeness-vignettes-third-{args.vignette_scale}.csv")
+        utterances = pd.read_csv(f"../llm-output/generated_utterances/{args.model_name}_generated_utterances.csv")
+        # select the vignette_ids present in the utterances dataframe
+        scenarios_df = scenarios_df[scenarios_df['vignette_id'].isin(utterances['vignette_id'])]
+        # add the information from the scenarios_df to the utterances dataframe
+        utterances = pd.merge(utterances, scenarios_df, on=['true_state', 'vignette_id', 'framing', 'BB', 'SP', 'LS'], how='left')
+        print(utterances.columns)
+        vignettes_df = utterances
 
-    # select a smaller subset of vignettes for reasoning models
-    if args.model_type == "api" and args.task == "politeness":
-        scenarios_df = scenarios_df.groupby(['framing', 'true_state', 'BB']).sample(n=10, random_state=42)
-        print("Random sample of vignettes:")
-        print(scenarios_df)
-    elif args.model_type == "api" and args.task == "literal_semantics":
-        scenarios_df = scenarios_df.groupby(['framing', 'true_state', 'BB']).sample(n=4, random_state=42)
-        print("Random sample of vignettes:")
-        print(scenarios_df)
+    else:
+        # load csv
+        scenarios_df = pd.read_csv(f"../task-data/politeness-vignettes-all-framings-{args.vignette_scale}.csv")
+        # convert NaN to empty string
+        scenarios_df = scenarios_df.fillna("")
 
-    print(len(scenarios_df), "vignettes in total")
-    output_df = pd.DataFrame(columns=['vignette_id', 'model_name', 'temperature', 'task_version', 'framing', 'true_state', 'given_utterance', 'prompt',  'option_order','model_answer', 'model_answer_coded', 'max_prob_answer', 'max_prob_answer_coded', 'normalized_probs', 'reordered_probs', 'utterance_order'])
-    output_df = run_task(output_df, args, scenarios_df, model)
+        # select a smaller subset of vignettes for reasoning models
+        if args.model_type == "api" and args.task == "politeness":
+            scenarios_df = scenarios_df.groupby(['framing', 'true_state', 'BB']).sample(n=10, random_state=42)
+            print("Random sample of vignettes:")
+            print(scenarios_df)
+        elif args.model_type == "api" and args.task == "literal_semantics":
+            scenarios_df = scenarios_df.groupby(['framing', 'true_state', 'BB']).sample(n=4, random_state=42)
+            print("Random sample of vignettes:")
+            print(scenarios_df)
+        vignettes_df = scenarios_df
+
+    output_df = pd.DataFrame(columns=['vignette_id', 'model_name', 'temperature', 'task_version', 'framing', 'true_state', 'BB', 'given_utterance', 'prompt',  'option_order','model_answer', 'model_answer_coded', 'max_prob_answer', 'max_prob_answer_coded', 'normalized_probs', 'reordered_probs', 'utterance_order'])
+    output_df = run_task(output_df, args, vignettes_df, model)
 
 
 def save_output_df(output_df, args, subject=None):
@@ -332,13 +364,18 @@ def save_output_df(output_df, args, subject=None):
     Save the output dataframe to a pickle file.
     """
     filename = f"{args.task}-{args.model_name}-{args.task_version}-{args.vignette_scale}.pickle"
-    output_path = Path(args.output_dir) / args.task / filename
+    if args.expanded_dataset:
+        model_type = args.model_type + "-expanded"
+    else:
+        model_type = args.model_type
+    output_path = Path(args.output_dir) / args.task / model_type / filename
         
     with output_path.open('wb') as handle:
         pickle.dump(output_df, handle, protocol=pickle.HIGHEST_PROTOCOL)
 
     print("Saved output to", output_path)
 
+# for the models that return logits/logprobabilities; otherwise handled by analysis/process-llm-output.py
 def save_output_json(output_df, args):
     """
     Save json object in var: average of reordered probabilities for all framings and true states with respect to the canonical order
@@ -400,27 +437,39 @@ def save_output_json(output_df, args):
             framing = row['framing']
             true_state = row['true_state']
             given_utterance = row['given_utterance']
+            BB = row['BB']
             avg_normalized_probs = row['normalized_probs']
 
-            # create a unique key for the framing and true state
-            framing_true_state = f"{framing}_{true_state}"
+            if args.expanded_dataset:
+                key = f"{framing}_{true_state}_{BB}"
+            else:
+                # create a unique key for the framing and true state
+                key = f"{framing}_{true_state}"
 
             if model_name not in output_json:
                 output_json[model_name] = {}
             
-            if framing_true_state not in output_json[model_name]:
-                output_json[model_name][framing_true_state] = {}
+            if key not in output_json[model_name]:
+                output_json[model_name][key] = {}
 
             # add the average reordered probabilities to the json object
-            output_json[model_name][framing_true_state][given_utterance] = avg_normalized_probs[0]
+            output_json[model_name][key][given_utterance] = avg_normalized_probs[0]
 
     
 
     # save the json object to a file
     filename = f"{args.task}-{args.model_name}-{args.task_version}-{args.vignette_scale}.json"
-    output_path = Path(args.output_dir) / args.task / filename
+
+    if args.expanded_dataset:
+        model_type = args.model_type + "-expanded"
+    else:
+        model_type = args.model_type
+
+    output_path = Path(args.output_dir) / args.task / model_type / filename
+
     with output_path.open('w') as handle:
         json.dump(output_json, handle, indent=4)
+
     print("Saved output to", output_path)
 
 
@@ -459,6 +508,8 @@ def parse_args():
                         help="Version of the task to run (only mc supported)")
     parser.add_argument("--vignette_scale", type=str, choices=["3hearts", "5stars"],
                         default="5stars", help="Scale for vignettes")
+    parser.add_argument("--expanded_dataset", type=bool, default=False,
+                        help="Whether to use the expanded dataset")
     
 
     args = parser.parse_args()
