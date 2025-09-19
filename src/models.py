@@ -792,6 +792,125 @@ class Model:
     #         print("No MC options provided, returning only outputs.")
     #         return all_outputs
 
+    def generate_sequence_logprobs(self, model_name, model_path, messages, temp):
+        """
+        Generate sequence log probabilities for complete prompts (used for politeness task).
+
+        Args:
+            model_name: Name of the model
+            model_path: Path to the model
+            messages: List of complete prompt strings (scenario + question + utterance)
+            temp: Temperature for generation
+
+        Returns:
+            tuple: (messages, logits_data_list) where logits_data contains sequence_logprob
+        """
+        if self.model_type == "api":
+            # For API models, we can't get exact log probabilities
+            # Return the input messages as outputs with dummy log probabilities
+            print("Warning: API models don't support sequence log probabilities. Returning dummy values.")
+            dummy_logits = [{"sequence_logprob": 0.0} for _ in messages]
+            return messages, dummy_logits
+
+        elif self.model_type == "hf":
+            return self._generate_hf_sequence_logprobs(messages, temp)
+        else:
+            raise ValueError(f"generate_sequence_logprobs() received unknown model type: {self.model_type}")
+
+    def _generate_hf_sequence_logprobs(self, messages, temp, batch_size=None):
+        """
+        Generate sequence log probabilities for HuggingFace models using batching.
+
+        Args:
+            messages: List of complete prompt strings
+            temp: Temperature (not used for log probability computation)
+            batch_size: Number of sequences to process at once
+
+        Returns:
+            tuple: (messages, logits_data_list)
+        """
+        import torch
+        from tqdm import tqdm
+
+        all_logits_data = []
+
+        # Use instance batch_size if not provided
+        if batch_size is None:
+            batch_size = getattr(self, 'batch_size', 8)
+
+        print(f"Using batch size: {batch_size}")
+
+        # Process in batches for efficiency
+        try:
+            for i in tqdm(range(0, len(messages), batch_size), desc="Computing sequence log probabilities"):
+                batch_messages = messages[i:i + batch_size]
+
+                try:
+                    # Tokenize the batch
+                    inputs = self.tokenizer(
+                        batch_messages,
+                        return_tensors="pt",
+                        padding=True,
+                        truncation=True,
+                        max_length=2048
+                    )
+
+                    if hasattr(self.model, 'device'):
+                        inputs = {k: v.to(self.model.device) for k, v in inputs.items()}
+
+                    # Compute log probabilities for the batch
+                    with torch.no_grad():
+                        outputs = self.model(**inputs)
+                        logits = outputs.logits
+
+                        # Convert logits to log probabilities
+                        log_probs = torch.nn.functional.log_softmax(logits, dim=-1)
+
+                        # Process each sequence in the batch
+                        input_ids = inputs['input_ids']
+                        attention_mask = inputs['attention_mask']
+
+                        for seq_idx in range(len(batch_messages)):
+                            # Get the actual sequence length (excluding padding)
+                            seq_length = attention_mask[seq_idx].sum().item()
+                            sequence_logprobs = []
+
+                            # Skip the first token (usually BOS) and get log prob of each subsequent token
+                            for token_idx in range(1, seq_length):
+                                token_id = input_ids[seq_idx, token_idx].item()
+                                token_logprob = log_probs[seq_idx, token_idx-1, token_id].item()
+                                sequence_logprobs.append(token_logprob)
+
+                            # Sum log probabilities to get total sequence log probability
+                            total_sequence_logprob = sum(sequence_logprobs)
+
+                            logits_data = {
+                                "sequence_logprob": total_sequence_logprob
+                                # Removed token_logprobs and raw_logits to save memory - we only need the sequence log probability
+                            }
+
+                            all_logits_data.append(logits_data)
+
+                    # Explicitly clear memory after processing each batch
+                    del inputs, outputs, logits, log_probs
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+
+                except torch.cuda.OutOfMemoryError as e:
+                    print(f"CUDA out of memory error at batch {i//batch_size + 1}. Try reducing batch size.")
+                    print(f"Error: {e}")
+                    # Clear cache and try to continue with smaller batches
+                    torch.cuda.empty_cache()
+                    raise e
+                except Exception as e:
+                    print(f"Error processing batch {i//batch_size + 1}: {e}")
+                    print(f"Batch messages length: {len(batch_messages)}")
+                    raise e
+
+        except Exception as e:
+            print(f"Fatal error in sequence log probability computation: {e}")
+            raise e
+
+        return messages, all_logits_data
 
 
-    

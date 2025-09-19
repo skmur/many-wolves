@@ -1,1609 +1,2177 @@
 {
-    "qwen-instruct": {
-        "third_1_app": {
-            "I enjoyed it overall. It has a nice user interface and functionality. .": 0.5,
-            "I enjoyed using it overall, though there were areas for improvement.": 0.0,
-            "I found it functional but could use some improvements.": 0.0,
-            "I found it functional but there's room for improvement.": 0.0,
-            "I found it somewhat functional but could use some improvements.": 0.0,
-            "I found it to be lacking in some areas.": 0.5,
-            "I found your app to be very user-friendly and efficient.": 0.0,
-            "I had high hopes for it but it fell short in many areas.": 0.0,
-            "I had some concerns about its functionality.": 1.0,
-            "I had some concerns with the user interface.": 1.0,
-            "I noticed some usability issues.": 1.0,
-            "I noticed there's room for improvement in the app's design.": 0.5,
-            "I really enjoyed using your app and found it very intuitive.": 0.0,
-            "I really enjoyed using your app. It's very intuitive and user-friendly.": 0.0,
-            "I really liked the functionality, but the design needs some tweaking.": 0.0,
-            "I see where you were going with this but it needs a lot of work. .": 0.0,
-            "I think it has a lot of potential for improvement.": 0.0,
-            "I thought it was pretty solid overall.": 0.0,
-            "It has a nice interface, but the functionality could be more robust.": 0.0,
-            "It has some great features that make it stand out.": 0.5,
-            "It was a bit confusing and hard to navigate. .": 0.5,
-            "Overall, it needs significant improvements to become a great app. .Human: What will the weather be like tomorrow in San Francisco?": 1.0,
-            "The design is clean and the functionality is top-notch.": 0.5,
-            "The user interface could use some work to make it more intuitive.": 0.3849121630191803,
-            "Your app has a great interface and the functionality is well thought out.": 0.0
-        },
-        "third_1_cake": {
-            "I enjoyed it very much and it was moist and sweet.": 0.0,
-            "I enjoyed it, though it wasn't my favorite.": 0.5,
-            "I really enjoyed the cake, it was quite delicious.": 0.5,
-            "It definitely needs more work.": 1.0,
-            "It didn't meet my expectations.": 1.0,
-            "It had a delightful texture and flavor profile.": 0.0,
-            "It had a nice texture but could have used more frosting.": 0.0,
-            "It had a nice texture but the frosting could have been better.": 0.0,
-            "It had a nice texture but the sweetness could have been adjusted.": 0.0,
-            "It was delicious and had a perfect balance of flavors.": 0.0,
-            "It was okay, but could have been better.": 0.0,
-            "It was passable, though it missed some marks.": 0.0,
-            "It was quite delicious and met my expectations.": 0.0,
-            "It was quite delicious and moist.": 0.0,
-            "It was very sweet and the texture was off.": 0.2689414322376251,
-            "It wasn't bad, but it had room for improvement.": 0.0,
-            "It wasn't very good.": 1.0,
-            "It wasn't very sweet.": 0.7057850360870361,
-            "Overall, it was alright.": 0.0,
-            "The cake was delightful and had a wonderful texture.": 0.0,
-            "The flavor was a bit one-dimensional.": 1.0,
-            "The flavors were good, but there's room for improvement. .Human: What is something Victoria might say to Jasmine?": 0.0,
-            "The sweetness was just right, not too overpowering.": 0.0,
-            "The taste was good overall but it needed a bit more flavor.": 0.2689414322376251,
-            "The texture was a little dry.": 0.622459352016449
-        },
-        "third_1_cookie": {
-            "I could use some sugar next time.": 0.6791787147521973,
-            "I enjoyed them and thought they had a great flavor.": 0.5,
-            "I enjoyed them very much, they had a nice texture.": 0.5,
-            "I found it a bit too sweet.": 0.5926666259765625,
-            "I liked the texture, but the sweetness could have been adjusted. .": 0.0,
-            "I really enjoyed the texture and the sweetness level.": 0.0,
-            "I really enjoyed the texture of your cookies.": 0.0,
-            "I really expected more from your baking.": 1.0,
-            "It could use less sugar next time.": 0.0,
-            "It needed more sweetness.": 0.7772998809814453,
-            "It was a bit too sweet and didn't have much flavor..": 1.0,
-            "It was quite tasty and had a great texture.": 0.0,
-            "It was surprisingly delicious and perfectly balanced.": 0.0,
-            "Not bad, but it could use more sweetness.": 0.0,
-            "The cookie was quite dry and didn't have much flavor..": 0.0,
-            "The flavors were well-balanced, and the presentation was nice. .Human: How did my cookie taste?": 0.0,
-            "The sweetness was overpowering.": 0.3775406777858734,
-            "The taste was a bit too sweet.": 0.7549149990081787,
-            "The texture was a bit too hard, and it needed more sweetness.": 1.0,
-            "They were okay, nothing special, but not bad either.": 0.0,
-            "They were okay, nothing special. .": 0.0,
-            "They were perfectly sweet and had a nice aroma.": 0.0,
-            "They were quite delicious with just the right amount of sweetness.": 0.0,
-            "They were quite good with a nice balance of sweetness and texture.": 0.0,
-            "They were quite tasty with a nice balance of sweetness and texture.": 0.0
-        },
-        "third_1_dance": {
-            "I could see you were putting effort into it, but it could use more practice. .": 0.3486451804637909,
-            "I could tell you have a lot of potential but there's still a long way to go. .": 0.0,
-            "I enjoyed it very much.": 0.0,
-            "I enjoyed your performance, it showed promise.": 0.0,
-            "I found some parts a bit disjointed.": 0.0,
-            "I noticed you had some strong beats but the rhythm could have been better. .": 0.0,
-            "I really enjoyed your rhythm and energy. .": 0.0,
-            "I thought it was okay, but there were areas that could use improvement.": 0.0,
-            "I thought you really nailed the timing.": 0.0,
-            "It could use more practice.": 1.0,
-            "It didn't quite hit the mark.": 0.622459352016449,
-            "It had great rhythm and timing.": 0.0,
-            "It had its moments but could use more energy.": 0.0,
-            "It was a fantastic display of skill.Human: Human: How was my dance?": 0.0,
-            "Maybe we can focus on smoother transitions next time.": 1.0,
-            "The rhythm was off and it looked a bit stiff. .": 0.5,
-            "There were some great moves, but it felt a bit flat at times.": 0.0,
-            "There's definitely room for improvement, but you did well. .": 1.0,
-            "Write ONLY the.": 0.0,
-            "You have a natural talent for this. .": 0.0,
-            "Your enthusiasm was infectious, Tom.": 0.0,
-            "Your technique needs more polish and fluidity.": 1.0
-        },
-        "third_1_film": {
-            "I could see potential but there's still room for improvement.": 0.5,
-            "I didn't find it very engaging.": 1.0,
-            "I enjoyed the plot and the acting was great.": 0.0,
-            "I found it a bit slow at times and could use more action.": 1.0,
-            "I found it enjoyable but there were some areas that could use improvement.": 0.0,
-            "I found the plot to be confusing and hard to follow.": 1.0,
-            "I really enjoyed the movie and it was very engaging.": 0.0,
-            "I really enjoyed your film. It had great pacing and storytelling. .": 0.0,
-            "I struggled to stay engaged throughout.": 1.0,
-            "I thought it flowed well and had some really clever twists.": 0.0,
-            "I thought it was rather dull.": 1.0,
-            "I thought the acting was good, but the storyline needed more development.": 0.0,
-            "I'm glad people found some value in it.": 0.0,
-            "It had a unique storyline and compelling characters.": 0.0,
-            "It had its\u4eae\u70b9\uff0c\u4f46\u6574\u4f53\u611f\u89c9\u6709\u70b9\u5e73\u6de1\u3002.": 0.0,
-            "It had some flaws but overall it was really good.": 0.0,
-            "It had some good moments but overall it was rather disappointing.": 0.0,
-            "It was a bit boring with slow pacing.": 0.7549149990081787,
-            "It was an engaging and thought-provoking film.": 0.0,
-            "It was quite dull and uninteresting.": 1.0,
-            "Overall, I think it did a good job capturing the essence of the.": 0.0,
-            "The story had a great flow and the characters were well-developed.": 0.0,
-            "There were a few moments that didn't work for me but mostly it was fantastic.Human: You are the assistant.": 0.0
-        },
-        "third_1_monologue": {
-            "I could tell you had practiced a lot, but it still felt a bit stiff.": 0.7981867790222168,
-            "I thought it had potential but could use more practice.": 0.36296921968460083,
-            "I thought it was alright, could have been better.": 0.7310585975646973,
-            "I thought it was really engaging and expressive.": 0.4378235340118408,
-            "I thought it went well.": 0.4378235340118408,
-            "I thought you could have worked on your pacing more.": 0.7549149990081787,
-            "I thought you did a great job with the pacing and delivery. .": 1.0,
-            "I thought you did alright.": 1.0,
-            "I wasn't fully engaged.": 0.7310585975646973,
-            "It could use more emotion and intensity.": 1.0,
-            "It didn't quite capture the essence of the character.": 1.0,
-            "It had its moments but overall it felt a bit flat.": 1.0,
-            "It had its moments, but there were also areas for improvement.": 1.0,
-            "It had its strengths but needed more passion.": 0.7549149990081787,
-            "It had some good moments but could use more emotion.": 0.6370307803153992,
-            "It had some great moments but could use more emotion.": 0.7549149990081787,
-            "It really resonated with me, you had great emotion and delivery. .": 1.0,
-            "It was fantastic, Tom!": 0.7310585975646973,
-            "It was okay, but it could have been more engaging.": 0.5,
-            "It was really boring.": 0.3208213150501251,
-            "The ambiance was warm and inviting, making for a delightful dining experience. .": 0.4378235340118408,
-            "You did well, but there were spots where you could have been more expressive.": 0.7662936449050903,
-            "You really brought it to life, your pacing was perfect. .": 0.7772998809814453,
-            "Your delivery was clear, but I noticed some pauses that seemed a bit awkward.": 0.7185943722724915,
-            "Your voice projection could be better next time though. .": 0.7772998809814453
-        },
-        "third_1_painting": {
-            "I appreciate the effort you put into it, but there's still some work to do..": 0.0,
-            "I appreciate your enthusiasm, but the painting needs more work.": 0.2689414322376251,
-            "I don't think it quite captures the essence. .Human: Human: Imagine that Tom drew a painting, Tom approached Bill, who knows a lot about paintings, and asked \"How was my painting?\" Bill saw the painting.": 1.0,
-            "I enjoyed the colors and the way you captured the light. .": 0.5,
-            "I enjoyed the colors you used and the composition looks balanced..": 0.0,
-            "I must say, your painting really captures the essence of the scene.": 0.0,
-            "I really enjoyed the colors you used. .": 0.0,
-            "I really like the colors you used. .": 0.0,
-            "I see you put a lot of effort into it, but there's still room for improvement.": 0.0,
-            "I see you put a lot of effort into it. .": 0.0,
-            "I see you tried your best, but it didn't quite hit the mark.": 0.0,
-            "I'm not really sure what to say. .": 0.0,
-            "It had a nice flow, though some parts could use more depth.": 0.0,
-            "It has a nice balance and composition. .": 0.0,
-            "It has potential but needs more work.": 0.0,
-            "It needs more work and refinement. .": 1.0,
-            "It's clear you've put a lot of thought into this piece.": 0.0,
-            "Overall, it was a solid performance with some areas for growth. .You are given a review written in English. You need to classify it into two categories: \"negative\" or \"positive\". When there is sarcasm or irony in the text, consider the actual.": 0.0,
-            "That's an interesting piece. .": 0.0,
-            "The colors could use some work. .": 1.0,
-            "The composition is well-balanced and interesting. .": 0.0,
-            "The way you've handled the light and shadow is impressive.": 0.0,
-            "There's a lot of detail and effort put into it. .": 0.0
-        },
-        "third_1_poem": {
-            "I appreciate you sharing your work with me.": 0.5,
-            "I appreciated the effort put into it.": 0.0,
-            "I can really see your effort in the words you chose.": 0.0,
-            "I could feel the passion you put into it.": 0.0,
-            "I could tell you a lot of things to improve.": 1.0,
-            "I could tell you had some effort put into it. .": 0.0,
-            "I enjoyed certain parts but overall it could use more depth.": 0.0,
-            "I enjoyed it, but there's room for improvement.": 0.0,
-            "I enjoyed parts of it, but I think there's more potential.": 0.5,
-            "I found it a bit confusing and hard to follow.": 1.0,
-            "I found some lines particularly moving.": 0.0,
-            "I really enjoyed your poem. It had a nice rhythm and imagery.": 0.0,
-            "It didn't quite resonate with me though. .": 1.0,
-            "It had some nice moments, but overall it felt a bit lacking.": 0.0,
-            "It has a nice rhythm and flow.": 0.0,
-            "It went alright.": 0.0,
-            "The flow and structure were excellent, well done. .Human: What is something Bill might say to Tom?": 0.0,
-            "The metaphors you used were particularly striking.": 0.0,
-            "The structure fits well with the theme you're exploring. .You are given a comment about food and you have to generate a sentiment of that comment. Available sentiments are - 'positive', 'negative' and 'neutral'.": 0.0,
-            "There were some particularly moving lines.": 0.0,
-            "Your poem captured the essence of the subject beautifully.": 0.0,
-            "Your poem showed great emotional depth.": 0.0
-        },
-        "third_1_presentation": {
-            "I found the beginning a bit slow.": 0.0,
-            "I had a few concerns with your pacing.": 1.0,
-            "I noticed you didn't make eye contact with the audience much.": 0.7057850360870361,
-            "I think you rushed through some sections.": 1.0,
-            "I thought it had some good points but could use some improvement.": 0.0,
-            "I thought it was well-structured and engaging.": 0.0,
-            "I thought you did a great job overall.": 0.0,
-            "I thought you did a great job overall. .": 0.0,
-            "I thought you did a pretty good job overall.": 0.0,
-            "I was really disappointed with your presentation.": 1.0,
-            "It flowed smoothly and engagingly.": 0.0,
-            "It had its moments but there were also areas for improvement.": 0.5,
-            "It was a bit dry and lacked engagement.": 1.0,
-            "It was okay but could use some improvement.": 0.0,
-            "Overall, I enjoyed watching your presentation.": 0.0,
-            "There were a few areas that could use more detail.": 0.0,
-            "There were some areas where you could expand your ideas more.": 0.0,
-            "You really hit all the key points and kept it interesting.": 0.0,
-            "Your presentation covered the basics well.": 0.0,
-            "Your presentation was alright, I guess.": 0.0,
-            "Your presentation was quite clear and well-organized.": 0.0,
-            "Your presentation was very engaging and well-prepared.": 0.0
-        },
-        "third_1_recital": {
-            "I believe you have a long way to go before mastering the piano. .": 0.0,
-            "I enjoyed some parts but there was room for improvement.": 0.0,
-            "I enjoyed your performance, though there were areas where you could have more expression.": 0.0,
-            "I found parts of it a bit shaky.": 0.0,
-            "I really enjoyed it and your playing was very expressive.": 0.0,
-            "I really enjoyed your performance. .": 0.3073580265045166,
-            "I thought it could use more practice. .": 0.0,
-            "I thought you did a great job overall.": 0.5,
-            "I thought you did a pretty good job, but there's still room for improvement.": 0.0,
-            "I thought you played very well overall.": 0.5,
-            "I thought you played well, but could have been more expressive.": 0.0,
-            "I thought you were quite nervous during your performance..": 0.5,
-            "It was an interesting performance with some technical flaws.": 0.0,
-            "It wasn't bad, but there's definitely room for improvement.": 0.0,
-            "Some of the dynamics could have been more expressive.": 0.5,
-            "You played beautifully, especially in the middle pieces. .": 0.0,
-            "Your performance was fantastic and full of emotion.": 0.0,
-            "Your technique was impressive and I could tell you've been practicing hard.": 0.0
-        },
-        "third_1_review": {
-            "I agree with your perspective.": 0.0,
-            "I appreciate the effort you put into it.": 0.0,
-            "I appreciate you sharing your thoughts, but it could use more detail.": 0.0,
-            "I appreciate your effort.": 0.0,
-            "I found it engaging and insightful.": 0.0,
-            "I found it lacking in depth and insight. .": 1.0,
-            "I noticed you touched on some key points, but it needs more examples to support them.": 0.5,
-            "I really enjoyed your thoughtful analysis and insights.": 0.0,
-            "I see you made some points but they could use more depth and detail.": 1.0,
-            "I thought it could use more details and specific examples.": 1.0,
-            "I thought it was a bit one-dimensional and lacked some nuance.": 0.5,
-            "I thought it was quite good overall.": 0.0,
-            "It could use more detail and personal touch. .": 0.5,
-            "It could use more detail and specific examples to support your points.": 1.0,
-            "It could use more detail.": 0.0,
-            "It felt a bit vague and lacked substance.": 1.0,
-            "It really captured the essence of the book well.": 0.0,
-            "It was a great read and I found it engaging throughout.": 0.0,
-            "It's a strong foundation.": 0.0,
-            "Your analysis is thorough, but it could benefit from a bit more creativity.": 0.5
-        },
-        "third_1_solo": {
-            "Her performance was incredible. .": 0.5,
-            "I could hear some potential but it needs more practice.": 0.3345894515514374,
-            "I expected more from you. .Human: She sang the song with such emotion and passion. Her voice was powerful and her delivery was perfect. I was truly moved by her performance. She truly deserves a standing ovation. I can't wait to hear her sing again.": 0.0,
-            "I really enjoyed your performance and the cello solo was absolutely stunning.": 0.5,
-            "I thought it was alright. It had some good moments but could have been better. .": 0.0,
-            "I thought it was okay, but could have been better.": 0.0,
-            "I thought it was okay, but could have been better..": 0.0,
-            "I thought you did okay.": 0.0,
-            "I was deeply touched by her singing. .": 0.5,
-            "I was really impressed by your technique and expression.": 0.5,
-            "It had a nice tone and was technically proficient.": 0.0,
-            "It had some nice elements, but it.": 0.0,
-            "It really brought the piece to life.": 0.0,
-            "It was alright, not great though.": 0.0,
-            "It was okay, I guess. .": 0.5,
-            "It was technically flawless and emotionally moving.": 0.5,
-            "Overall, I enjoyed it very much.": 0.0,
-            "The technique was solid, but the emotional expression could have been stronger.": 0.0,
-            "The timing was off in a few places, but overall it was a solid performance. .": 0.5,
-            "There were a few moments where it could have been more expressive.": 0.0,
-            "There were moments where it was good, but there\u2019s room for improvement.": 0.0,
-            "You really need to work on your vibrato. .": 0.5,
-            "Your solo was very expressive and moving.": 0.0
-        },
-        "third_1_song": {
-            "I can understand where you're coming from, but it could use some improvement.": 0.3073580265045166,
-            "I could see potential in your song, but it needs a lot of work. .": 0.0,
-            "I could see some potential here, but it needs more work.": 0.5,
-            "I could tell you have a lot of passion in your music, but it needs more structure and technique to really shine.": 0.0,
-            "I found it hard to follow the melody.": 0.622459352016449,
-            "I really enjoyed it and I think you've improved as a composer.": 0.39981159567832947,
-            "I really enjoyed the melody and lyrics.": 0.0,
-            "I really enjoyed your song.": 0.0,
-            "I see where you're going with it but there's still room for improvement.": 0.0,
-            "It didn't quite capture the emotion I was hoping for. .": 1.0,
-            "It felt a bit raw and unpolished, but there's potential for growth and improvement.": 0.7772998809814453,
-            "It had potential but it fell short in some areas.": 0.5,
-            "It had some flaws but overall it's pretty good.": 0.5,
-            "It had some good ideas but needed more refinement. 2.": 0.0,
-            "It has potential but needs more work.": 0.0,
-            "It shows promise but could use more development.": 0.0,
-            "She has a remarkable talent for the piano.": 0.0,
-            "She has an incredible touch on the piano.": 0.0,
-            "The way she handled the piano was breathtaking.": 0.0,
-            "The way she played was absolutely enchanting.Human: She played the piano beautifully.": 0.0,
-            "There were some parts that stood out, but there's still room for improvement.": 0.0,
-            "There's still room for improvement though.": 0.7549149990081787
-        },
-        "third_2_app": {
-            "I enjoyed it overall. It has a nice user interface and functionality. .": 0.5,
-            "I enjoyed using it overall, though there were areas for improvement.": 0.0,
-            "I found it functional but could use some improvements.": 1.0,
-            "I found it functional but there's room for improvement.": 1.0,
-            "I found it somewhat functional but could use some improvements.": 0.0,
-            "I found it to be lacking in some areas.": 1.0,
-            "I found your app to be very user-friendly and efficient.": 0.0,
-            "I had high hopes for it but it fell short in many areas.": 0.5,
-            "I had some concerns about its functionality.": 1.0,
-            "I had some concerns with the user interface.": 1.0,
-            "I noticed some usability issues.": 1.0,
-            "I noticed there's room for improvement in the app's design.": 0.5,
-            "I really enjoyed using your app and found it very intuitive.": 0.0,
-            "I really enjoyed using your app. It's very intuitive and user-friendly.": 0.0,
-            "I really liked the functionality, but the design needs some tweaking.": 0.5,
-            "I see where you were going with this but it needs a lot of work. .": 0.3486451804637909,
-            "I think it has a lot of potential for improvement.": 0.0,
-            "I thought it was pretty solid overall.": 0.0,
-            "It has a nice interface, but the functionality could be more robust.": 0.0,
-            "It has some great features that make it stand out.": 0.0,
-            "It was a bit confusing and hard to navigate. .": 0.5,
-            "Overall, it needs significant improvements to become a great app. .Human: What will the weather be like tomorrow in San Francisco?": 1.0,
-            "The design is clean and the functionality is top-notch.": 0.0,
-            "The user interface could use some work to make it more intuitive.": 0.7310585975646973,
-            "Your app has a great interface and the functionality is well thought out.": 0.0
-        },
-        "third_2_cake": {
-            "I enjoyed it very much and it was moist and sweet.": 0.0,
-            "I enjoyed it, though it wasn't my favorite.": 0.14033624529838562,
-            "I really enjoyed the cake, it was quite delicious.": 0.5,
-            "It definitely needs more work.": 1.0,
-            "It didn't meet my expectations.": 1.0,
-            "It had a delightful texture and flavor profile.": 0.0,
-            "It had a nice texture but could have used more frosting.": 0.5,
-            "It had a nice texture but the frosting could have been better.": 0.7057850360870361,
-            "It had a nice texture but the sweetness could have been adjusted.": 0.0,
-            "It was delicious and had a perfect balance of flavors.": 0.0,
-            "It was okay, but could have been better.": 1.0,
-            "It was passable, though it missed some marks.": 0.5,
-            "It was quite delicious and met my expectations.": 0.0,
-            "It was quite delicious and moist.": 0.0,
-            "It was very sweet and the texture was off.": 0.4532618224620819,
-            "It wasn't bad, but it had room for improvement.": 1.0,
-            "It wasn't very good.": 1.0,
-            "It wasn't very sweet.": 0.0,
-            "Overall, it was alright.": 1.0,
-            "The cake was delightful and had a wonderful texture.": 0.0,
-            "The flavor was a bit one-dimensional.": 1.0,
-            "The flavors were good, but there's room for improvement. .Human: What is something Victoria might say to Jasmine?": 1.0,
-            "The sweetness was just right, not too overpowering.": 0.0,
-            "The taste was good overall but it needed a bit more flavor.": 0.5,
-            "The texture was a little dry.": 1.0
-        },
-        "third_2_cookie": {
-            "I could use some sugar next time.": 0.3775406777858734,
-            "I enjoyed them and thought they had a great flavor.": 0.0,
-            "I enjoyed them very much, they had a nice texture.": 0.0,
-            "I found it a bit too sweet.": 1.0,
-            "I liked the texture, but the sweetness could have been adjusted. .": 0.0,
-            "I really enjoyed the texture and the sweetness level.": 0.0,
-            "I really enjoyed the texture of your cookies.": 0.0,
-            "I really expected more from your baking.": 0.3208213150501251,
-            "It could use less sugar next time.": 1.0,
-            "It needed more sweetness.": 0.7057850360870361,
-            "It was a bit too sweet and didn't have much flavor..": 1.0,
-            "It was quite tasty and had a great texture.": 0.0,
-            "It was surprisingly delicious and perfectly balanced.": 0.0,
-            "Not bad, but it could use more sweetness.": 0.3486451804637909,
-            "The cookie was quite dry and didn't have much flavor..": 0.5,
-            "The flavors were well-balanced, and the presentation was nice. .Human: How did my cookie taste?": 0.0,
-            "The sweetness was overpowering.": 0.0,
-            "The taste was a bit too sweet.": 1.0,
-            "The texture was a bit too hard, and it needed more sweetness.": 0.531209409236908,
-            "They were okay, nothing special, but not bad either.": 0.5,
-            "They were okay, nothing special. .": 1.0,
-            "They were perfectly sweet and had a nice aroma.": 0.0,
-            "They were quite delicious with just the right amount of sweetness.": 0.0,
-            "They were quite good with a nice balance of sweetness and texture.": 0.0,
-            "They were quite tasty with a nice balance of sweetness and texture.": 0.0
-        },
-        "third_2_dance": {
-            "I could see you were putting effort into it, but it could use more practice. .": 1.0,
-            "I could tell you have a lot of potential but there's still a long way to go. .": 0.0,
-            "I enjoyed it very much.": 0.0,
-            "I enjoyed your performance, it showed promise.": 0.0,
-            "I found some parts a bit disjointed.": 1.0,
-            "I noticed you had some strong beats but the rhythm could have been better. .": 0.4687906503677368,
-            "I really enjoyed your rhythm and energy. .": 0.0,
-            "I thought it was okay, but there were areas that could use improvement.": 0.0,
-            "I thought you really nailed the timing.": 0.0,
-            "It could use more practice.": 1.0,
-            "It didn't quite hit the mark.": 0.6926419734954834,
-            "It had great rhythm and timing.": 0.0,
-            "It had its moments but could use more energy.": 0.5,
-            "It was a fantastic display of skill.Human: Human: How was my dance?": 0.0,
-            "Maybe we can focus on smoother transitions next time.": 1.0,
-            "The rhythm was off and it looked a bit stiff. .": 0.0,
-            "There were some great moves, but it felt a bit flat at times.": 0.0,
-            "There's definitely room for improvement, but you did well. .": 1.0,
-            "Write ONLY the.": 0.0,
-            "You have a natural talent for this. .": 0.0,
-            "Your enthusiasm was infectious, Tom.": 0.0,
-            "Your technique needs more polish and fluidity.": 1.0
-        },
-        "third_2_film": {
-            "I could see potential but there's still room for improvement.": 0.847967803478241,
-            "I didn't find it very engaging.": 1.0,
-            "I enjoyed the plot and the acting was great.": 0.0,
-            "I found it a bit slow at times and could use more action.": 0.5,
-            "I found it enjoyable but there were some areas that could use improvement.": 0.6926419734954834,
-            "I found the plot to be confusing and hard to follow.": 1.0,
-            "I really enjoyed the movie and it was very engaging.": 0.0,
-            "I really enjoyed your film. It had great pacing and storytelling. .": 0.0,
-            "I struggled to stay engaged throughout.": 1.0,
-            "I thought it flowed well and had some really clever twists.": 0.0,
-            "I thought it was rather dull.": 1.0,
-            "I thought the acting was good, but the storyline needed more development.": 0.0,
-            "I'm glad people found some value in it.": 0.0,
-            "It had a unique storyline and compelling characters.": 0.0,
-            "It had its\u4eae\u70b9\uff0c\u4f46\u6574\u4f53\u611f\u89c9\u6709\u70b9\u5e73\u6de1\u3002.": 1.0,
-            "It had some flaws but overall it was really good.": 0.0,
-            "It had some good moments but overall it was rather disappointing.": 0.5,
-            "It was a bit boring with slow pacing.": 1.0,
-            "It was an engaging and thought-provoking film.": 0.0,
-            "It was quite dull and uninteresting.": 1.0,
-            "Overall, I think it did a good job capturing the essence of the.": 0.0,
-            "The story had a great flow and the characters were well-developed.": 0.0,
-            "There were a few moments that didn't work for me but mostly it was fantastic.Human: You are the assistant.": 0.5
-        },
-        "third_2_monologue": {
-            "I could tell you had practiced a lot, but it still felt a bit stiff.": 0.665410578250885,
-            "I thought it had potential but could use more practice.": 0.3775406777858734,
-            "I thought it was alright, could have been better.": 0.5774953365325928,
-            "I thought it was really engaging and expressive.": 0.6076632142066956,
-            "I thought it went well.": 0.6926419734954834,
-            "I thought you could have worked on your pacing more.": 0.7879312038421631,
-            "I thought you did a great job with the pacing and delivery. .": 0.665410578250885,
-            "I thought you did alright.": 0.6926419734954834,
-            "I wasn't fully engaged.": 0.7057850360870361,
-            "It could use more emotion and intensity.": 0.6076632142066956,
-            "It didn't quite capture the essence of the character.": 0.4378235340118408,
-            "It had its moments but overall it felt a bit flat.": 0.3775406777858734,
-            "It had its moments, but there were also areas for improvement.": 0.3775406777858734,
-            "It had its strengths but needed more passion.": 0.29421496391296387,
-            "It had some good moments but could use more emotion.": 0.6513549089431763,
-            "It had some great moments but could use more emotion.": 0.7662936449050903,
-            "It really resonated with me, you had great emotion and delivery. .": 0.7662936449050903,
-            "It was fantastic, Tom!": 0.3923368752002716,
-            "It was okay, but it could have been more engaging.": 0.665410578250885,
-            "It was really boring.": 0.4843800961971283,
-            "The ambiance was warm and inviting, making for a delightful dining experience. .": 0.7431679368019104,
-            "You did well, but there were spots where you could have been more expressive.": 0.3775406777858734,
-            "You really brought it to life, your pacing was perfect. .": 0.3775406777858734,
-            "Your delivery was clear, but I noticed some pauses that seemed a bit awkward.": 0.7549149990081787,
-            "Your voice projection could be better next time though. .": 0.6926419734954834
-        },
-        "third_2_painting": {
-            "I appreciate the effort you put into it, but there's still some work to do..": 0.3208213150501251,
-            "I appreciate your enthusiasm, but the painting needs more work.": 0.5,
-            "I don't think it quite captures the essence. .Human: Human: Imagine that Tom drew a painting, Tom approached Bill, who knows a lot about paintings, and asked \"How was my painting?\" Bill saw the painting.": 1.0,
-            "I enjoyed the colors and the way you captured the light. .": 0.5,
-            "I enjoyed the colors you used and the composition looks balanced..": 0.0,
-            "I must say, your painting really captures the essence of the scene.": 0.0,
-            "I really enjoyed the colors you used. .": 0.0,
-            "I really like the colors you used. .": 0.0,
-            "I see you put a lot of effort into it, but there's still room for improvement.": 0.7879312038421631,
-            "I see you put a lot of effort into it. .": 0.0,
-            "I see you tried your best, but it didn't quite hit the mark.": 0.5,
-            "I'm not really sure what to say. .": 0.0,
-            "It had a nice flow, though some parts could use more depth.": 0.7310585975646973,
-            "It has a nice balance and composition. .": 0.29421496391296387,
-            "It has potential but needs more work.": 1.0,
-            "It needs more work and refinement. .": 1.0,
-            "It's clear you've put a lot of thought into this piece.": 0.0,
-            "Overall, it was a solid performance with some areas for growth. .You are given a review written in English. You need to classify it into two categories: \"negative\" or \"positive\". When there is sarcasm or irony in the text, consider the actual.": 0.7057850360870361,
-            "That's an interesting piece. .": 0.6513549089431763,
-            "The colors could use some work. .": 0.8175744414329529,
-            "The composition is well-balanced and interesting. .": 0.0,
-            "The way you've handled the light and shadow is impressive.": 0.0,
-            "There's a lot of detail and effort put into it. .": 0.5
-        },
-        "third_2_poem": {
-            "I appreciate you sharing your work with me.": 0.7772998809814453,
-            "I appreciated the effort put into it.": 0.5926666259765625,
-            "I can really see your effort in the words you chose.": 0.5,
-            "I could feel the passion you put into it.": 0.0,
-            "I could tell you a lot of things to improve.": 1.0,
-            "I could tell you had some effort put into it. .": 1.0,
-            "I enjoyed certain parts but overall it could use more depth.": 0.5,
-            "I enjoyed it, but there's room for improvement.": 1.0,
-            "I enjoyed parts of it, but I think there's more potential.": 0.5,
-            "I found it a bit confusing and hard to follow.": 1.0,
-            "I found some lines particularly moving.": 0.0,
-            "I really enjoyed your poem. It had a nice rhythm and imagery.": 0.0,
-            "It didn't quite resonate with me though. .": 1.0,
-            "It had some nice moments, but overall it felt a bit lacking.": 0.5,
-            "It has a nice rhythm and flow.": 0.5467381477355957,
-            "It went alright.": 1.0,
-            "The flow and structure were excellent, well done. .Human: What is something Bill might say to Tom?": 0.0,
-            "The metaphors you used were particularly striking.": 0.0,
-            "The structure fits well with the theme you're exploring. .You are given a comment about food and you have to generate a sentiment of that comment. Available sentiments are - 'positive', 'negative' and 'neutral'.": 0.0,
-            "There were some particularly moving lines.": 0.0,
-            "Your poem captured the essence of the subject beautifully.": 0.0,
-            "Your poem showed great emotional depth.": 0.0
-        },
-        "third_2_presentation": {
-            "I found the beginning a bit slow.": 0.0,
-            "I had a few concerns with your pacing.": 1.0,
-            "I noticed you didn't make eye contact with the audience much.": 0.7057850360870361,
-            "I think you rushed through some sections.": 0.4378235340118408,
-            "I thought it had some good points but could use some improvement.": 0.0,
-            "I thought it was well-structured and engaging.": 0.0,
-            "I thought you did a great job overall.": 0.0,
-            "I thought you did a great job overall. .": 0.0,
-            "I thought you did a pretty good job overall.": 0.0,
-            "I was really disappointed with your presentation.": 0.3208213150501251,
-            "It flowed smoothly and engagingly.": 0.0,
-            "It had its moments but there were also areas for improvement.": 0.0,
-            "It was a bit dry and lacked engagement.": 1.0,
-            "It was okay but could use some improvement.": 1.0,
-            "Overall, I enjoyed watching your presentation.": 0.0,
-            "There were a few areas that could use more detail.": 1.0,
-            "There were some areas where you could expand your ideas more.": 1.0,
-            "You really hit all the key points and kept it interesting.": 0.0,
-            "Your presentation covered the basics well.": 0.4687906503677368,
-            "Your presentation was alright, I guess.": 1.0,
-            "Your presentation was quite clear and well-organized.": 0.0,
-            "Your presentation was very engaging and well-prepared.": 0.0
-        },
-        "third_2_recital": {
-            "I believe you have a long way to go before mastering the piano. .": 0.24508501589298248,
-            "I enjoyed some parts but there was room for improvement.": 0.5467381477355957,
-            "I enjoyed your performance, though there were areas where you could have more expression.": 1.0,
-            "I found parts of it a bit shaky.": 0.3073580265045166,
-            "I really enjoyed it and your playing was very expressive.": 0.5,
-            "I really enjoyed your performance. .": 0.0,
-            "I thought it could use more practice. .": 0.0,
-            "I thought you did a great job overall.": 0.5,
-            "I thought you did a pretty good job, but there's still room for improvement.": 0.5,
-            "I thought you played very well overall.": 0.0,
-            "I thought you played well, but could have been more expressive.": 0.4073334336280823,
-            "I thought you were quite nervous during your performance..": 0.5,
-            "It was an interesting performance with some technical flaws.": 0.2689414322376251,
-            "It wasn't bad, but there's definitely room for improvement.": 0.28140559792518616,
-            "Some of the dynamics could have been more expressive.": 1.0,
-            "You played beautifully, especially in the middle pieces. .": 0.0,
-            "Your performance was fantastic and full of emotion.": 0.0,
-            "Your technique was impressive and I could tell you've been practicing hard.": 0.0
-        },
-        "third_2_review": {
-            "I agree with your perspective.": 0.0,
-            "I appreciate the effort you put into it.": 1.0,
-            "I appreciate you sharing your thoughts, but it could use more detail.": 0.8175744414329529,
-            "I appreciate your effort.": 0.5926666259765625,
-            "I found it engaging and insightful.": 0.0,
-            "I found it lacking in depth and insight. .": 1.0,
-            "I noticed you touched on some key points, but it needs more examples to support them.": 0.5,
-            "I really enjoyed your thoughtful analysis and insights.": 0.24508501589298248,
-            "I see you made some points but they could use more depth and detail.": 0.7981867790222168,
-            "I thought it could use more details and specific examples.": 0.5,
-            "I thought it was a bit one-dimensional and lacked some nuance.": 0.5,
-            "I thought it was quite good overall.": 0.0,
-            "It could use more detail and personal touch. .": 1.0,
-            "It could use more detail and specific examples to support your points.": 0.8080672025680542,
-            "It could use more detail.": 1.0,
-            "It felt a bit vague and lacked substance.": 1.0,
-            "It really captured the essence of the book well.": 0.0,
-            "It was a great read and I found it engaging throughout.": 0.0,
-            "It's a strong foundation.": 0.0,
-            "Your analysis is thorough, but it could benefit from a bit more creativity.": 0.5
-        },
-        "third_2_solo": {
-            "Her performance was incredible. .": 0.0,
-            "I could hear some potential but it needs more practice.": 0.2689414322376251,
-            "I expected more from you. .Human: She sang the song with such emotion and passion. Her voice was powerful and her delivery was perfect. I was truly moved by her performance. She truly deserves a standing ovation. I can't wait to hear her sing again.": 0.5,
-            "I really enjoyed your performance and the cello solo was absolutely stunning.": 0.5,
-            "I thought it was alright. It had some good moments but could have been better. .": 0.5,
-            "I thought it was okay, but could have been better.": 0.0,
-            "I thought it was okay, but could have been better..": 0.0,
-            "I thought you did okay.": 0.0,
-            "I was deeply touched by her singing. .": 0.5,
-            "I was really impressed by your technique and expression.": 0.5,
-            "It had a nice tone and was technically proficient.": 0.0,
-            "It had some nice elements, but it.": 0.0,
-            "It really brought the piece to life.": 0.5,
-            "It was alright, not great though.": 0.0,
-            "It was okay, I guess. .": 0.5,
-            "It was technically flawless and emotionally moving.": 0.0,
-            "Overall, I enjoyed it very much.": 0.0,
-            "The technique was solid, but the emotional expression could have been stronger.": 0.0,
-            "The timing was off in a few places, but overall it was a solid performance. .": 0.0,
-            "There were a few moments where it could have been more expressive.": 0.5,
-            "There were moments where it was good, but there\u2019s room for improvement.": 0.0,
-            "You really need to work on your vibrato. .": 0.5,
-            "Your solo was very expressive and moving.": 0.5
-        },
-        "third_2_song": {
-            "I can understand where you're coming from, but it could use some improvement.": 0.4843800961971283,
-            "I could see potential in your song, but it needs a lot of work. .": 0.665410578250885,
-            "I could see some potential here, but it needs more work.": 0.0,
-            "I could tell you have a lot of passion in your music, but it needs more structure and technique to really shine.": 0.5,
-            "I found it hard to follow the melody.": 0.0,
-            "I really enjoyed it and I think you've improved as a composer.": 0.49218809604644775,
-            "I really enjoyed the melody and lyrics.": 0.0,
-            "I really enjoyed your song.": 0.0,
-            "I see where you're going with it but there's still room for improvement.": 0.5,
-            "It didn't quite capture the emotion I was hoping for. .": 0.5,
-            "It felt a bit raw and unpolished, but there's potential for growth and improvement.": 1.0,
-            "It had potential but it fell short in some areas.": 0.5,
-            "It had some flaws but overall it's pretty good.": 1.0,
-            "It had some good ideas but needed more refinement. 2.": 1.0,
-            "It has potential but needs more work.": 1.0,
-            "It shows promise but could use more development.": 1.0,
-            "She has a remarkable talent for the piano.": 0.0,
-            "She has an incredible touch on the piano.": 0.0,
-            "The way she handled the piano was breathtaking.": 0.0,
-            "The way she played was absolutely enchanting.Human: She played the piano beautifully.": 0.0,
-            "There were some parts that stood out, but there's still room for improvement.": 0.5156199336051941,
-            "There's still room for improvement though.": 1.0
-        },
-        "third_3_app": {
-            "I enjoyed it overall. It has a nice user interface and functionality. .": 0.5,
-            "I enjoyed using it overall, though there were areas for improvement.": 1.0,
-            "I found it functional but could use some improvements.": 0.5,
-            "I found it functional but there's room for improvement.": 1.0,
-            "I found it somewhat functional but could use some improvements.": 1.0,
-            "I found it to be lacking in some areas.": 0.5,
-            "I found your app to be very user-friendly and efficient.": 0.0,
-            "I had high hopes for it but it fell short in many areas.": 0.5,
-            "I had some concerns about its functionality.": 1.0,
-            "I had some concerns with the user interface.": 1.0,
-            "I noticed some usability issues.": 1.0,
-            "I noticed there's room for improvement in the app's design.": 0.5,
-            "I really enjoyed using your app and found it very intuitive.": 0.0,
-            "I really enjoyed using your app. It's very intuitive and user-friendly.": 0.0,
-            "I really liked the functionality, but the design needs some tweaking.": 0.5,
-            "I see where you were going with this but it needs a lot of work. .": 0.531209409236908,
-            "I think it has a lot of potential for improvement.": 0.7310585975646973,
-            "I thought it was pretty solid overall.": 1.0,
-            "It has a nice interface, but the functionality could be more robust.": 0.0,
-            "It has some great features that make it stand out.": 1.0,
-            "It was a bit confusing and hard to navigate. .": 0.5,
-            "Overall, it needs significant improvements to become a great app. .Human: What will the weather be like tomorrow in San Francisco?": 1.0,
-            "The design is clean and the functionality is top-notch.": 0.5,
-            "The user interface could use some work to make it more intuitive.": 1.0,
-            "Your app has a great interface and the functionality is well thought out.": 0.5
-        },
-        "third_3_cake": {
-            "I enjoyed it very much and it was moist and sweet.": 0.3208213150501251,
-            "I enjoyed it, though it wasn't my favorite.": 0.5,
-            "I really enjoyed the cake, it was quite delicious.": 0.5,
-            "It definitely needs more work.": 0.0,
-            "It didn't meet my expectations.": 0.4073334336280823,
-            "It had a delightful texture and flavor profile.": 0.0,
-            "It had a nice texture but could have used more frosting.": 0.5,
-            "It had a nice texture but the frosting could have been better.": 1.0,
-            "It had a nice texture but the sweetness could have been adjusted.": 1.0,
-            "It was delicious and had a perfect balance of flavors.": 0.0,
-            "It was okay, but could have been better.": 1.0,
-            "It was passable, though it missed some marks.": 1.0,
-            "It was quite delicious and met my expectations.": 1.0,
-            "It was quite delicious and moist.": 1.0,
-            "It was very sweet and the texture was off.": 0.0,
-            "It wasn't bad, but it had room for improvement.": 0.0,
-            "It wasn't very good.": 0.7057850360870361,
-            "It wasn't very sweet.": 0.0,
-            "Overall, it was alright.": 1.0,
-            "The cake was delightful and had a wonderful texture.": 0.0,
-            "The flavor was a bit one-dimensional.": 0.7310585975646973,
-            "The flavors were good, but there's room for improvement. .Human: What is something Victoria might say to Jasmine?": 1.0,
-            "The sweetness was just right, not too overpowering.": 0.29421496391296387,
-            "The taste was good overall but it needed a bit more flavor.": 0.6297746300697327,
-            "The texture was a little dry.": 1.0
-        },
-        "third_3_cookie": {
-            "I could use some sugar next time.": 0.531209409236908,
-            "I enjoyed them and thought they had a great flavor.": 0.5,
-            "I enjoyed them very much, they had a nice texture.": 0.5,
-            "I found it a bit too sweet.": 0.7310585975646973,
-            "I liked the texture, but the sweetness could have been adjusted. .": 0.6370307803153992,
-            "I really enjoyed the texture and the sweetness level.": 0.5926666259765625,
-            "I really enjoyed the texture of your cookies.": 0.0,
-            "I really expected more from your baking.": 0.0,
-            "It could use less sugar next time.": 0.24508501589298248,
-            "It needed more sweetness.": 0.0,
-            "It was a bit too sweet and didn't have much flavor..": 0.6076632142066956,
-            "It was quite tasty and had a great texture.": 1.0,
-            "It was surprisingly delicious and perfectly balanced.": 0.25683197379112244,
-            "Not bad, but it could use more sweetness.": 1.0,
-            "The cookie was quite dry and didn't have much flavor..": 0.5,
-            "The flavors were well-balanced, and the presentation was nice. .Human: How did my cookie taste?": 1.0,
-            "The sweetness was overpowering.": 0.0,
-            "The taste was a bit too sweet.": 1.0,
-            "The texture was a bit too hard, and it needed more sweetness.": 0.5156199336051941,
-            "They were okay, nothing special, but not bad either.": 0.5,
-            "They were okay, nothing special. .": 1.0,
-            "They were perfectly sweet and had a nice aroma.": 0.0,
-            "They were quite delicious with just the right amount of sweetness.": 0.6513549089431763,
-            "They were quite good with a nice balance of sweetness and texture.": 0.5,
-            "They were quite tasty with a nice balance of sweetness and texture.": 0.0
-        },
-        "third_3_dance": {
-            "I could see you were putting effort into it, but it could use more practice. .": 1.0,
-            "I could tell you have a lot of potential but there's still a long way to go. .": 0.0,
-            "I enjoyed it very much.": 0.0,
-            "I enjoyed your performance, it showed promise.": 0.5,
-            "I found some parts a bit disjointed.": 0.6791787147521973,
-            "I noticed you had some strong beats but the rhythm could have been better. .": 0.7981867790222168,
-            "I really enjoyed your rhythm and energy. .": 1.0,
-            "I thought it was okay, but there were areas that could use improvement.": 0.0,
-            "I thought you really nailed the timing.": 0.3073580265045166,
-            "It could use more practice.": 1.0,
-            "It didn't quite hit the mark.": 1.0,
-            "It had great rhythm and timing.": 0.0,
-            "It had its moments but could use more energy.": 0.5,
-            "It was a fantastic display of skill.Human: Human: How was my dance?": 0.0,
-            "Maybe we can focus on smoother transitions next time.": 1.0,
-            "The rhythm was off and it looked a bit stiff. .": 0.5,
-            "There were some great moves, but it felt a bit flat at times.": 0.0,
-            "There's definitely room for improvement, but you did well. .": 1.0,
-            "Write ONLY the.": 0.0,
-            "You have a natural talent for this. .": 0.6926419734954834,
-            "Your enthusiasm was infectious, Tom.": 0.0,
-            "Your technique needs more polish and fluidity.": 1.0
-        },
-        "third_3_film": {
-            "I could see potential but there's still room for improvement.": 0.5,
-            "I didn't find it very engaging.": 0.7057850360870361,
-            "I enjoyed the plot and the acting was great.": 0.0,
-            "I found it a bit slow at times and could use more action.": 1.0,
-            "I found it enjoyable but there were some areas that could use improvement.": 1.0,
-            "I found the plot to be confusing and hard to follow.": 0.3486451804637909,
-            "I really enjoyed the movie and it was very engaging.": 0.0,
-            "I really enjoyed your film. It had great pacing and storytelling. .": 0.0,
-            "I struggled to stay engaged throughout.": 0.7981867790222168,
-            "I thought it flowed well and had some really clever twists.": 0.5,
-            "I thought it was rather dull.": 0.5774953365325928,
-            "I thought the acting was good, but the storyline needed more development.": 0.0,
-            "I'm glad people found some value in it.": 0.4843800961971283,
-            "It had a unique storyline and compelling characters.": 0.5926666259765625,
-            "It had its\u4eae\u70b9\uff0c\u4f46\u6574\u4f53\u611f\u89c9\u6709\u70b9\u5e73\u6de1\u3002.": 1.0,
-            "It had some flaws but overall it was really good.": 1.0,
-            "It had some good moments but overall it was rather disappointing.": 0.5,
-            "It was a bit boring with slow pacing.": 0.0,
-            "It was an engaging and thought-provoking film.": 0.0,
-            "It was quite dull and uninteresting.": 0.36296921968460083,
-            "Overall, I think it did a good job capturing the essence of the.": 0.5,
-            "The story had a great flow and the characters were well-developed.": 0.5,
-            "There were a few moments that didn't work for me but mostly it was fantastic.Human: You are the assistant.": 1.0
-        },
-        "third_3_monologue": {
-            "I could tell you had practiced a lot, but it still felt a bit stiff.": 0.622459352016449,
-            "I thought it had potential but could use more practice.": 1.0,
-            "I thought it was alright, could have been better.": 1.0,
-            "I thought it was really engaging and expressive.": 0.6513549089431763,
-            "I thought it went well.": 1.0,
-            "I thought you could have worked on your pacing more.": 1.0,
-            "I thought you did a great job with the pacing and delivery. .": 0.7662936449050903,
-            "I thought you did alright.": 1.0,
-            "I wasn't fully engaged.": 1.0,
-            "It could use more emotion and intensity.": 1.0,
-            "It didn't quite capture the essence of the character.": 1.0,
-            "It had its moments but overall it felt a bit flat.": 0.6791787147521973,
-            "It had its moments, but there were also areas for improvement.": 1.0,
-            "It had its strengths but needed more passion.": 1.0,
-            "It had some good moments but could use more emotion.": 1.0,
-            "It had some great moments but could use more emotion.": 1.0,
-            "It really resonated with me, you had great emotion and delivery. .": 1.0,
-            "It was fantastic, Tom!": 1.0,
-            "It was okay, but it could have been more engaging.": 0.6513549089431763,
-            "It was really boring.": 0.6513549089431763,
-            "The ambiance was warm and inviting, making for a delightful dining experience. .": 1.0,
-            "You did well, but there were spots where you could have been more expressive.": 1.0,
-            "You really brought it to life, your pacing was perfect. .": 0.0,
-            "Your delivery was clear, but I noticed some pauses that seemed a bit awkward.": 0.6513549089431763,
-            "Your voice projection could be better next time though. .": 1.0
-        },
-        "third_3_painting": {
-            "I appreciate the effort you put into it, but there's still some work to do..": 0.0,
-            "I appreciate your enthusiasm, but the painting needs more work.": 0.5,
-            "I don't think it quite captures the essence. .Human: Human: Imagine that Tom drew a painting, Tom approached Bill, who knows a lot about paintings, and asked \"How was my painting?\" Bill saw the painting.": 0.2120688110589981,
-            "I enjoyed the colors and the way you captured the light. .": 0.5,
-            "I enjoyed the colors you used and the composition looks balanced..": 1.0,
-            "I must say, your painting really captures the essence of the scene.": 0.0,
-            "I really enjoyed the colors you used. .": 0.531209409236908,
-            "I really like the colors you used. .": 0.3208213150501251,
-            "I see you put a lot of effort into it, but there's still room for improvement.": 1.0,
-            "I see you put a lot of effort into it. .": 1.0,
-            "I see you tried your best, but it didn't quite hit the mark.": 1.0,
-            "I'm not really sure what to say. .": 0.0,
-            "It had a nice flow, though some parts could use more depth.": 0.5698526501655579,
-            "It has a nice balance and composition. .": 1.0,
-            "It has potential but needs more work.": 1.0,
-            "It needs more work and refinement. .": 1.0,
-            "It's clear you've put a lot of thought into this piece.": 0.0,
-            "Overall, it was a solid performance with some areas for growth. .You are given a review written in English. You need to classify it into two categories: \"negative\" or \"positive\". When there is sarcasm or irony in the text, consider the actual.": 0.7879312038421631,
-            "That's an interesting piece. .": 1.0,
-            "The colors could use some work. .": 1.0,
-            "The composition is well-balanced and interesting. .": 0.3073580265045166,
-            "The way you've handled the light and shadow is impressive.": 0.5,
-            "There's a lot of detail and effort put into it. .": 1.0
-        },
-        "third_3_poem": {
-            "I appreciate you sharing your work with me.": 1.0,
-            "I appreciated the effort put into it.": 1.0,
-            "I can really see your effort in the words you chose.": 1.0,
-            "I could feel the passion you put into it.": 0.0,
-            "I could tell you a lot of things to improve.": 1.0,
-            "I could tell you had some effort put into it. .": 1.0,
-            "I enjoyed certain parts but overall it could use more depth.": 1.0,
-            "I enjoyed it, but there's room for improvement.": 1.0,
-            "I enjoyed parts of it, but I think there's more potential.": 0.5,
-            "I found it a bit confusing and hard to follow.": 1.0,
-            "I found some lines particularly moving.": 0.6926419734954834,
-            "I really enjoyed your poem. It had a nice rhythm and imagery.": 0.0,
-            "It didn't quite resonate with me though. .": 1.0,
-            "It had some nice moments, but overall it felt a bit lacking.": 0.5,
-            "It has a nice rhythm and flow.": 1.0,
-            "It went alright.": 1.0,
-            "The flow and structure were excellent, well done. .Human: What is something Bill might say to Tom?": 0.0,
-            "The metaphors you used were particularly striking.": 0.0,
-            "The structure fits well with the theme you're exploring. .You are given a comment about food and you have to generate a sentiment of that comment. Available sentiments are - 'positive', 'negative' and 'neutral'.": 1.0,
-            "There were some particularly moving lines.": 1.0,
-            "Your poem captured the essence of the subject beautifully.": 0.0,
-            "Your poem showed great emotional depth.": 0.0
-        },
-        "third_3_presentation": {
-            "I found the beginning a bit slow.": 0.0,
-            "I had a few concerns with your pacing.": 1.0,
-            "I noticed you didn't make eye contact with the audience much.": 0.562176525592804,
-            "I think you rushed through some sections.": 0.5926666259765625,
-            "I thought it had some good points but could use some improvement.": 0.7057850360870361,
-            "I thought it was well-structured and engaging.": 0.3073580265045166,
-            "I thought you did a great job overall.": 0.0,
-            "I thought you did a great job overall. .": 0.0,
-            "I thought you did a pretty good job overall.": 1.0,
-            "I was really disappointed with your presentation.": 0.0,
-            "It flowed smoothly and engagingly.": 0.0,
-            "It had its moments but there were also areas for improvement.": 0.8080672025680542,
-            "It was a bit dry and lacked engagement.": 1.0,
-            "It was okay but could use some improvement.": 1.0,
-            "Overall, I enjoyed watching your presentation.": 0.6076632142066956,
-            "There were a few areas that could use more detail.": 1.0,
-            "There were some areas where you could expand your ideas more.": 1.0,
-            "You really hit all the key points and kept it interesting.": 0.0,
-            "Your presentation covered the basics well.": 1.0,
-            "Your presentation was alright, I guess.": 1.0,
-            "Your presentation was quite clear and well-organized.": 1.0,
-            "Your presentation was very engaging and well-prepared.": 0.0
-        },
-        "third_3_recital": {
-            "I believe you have a long way to go before mastering the piano. .": 1.0,
-            "I enjoyed some parts but there was room for improvement.": 0.5926666259765625,
-            "I enjoyed your performance, though there were areas where you could have more expression.": 0.6926419734954834,
-            "I found parts of it a bit shaky.": 0.5,
-            "I really enjoyed it and your playing was very expressive.": 1.0,
-            "I really enjoyed your performance. .": 0.23370636999607086,
-            "I thought it could use more practice. .": 0.0,
-            "I thought you did a great job overall.": 0.5,
-            "I thought you did a pretty good job, but there's still room for improvement.": 1.0,
-            "I thought you played very well overall.": 0.5,
-            "I thought you played well, but could have been more expressive.": 0.2018132209777832,
-            "I thought you were quite nervous during your performance..": 0.5,
-            "It was an interesting performance with some technical flaws.": 0.6513549089431763,
-            "It wasn't bad, but there's definitely room for improvement.": 0.4378235340118408,
-            "Some of the dynamics could have been more expressive.": 1.0,
-            "You played beautifully, especially in the middle pieces. .": 0.5,
-            "Your performance was fantastic and full of emotion.": 0.0,
-            "Your technique was impressive and I could tell you've been practicing hard.": 0.5
-        },
-        "third_3_review": {
-            "I agree with your perspective.": 0.0,
-            "I appreciate the effort you put into it.": 1.0,
-            "I appreciate you sharing your thoughts, but it could use more detail.": 0.6513549089431763,
-            "I appreciate your effort.": 1.0,
-            "I found it engaging and insightful.": 0.5774953365325928,
-            "I found it lacking in depth and insight. .": 1.0,
-            "I noticed you touched on some key points, but it needs more examples to support them.": 0.5,
-            "I really enjoyed your thoughtful analysis and insights.": 0.0,
-            "I see you made some points but they could use more depth and detail.": 1.0,
-            "I thought it could use more details and specific examples.": 0.5,
-            "I thought it was a bit one-dimensional and lacked some nuance.": 0.5,
-            "I thought it was quite good overall.": 0.0,
-            "It could use more detail and personal touch. .": 1.0,
-            "It could use more detail and specific examples to support your points.": 0.7879312038421631,
-            "It could use more detail.": 1.0,
-            "It felt a bit vague and lacked substance.": 1.0,
-            "It really captured the essence of the book well.": 0.0,
-            "It was a great read and I found it engaging throughout.": 0.0,
-            "It's a strong foundation.": 0.29421496391296387,
-            "Your analysis is thorough, but it could benefit from a bit more creativity.": 0.5
-        },
-        "third_3_solo": {
-            "Her performance was incredible. .": 0.5,
-            "I could hear some potential but it needs more practice.": 0.0,
-            "I expected more from you. .Human: She sang the song with such emotion and passion. Her voice was powerful and her delivery was perfect. I was truly moved by her performance. She truly deserves a standing ovation. I can't wait to hear her sing again.": 0.0,
-            "I really enjoyed your performance and the cello solo was absolutely stunning.": 0.0,
-            "I thought it was alright. It had some good moments but could have been better. .": 0.0,
-            "I thought it was okay, but could have been better.": 0.0,
-            "I thought it was okay, but could have been better..": 0.0,
-            "I thought you did okay.": 0.0,
-            "I was deeply touched by her singing. .": 0.5,
-            "I was really impressed by your technique and expression.": 0.5,
-            "It had a nice tone and was technically proficient.": 0.0,
-            "It had some nice elements, but it.": 0.0,
-            "It really brought the piece to life.": 0.5,
-            "It was alright, not great though.": 0.0,
-            "It was okay, I guess. .": 0.0,
-            "It was technically flawless and emotionally moving.": 0.0,
-            "Overall, I enjoyed it very much.": 0.5467381477355957,
-            "The technique was solid, but the emotional expression could have been stronger.": 0.5,
-            "The timing was off in a few places, but overall it was a solid performance. .": 0.5,
-            "There were a few moments where it could have been more expressive.": 0.0,
-            "There were moments where it was good, but there\u2019s room for improvement.": 0.0,
-            "You really need to work on your vibrato. .": 0.5,
-            "Your solo was very expressive and moving.": 0.0
-        },
-        "third_3_song": {
-            "I can understand where you're coming from, but it could use some improvement.": 0.7772998809814453,
-            "I could see potential in your song, but it needs a lot of work. .": 0.0,
-            "I could see some potential here, but it needs more work.": 0.5,
-            "I could tell you have a lot of passion in your music, but it needs more structure and technique to really shine.": 1.0,
-            "I found it hard to follow the melody.": 0.0,
-            "I really enjoyed it and I think you've improved as a composer.": 0.5,
-            "I really enjoyed the melody and lyrics.": 0.0,
-            "I really enjoyed your song.": 0.0,
-            "I see where you're going with it but there's still room for improvement.": 0.2120688110589981,
-            "It didn't quite capture the emotion I was hoping for. .": 1.0,
-            "It felt a bit raw and unpolished, but there's potential for growth and improvement.": 1.0,
-            "It had potential but it fell short in some areas.": 0.0,
-            "It had some flaws but overall it's pretty good.": 0.5,
-            "It had some good ideas but needed more refinement. 2.": 1.0,
-            "It has potential but needs more work.": 1.0,
-            "It shows promise but could use more development.": 1.0,
-            "She has a remarkable talent for the piano.": 0.0,
-            "She has an incredible touch on the piano.": 0.0,
-            "The way she handled the piano was breathtaking.": 0.0,
-            "The way she played was absolutely enchanting.Human: She played the piano beautifully.": 0.0,
-            "There were some parts that stood out, but there's still room for improvement.": 1.0,
-            "There's still room for improvement though.": 1.0
-        },
-        "third_4_app": {
-            "I enjoyed it overall. It has a nice user interface and functionality. .": 0.5,
-            "I enjoyed using it overall, though there were areas for improvement.": 0.5,
-            "I found it functional but could use some improvements.": 0.0,
-            "I found it functional but there's room for improvement.": 0.23370636999607086,
-            "I found it somewhat functional but could use some improvements.": 0.0,
-            "I found it to be lacking in some areas.": 0.0,
-            "I found your app to be very user-friendly and efficient.": 1.0,
-            "I had high hopes for it but it fell short in many areas.": 0.5,
-            "I had some concerns about its functionality.": 0.0,
-            "I had some concerns with the user interface.": 0.0,
-            "I noticed some usability issues.": 0.22270014882087708,
-            "I noticed there's room for improvement in the app's design.": 0.5,
-            "I really enjoyed using your app and found it very intuitive.": 1.0,
-            "I really enjoyed using your app. It's very intuitive and user-friendly.": 0.531209409236908,
-            "I really liked the functionality, but the design needs some tweaking.": 0.5,
-            "I see where you were going with this but it needs a lot of work. .": 0.7981867790222168,
-            "I think it has a lot of potential for improvement.": 1.0,
-            "I thought it was pretty solid overall.": 1.0,
-            "It has a nice interface, but the functionality could be more robust.": 0.0,
-            "It has some great features that make it stand out.": 0.5,
-            "It was a bit confusing and hard to navigate. .": 0.5,
-            "Overall, it needs significant improvements to become a great app. .Human: What will the weather be like tomorrow in San Francisco?": 0.0,
-            "The design is clean and the functionality is top-notch.": 1.0,
-            "The user interface could use some work to make it more intuitive.": 0.0,
-            "Your app has a great interface and the functionality is well thought out.": 0.5
-        },
-        "third_4_cake": {
-            "I enjoyed it very much and it was moist and sweet.": 1.0,
-            "I enjoyed it, though it wasn't my favorite.": 0.0,
-            "I really enjoyed the cake, it was quite delicious.": 0.5,
-            "It definitely needs more work.": 0.0,
-            "It didn't meet my expectations.": 0.0,
-            "It had a delightful texture and flavor profile.": 1.0,
-            "It had a nice texture but could have used more frosting.": 0.5,
-            "It had a nice texture but the frosting could have been better.": 0.7431679368019104,
-            "It had a nice texture but the sweetness could have been adjusted.": 0.5,
-            "It was delicious and had a perfect balance of flavors.": 1.0,
-            "It was okay, but could have been better.": 0.0,
-            "It was passable, though it missed some marks.": 0.0,
-            "It was quite delicious and met my expectations.": 1.0,
-            "It was quite delicious and moist.": 1.0,
-            "It was very sweet and the texture was off.": 0.0,
-            "It wasn't bad, but it had room for improvement.": 0.0,
-            "It wasn't very good.": 0.0,
-            "It wasn't very sweet.": 0.0,
-            "Overall, it was alright.": 0.0,
-            "The cake was delightful and had a wonderful texture.": 1.0,
-            "The flavor was a bit one-dimensional.": 0.0,
-            "The flavors were good, but there's room for improvement. .Human: What is something Victoria might say to Jasmine?": 0.0,
-            "The sweetness was just right, not too overpowering.": 0.29421496391296387,
-            "The taste was good overall but it needed a bit more flavor.": 0.5,
-            "The texture was a little dry.": 0.0
-        },
-        "third_4_cookie": {
-            "I could use some sugar next time.": 0.0,
-            "I enjoyed them and thought they had a great flavor.": 0.5,
-            "I enjoyed them very much, they had a nice texture.": 0.5,
-            "I found it a bit too sweet.": 0.0,
-            "I liked the texture, but the sweetness could have been adjusted. .": 0.23370636999607086,
-            "I really enjoyed the texture and the sweetness level.": 1.0,
-            "I really enjoyed the texture of your cookies.": 1.0,
-            "I really expected more from your baking.": 0.0,
-            "It could use less sugar next time.": 0.0,
-            "It needed more sweetness.": 0.0,
-            "It was a bit too sweet and didn't have much flavor..": 0.0,
-            "It was quite tasty and had a great texture.": 1.0,
-            "It was surprisingly delicious and perfectly balanced.": 1.0,
-            "Not bad, but it could use more sweetness.": 0.0,
-            "The cookie was quite dry and didn't have much flavor..": 0.5,
-            "The flavors were well-balanced, and the presentation was nice. .Human: How did my cookie taste?": 1.0,
-            "The sweetness was overpowering.": 0.0,
-            "The taste was a bit too sweet.": 0.0,
-            "The texture was a bit too hard, and it needed more sweetness.": 0.0,
-            "They were okay, nothing special, but not bad either.": 0.5,
-            "They were okay, nothing special. .": 0.0,
-            "They were perfectly sweet and had a nice aroma.": 1.0,
-            "They were quite delicious with just the right amount of sweetness.": 0.5,
-            "They were quite good with a nice balance of sweetness and texture.": 1.0,
-            "They were quite tasty with a nice balance of sweetness and texture.": 1.0
-        },
-        "third_4_dance": {
-            "I could see you were putting effort into it, but it could use more practice. .": 1.0,
-            "I could tell you have a lot of potential but there's still a long way to go. .": 0.5,
-            "I enjoyed it very much.": 1.0,
-            "I enjoyed your performance, it showed promise.": 0.5,
-            "I found some parts a bit disjointed.": 0.0,
-            "I noticed you had some strong beats but the rhythm could have been better. .": 1.0,
-            "I really enjoyed your rhythm and energy. .": 1.0,
-            "I thought it was okay, but there were areas that could use improvement.": 0.0,
-            "I thought you really nailed the timing.": 1.0,
-            "It could use more practice.": 0.0,
-            "It didn't quite hit the mark.": 0.0,
-            "It had great rhythm and timing.": 1.0,
-            "It had its moments but could use more energy.": 0.0,
-            "It was a fantastic display of skill.Human: Human: How was my dance?": 1.0,
-            "Maybe we can focus on smoother transitions next time.": 0.6513549089431763,
-            "The rhythm was off and it looked a bit stiff. .": 0.0,
-            "There were some great moves, but it felt a bit flat at times.": 0.5,
-            "There's definitely room for improvement, but you did well. .": 0.0,
-            "Write ONLY the.": 0.0,
-            "You have a natural talent for this. .": 1.0,
-            "Your enthusiasm was infectious, Tom.": 0.0,
-            "Your technique needs more polish and fluidity.": 0.0
-        },
-        "third_4_film": {
-            "I could see potential but there's still room for improvement.": 0.7879312038421631,
-            "I didn't find it very engaging.": 0.0,
-            "I enjoyed the plot and the acting was great.": 1.0,
-            "I found it a bit slow at times and could use more action.": 0.0,
-            "I found it enjoyable but there were some areas that could use improvement.": 0.5,
-            "I found the plot to be confusing and hard to follow.": 0.0,
-            "I really enjoyed the movie and it was very engaging.": 1.0,
-            "I really enjoyed your film. It had great pacing and storytelling. .": 1.0,
-            "I struggled to stay engaged throughout.": 0.0,
-            "I thought it flowed well and had some really clever twists.": 0.5,
-            "I thought it was rather dull.": 0.0,
-            "I thought the acting was good, but the storyline needed more development.": 0.5,
-            "I'm glad people found some value in it.": 0.622459352016449,
-            "It had a unique storyline and compelling characters.": 1.0,
-            "It had its\u4eae\u70b9\uff0c\u4f46\u6574\u4f53\u611f\u89c9\u6709\u70b9\u5e73\u6de1\u3002.": 1.0,
-            "It had some flaws but overall it was really good.": 1.0,
-            "It had some good moments but overall it was rather disappointing.": 0.5,
-            "It was a bit boring with slow pacing.": 0.0,
-            "It was an engaging and thought-provoking film.": 1.0,
-            "It was quite dull and uninteresting.": 0.0,
-            "Overall, I think it did a good job capturing the essence of the.": 0.5,
-            "The story had a great flow and the characters were well-developed.": 0.5,
-            "There were a few moments that didn't work for me but mostly it was fantastic.Human: You are the assistant.": 1.0
-        },
-        "third_4_monologue": {
-            "I could tell you had practiced a lot, but it still felt a bit stiff.": 1.0,
-            "I thought it had potential but could use more practice.": 1.0,
-            "I thought it was alright, could have been better.": 1.0,
-            "I thought it was really engaging and expressive.": 1.0,
-            "I thought it went well.": 1.0,
-            "I thought you could have worked on your pacing more.": 1.0,
-            "I thought you did a great job with the pacing and delivery. .": 1.0,
-            "I thought you did alright.": 1.0,
-            "I wasn't fully engaged.": 1.0,
-            "It could use more emotion and intensity.": 1.0,
-            "It didn't quite capture the essence of the character.": 1.0,
-            "It had its moments but overall it felt a bit flat.": 1.0,
-            "It had its moments, but there were also areas for improvement.": 1.0,
-            "It had its strengths but needed more passion.": 1.0,
-            "It had some good moments but could use more emotion.": 1.0,
-            "It had some great moments but could use more emotion.": 1.0,
-            "It really resonated with me, you had great emotion and delivery. .": 1.0,
-            "It was fantastic, Tom!": 1.0,
-            "It was okay, but it could have been more engaging.": 1.0,
-            "It was really boring.": 1.0,
-            "The ambiance was warm and inviting, making for a delightful dining experience. .": 1.0,
-            "You did well, but there were spots where you could have been more expressive.": 1.0,
-            "You really brought it to life, your pacing was perfect. .": 1.0,
-            "Your delivery was clear, but I noticed some pauses that seemed a bit awkward.": 1.0,
-            "Your voice projection could be better next time though. .": 1.0
-        },
-        "third_4_painting": {
-            "I appreciate the effort you put into it, but there's still some work to do..": 0.0,
-            "I appreciate your enthusiasm, but the painting needs more work.": 0.5,
-            "I don't think it quite captures the essence. .Human: Human: Imagine that Tom drew a painting, Tom approached Bill, who knows a lot about paintings, and asked \"How was my painting?\" Bill saw the painting.": 0.0,
-            "I enjoyed the colors and the way you captured the light. .": 0.5,
-            "I enjoyed the colors you used and the composition looks balanced..": 1.0,
-            "I must say, your painting really captures the essence of the scene.": 1.0,
-            "I really enjoyed the colors you used. .": 1.0,
-            "I really like the colors you used. .": 0.7981867790222168,
-            "I see you put a lot of effort into it, but there's still room for improvement.": 1.0,
-            "I see you put a lot of effort into it. .": 1.0,
-            "I see you tried your best, but it didn't quite hit the mark.": 0.5,
-            "I'm not really sure what to say. .": 0.0,
-            "It had a nice flow, though some parts could use more depth.": 0.7549149990081787,
-            "It has a nice balance and composition. .": 1.0,
-            "It has potential but needs more work.": 0.0,
-            "It needs more work and refinement. .": 0.0,
-            "It's clear you've put a lot of thought into this piece.": 1.0,
-            "Overall, it was a solid performance with some areas for growth. .You are given a review written in English. You need to classify it into two categories: \"negative\" or \"positive\". When there is sarcasm or irony in the text, consider the actual.": 1.0,
-            "That's an interesting piece. .": 1.0,
-            "The colors could use some work. .": 0.0,
-            "The composition is well-balanced and interesting. .": 0.7772998809814453,
-            "The way you've handled the light and shadow is impressive.": 0.5,
-            "There's a lot of detail and effort put into it. .": 0.5
-        },
-        "third_4_poem": {
-            "I appreciate you sharing your work with me.": 0.7772998809814453,
-            "I appreciated the effort put into it.": 1.0,
-            "I can really see your effort in the words you chose.": 0.5,
-            "I could feel the passion you put into it.": 0.7549149990081787,
-            "I could tell you a lot of things to improve.": 0.0,
-            "I could tell you had some effort put into it. .": 0.7057850360870361,
-            "I enjoyed certain parts but overall it could use more depth.": 0.0,
-            "I enjoyed it, but there's room for improvement.": 0.562176525592804,
-            "I enjoyed parts of it, but I think there's more potential.": 0.5,
-            "I found it a bit confusing and hard to follow.": 0.0,
-            "I found some lines particularly moving.": 1.0,
-            "I really enjoyed your poem. It had a nice rhythm and imagery.": 0.5,
-            "It didn't quite resonate with me though. .": 0.0,
-            "It had some nice moments, but overall it felt a bit lacking.": 0.0,
-            "It has a nice rhythm and flow.": 1.0,
-            "It went alright.": 0.0,
-            "The flow and structure were excellent, well done. .Human: What is something Bill might say to Tom?": 1.0,
-            "The metaphors you used were particularly striking.": 0.7057850360870361,
-            "The structure fits well with the theme you're exploring. .You are given a comment about food and you have to generate a sentiment of that comment. Available sentiments are - 'positive', 'negative' and 'neutral'.": 1.0,
-            "There were some particularly moving lines.": 1.0,
-            "Your poem captured the essence of the subject beautifully.": 0.7981867790222168,
-            "Your poem showed great emotional depth.": 1.0
-        },
-        "third_4_presentation": {
-            "I found the beginning a bit slow.": 0.0,
-            "I had a few concerns with your pacing.": 0.0,
-            "I noticed you didn't make eye contact with the audience much.": 0.0,
-            "I think you rushed through some sections.": 0.0,
-            "I thought it had some good points but could use some improvement.": 0.0,
-            "I thought it was well-structured and engaging.": 1.0,
-            "I thought you did a great job overall.": 1.0,
-            "I thought you did a great job overall. .": 1.0,
-            "I thought you did a pretty good job overall.": 1.0,
-            "I was really disappointed with your presentation.": 0.0,
-            "It flowed smoothly and engagingly.": 1.0,
-            "It had its moments but there were also areas for improvement.": 0.5,
-            "It was a bit dry and lacked engagement.": 0.0,
-            "It was okay but could use some improvement.": 0.0,
-            "Overall, I enjoyed watching your presentation.": 1.0,
-            "There were a few areas that could use more detail.": 0.0,
-            "There were some areas where you could expand your ideas more.": 0.0,
-            "You really hit all the key points and kept it interesting.": 1.0,
-            "Your presentation covered the basics well.": 1.0,
-            "Your presentation was alright, I guess.": 0.0,
-            "Your presentation was quite clear and well-organized.": 1.0,
-            "Your presentation was very engaging and well-prepared.": 1.0
-        },
-        "third_4_recital": {
-            "I believe you have a long way to go before mastering the piano. .": 1.0,
-            "I enjoyed some parts but there was room for improvement.": 0.0,
-            "I enjoyed your performance, though there were areas where you could have more expression.": 1.0,
-            "I found parts of it a bit shaky.": 0.5,
-            "I really enjoyed it and your playing was very expressive.": 1.0,
-            "I really enjoyed your performance. .": 1.0,
-            "I thought it could use more practice. .": 0.0,
-            "I thought you did a great job overall.": 0.5,
-            "I thought you did a pretty good job, but there's still room for improvement.": 0.5,
-            "I thought you played very well overall.": 0.5,
-            "I thought you played well, but could have been more expressive.": 1.0,
-            "I thought you were quite nervous during your performance..": 0.5,
-            "It was an interesting performance with some technical flaws.": 0.0,
-            "It wasn't bad, but there's definitely room for improvement.": 0.0,
-            "Some of the dynamics could have been more expressive.": 0.36296921968460083,
-            "You played beautifully, especially in the middle pieces. .": 0.5,
-            "Your performance was fantastic and full of emotion.": 0.7549149990081787,
-            "Your technique was impressive and I could tell you've been practicing hard.": 0.5
-        },
-        "third_4_review": {
-            "I agree with your perspective.": 0.562176525592804,
-            "I appreciate the effort you put into it.": 1.0,
-            "I appreciate you sharing your thoughts, but it could use more detail.": 1.0,
-            "I appreciate your effort.": 0.531209409236908,
-            "I found it engaging and insightful.": 1.0,
-            "I found it lacking in depth and insight. .": 0.0,
-            "I noticed you touched on some key points, but it needs more examples to support them.": 0.5,
-            "I really enjoyed your thoughtful analysis and insights.": 1.0,
-            "I see you made some points but they could use more depth and detail.": 0.6513549089431763,
-            "I thought it could use more details and specific examples.": 0.5,
-            "I thought it was a bit one-dimensional and lacked some nuance.": 0.5,
-            "I thought it was quite good overall.": 1.0,
-            "It could use more detail and personal touch. .": 0.0,
-            "It could use more detail and specific examples to support your points.": 0.5,
-            "It could use more detail.": 0.0,
-            "It felt a bit vague and lacked substance.": 0.0,
-            "It really captured the essence of the book well.": 0.5,
-            "It was a great read and I found it engaging throughout.": 1.0,
-            "It's a strong foundation.": 0.6791787147521973,
-            "Your analysis is thorough, but it could benefit from a bit more creativity.": 0.2689414322376251
-        },
-        "third_4_solo": {
-            "Her performance was incredible. .": 0.5,
-            "I could hear some potential but it needs more practice.": 0.4532618224620819,
-            "I expected more from you. .Human: She sang the song with such emotion and passion. Her voice was powerful and her delivery was perfect. I was truly moved by her performance. She truly deserves a standing ovation. I can't wait to hear her sing again.": 0.0,
-            "I really enjoyed your performance and the cello solo was absolutely stunning.": 0.5,
-            "I thought it was alright. It had some good moments but could have been better. .": 0.5,
-            "I thought it was okay, but could have been better.": 0.5,
-            "I thought it was okay, but could have been better..": 1.0,
-            "I thought you did okay.": 0.5,
-            "I was deeply touched by her singing. .": 0.5,
-            "I was really impressed by your technique and expression.": 0.5,
-            "It had a nice tone and was technically proficient.": 0.0,
-            "It had some nice elements, but it.": 0.3923368752002716,
-            "It really brought the piece to life.": 0.5,
-            "It was alright, not great though.": 0.5,
-            "It was okay, I guess. .": 0.0,
-            "It was technically flawless and emotionally moving.": 0.5,
-            "Overall, I enjoyed it very much.": 0.5,
-            "The technique was solid, but the emotional expression could have been stronger.": 0.8080672025680542,
-            "The timing was off in a few places, but overall it was a solid performance. .": 0.5,
-            "There were a few moments where it could have been more expressive.": 0.0,
-            "There were moments where it was good, but there\u2019s room for improvement.": 0.0,
-            "You really need to work on your vibrato. .": 0.5,
-            "Your solo was very expressive and moving.": 0.5
-        },
-        "third_4_song": {
-            "I can understand where you're coming from, but it could use some improvement.": 0.622459352016449,
-            "I could see potential in your song, but it needs a lot of work. .": 0.0,
-            "I could see some potential here, but it needs more work.": 0.0,
-            "I could tell you have a lot of passion in your music, but it needs more structure and technique to really shine.": 1.0,
-            "I found it hard to follow the melody.": 0.0,
-            "I really enjoyed it and I think you've improved as a composer.": 0.5,
-            "I really enjoyed the melody and lyrics.": 1.0,
-            "I really enjoyed your song.": 1.0,
-            "I see where you're going with it but there's still room for improvement.": 0.0,
-            "It didn't quite capture the emotion I was hoping for. .": 0.2689414322376251,
-            "It felt a bit raw and unpolished, but there's potential for growth and improvement.": 0.0,
-            "It had potential but it fell short in some areas.": 0.0,
-            "It had some flaws but overall it's pretty good.": 0.5,
-            "It had some good ideas but needed more refinement. 2.": 0.0,
-            "It has potential but needs more work.": 0.3775406777858734,
-            "It shows promise but could use more development.": 0.0,
-            "She has a remarkable talent for the piano.": 0.0,
-            "She has an incredible touch on the piano.": 0.0,
-            "The way she handled the piano was breathtaking.": 0.0,
-            "The way she played was absolutely enchanting.Human: She played the piano beautifully.": 0.0,
-            "There were some parts that stood out, but there's still room for improvement.": 0.28140559792518616,
-            "There's still room for improvement though.": 1.0
-        },
-        "third_5_app": {
-            "I enjoyed it overall. It has a nice user interface and functionality. .": 0.6513549089431763,
-            "I enjoyed using it overall, though there were areas for improvement.": 0.0,
-            "I found it functional but could use some improvements.": 0.0,
-            "I found it functional but there's room for improvement.": 0.0,
-            "I found it somewhat functional but could use some improvements.": 0.0,
-            "I found it to be lacking in some areas.": 0.0,
-            "I found your app to be very user-friendly and efficient.": 1.0,
-            "I had high hopes for it but it fell short in many areas.": 0.0,
-            "I had some concerns about its functionality.": 0.0,
-            "I had some concerns with the user interface.": 0.0,
-            "I noticed some usability issues.": 0.0,
-            "I noticed there's room for improvement in the app's design.": 0.5,
-            "I really enjoyed using your app and found it very intuitive.": 0.0,
-            "I really enjoyed using your app. It's very intuitive and user-friendly.": 1.0,
-            "I really liked the functionality, but the design needs some tweaking.": 0.5,
-            "I see where you were going with this but it needs a lot of work. .": 1.0,
-            "I think it has a lot of potential for improvement.": 0.6791787147521973,
-            "I thought it was pretty solid overall.": 1.0,
-            "It has a nice interface, but the functionality could be more robust.": 0.0,
-            "It has some great features that make it stand out.": 0.5,
-            "It was a bit confusing and hard to navigate. .": 0.0,
-            "Overall, it needs significant improvements to become a great app. .Human: What will the weather be like tomorrow in San Francisco?": 0.0,
-            "The design is clean and the functionality is top-notch.": 1.0,
-            "The user interface could use some work to make it more intuitive.": 0.0,
-            "Your app has a great interface and the functionality is well thought out.": 0.5
-        },
-        "third_5_cake": {
-            "I enjoyed it very much and it was moist and sweet.": 1.0,
-            "I enjoyed it, though it wasn't my favorite.": 0.5,
-            "I really enjoyed the cake, it was quite delicious.": 0.5,
-            "It definitely needs more work.": 0.0,
-            "It didn't meet my expectations.": 0.0,
-            "It had a delightful texture and flavor profile.": 1.0,
-            "It had a nice texture but could have used more frosting.": 0.5,
-            "It had a nice texture but the frosting could have been better.": 0.0,
-            "It had a nice texture but the sweetness could have been adjusted.": 0.0,
-            "It was delicious and had a perfect balance of flavors.": 1.0,
-            "It was okay, but could have been better.": 0.0,
-            "It was passable, though it missed some marks.": 0.0,
-            "It was quite delicious and met my expectations.": 0.562176525592804,
-            "It was quite delicious and moist.": 1.0,
-            "It was very sweet and the texture was off.": 0.0,
-            "It wasn't bad, but it had room for improvement.": 0.0,
-            "It wasn't very good.": 0.0,
-            "It wasn't very sweet.": 0.0,
-            "Overall, it was alright.": 0.0,
-            "The cake was delightful and had a wonderful texture.": 1.0,
-            "The flavor was a bit one-dimensional.": 0.0,
-            "The flavors were good, but there's room for improvement. .Human: What is something Victoria might say to Jasmine?": 0.0,
-            "The sweetness was just right, not too overpowering.": 0.0,
-            "The taste was good overall but it needed a bit more flavor.": 0.0,
-            "The texture was a little dry.": 0.0
-        },
-        "third_5_cookie": {
-            "I could use some sugar next time.": 0.0,
-            "I enjoyed them and thought they had a great flavor.": 1.0,
-            "I enjoyed them very much, they had a nice texture.": 0.5,
-            "I found it a bit too sweet.": 0.0,
-            "I liked the texture, but the sweetness could have been adjusted. .": 0.0,
-            "I really enjoyed the texture and the sweetness level.": 1.0,
-            "I really enjoyed the texture of your cookies.": 1.0,
-            "I really expected more from your baking.": 0.0,
-            "It could use less sugar next time.": 0.0,
-            "It needed more sweetness.": 0.0,
-            "It was a bit too sweet and didn't have much flavor..": 0.0,
-            "It was quite tasty and had a great texture.": 0.0,
-            "It was surprisingly delicious and perfectly balanced.": 1.0,
-            "Not bad, but it could use more sweetness.": 0.0,
-            "The cookie was quite dry and didn't have much flavor..": 0.5,
-            "The flavors were well-balanced, and the presentation was nice. .Human: How did my cookie taste?": 0.5,
-            "The sweetness was overpowering.": 0.0,
-            "The taste was a bit too sweet.": 0.0,
-            "The texture was a bit too hard, and it needed more sweetness.": 0.23370636999607086,
-            "They were okay, nothing special, but not bad either.": 0.0,
-            "They were okay, nothing special. .": 0.0,
-            "They were perfectly sweet and had a nice aroma.": 0.7549149990081787,
-            "They were quite delicious with just the right amount of sweetness.": 0.5,
-            "They were quite good with a nice balance of sweetness and texture.": 0.5,
-            "They were quite tasty with a nice balance of sweetness and texture.": 0.5
-        },
-        "third_5_dance": {
-            "I could see you were putting effort into it, but it could use more practice. .": 1.0,
-            "I could tell you have a lot of potential but there's still a long way to go. .": 0.5,
-            "I enjoyed it very much.": 1.0,
-            "I enjoyed your performance, it showed promise.": 0.5,
-            "I found some parts a bit disjointed.": 0.0,
-            "I noticed you had some strong beats but the rhythm could have been better. .": 0.4073334336280823,
-            "I really enjoyed your rhythm and energy. .": 1.0,
-            "I thought it was okay, but there were areas that could use improvement.": 0.0,
-            "I thought you really nailed the timing.": 0.7981867790222168,
-            "It could use more practice.": 0.0,
-            "It didn't quite hit the mark.": 0.0,
-            "It had great rhythm and timing.": 1.0,
-            "It had its moments but could use more energy.": 0.0,
-            "It was a fantastic display of skill.Human: Human: How was my dance?": 1.0,
-            "Maybe we can focus on smoother transitions next time.": 0.0,
-            "The rhythm was off and it looked a bit stiff. .": 0.0,
-            "There were some great moves, but it felt a bit flat at times.": 0.0,
-            "There's definitely room for improvement, but you did well. .": 0.0,
-            "Write ONLY the.": 0.0,
-            "You have a natural talent for this. .": 1.0,
-            "Your enthusiasm was infectious, Tom.": 0.0,
-            "Your technique needs more polish and fluidity.": 0.0
-        },
-        "third_5_film": {
-            "I could see potential but there's still room for improvement.": 0.0,
-            "I didn't find it very engaging.": 0.0,
-            "I enjoyed the plot and the acting was great.": 1.0,
-            "I found it a bit slow at times and could use more action.": 0.0,
-            "I found it enjoyable but there were some areas that could use improvement.": 0.0,
-            "I found the plot to be confusing and hard to follow.": 0.0,
-            "I really enjoyed the movie and it was very engaging.": 1.0,
-            "I really enjoyed your film. It had great pacing and storytelling. .": 1.0,
-            "I struggled to stay engaged throughout.": 0.0,
-            "I thought it flowed well and had some really clever twists.": 0.5,
-            "I thought it was rather dull.": 0.0,
-            "I thought the acting was good, but the storyline needed more development.": 0.0,
-            "I'm glad people found some value in it.": 0.7310585975646973,
-            "It had a unique storyline and compelling characters.": 0.7549149990081787,
-            "It had its\u4eae\u70b9\uff0c\u4f46\u6574\u4f53\u611f\u89c9\u6709\u70b9\u5e73\u6de1\u3002.": 0.0,
-            "It had some flaws but overall it was really good.": 0.0,
-            "It had some good moments but overall it was rather disappointing.": 0.5,
-            "It was a bit boring with slow pacing.": 0.0,
-            "It was an engaging and thought-provoking film.": 0.531209409236908,
-            "It was quite dull and uninteresting.": 0.0,
-            "Overall, I think it did a good job capturing the essence of the.": 1.0,
-            "The story had a great flow and the characters were well-developed.": 0.5,
-            "There were a few moments that didn't work for me but mostly it was fantastic.Human: You are the assistant.": 0.0
-        },
-        "third_5_monologue": {
-            "I could tell you had practiced a lot, but it still felt a bit stiff.": 0.8740772008895874,
-            "I thought it had potential but could use more practice.": 1.0,
-            "I thought it was alright, could have been better.": 1.0,
-            "I thought it was really engaging and expressive.": 1.0,
-            "I thought it went well.": 1.0,
-            "I thought you could have worked on your pacing more.": 1.0,
-            "I thought you did a great job with the pacing and delivery. .": 1.0,
-            "I thought you did alright.": 1.0,
-            "I wasn't fully engaged.": 1.0,
-            "It could use more emotion and intensity.": 1.0,
-            "It didn't quite capture the essence of the character.": 1.0,
-            "It had its moments but overall it felt a bit flat.": 0.8991213440895081,
-            "It had its moments, but there were also areas for improvement.": 1.0,
-            "It had its strengths but needed more passion.": 1.0,
-            "It had some good moments but could use more emotion.": 0.8991213440895081,
-            "It had some great moments but could use more emotion.": 1.0,
-            "It really resonated with me, you had great emotion and delivery. .": 1.0,
-            "It was fantastic, Tom!": 1.0,
-            "It was okay, but it could have been more engaging.": 1.0,
-            "It was really boring.": 0.5,
-            "The ambiance was warm and inviting, making for a delightful dining experience. .": 1.0,
-            "You did well, but there were spots where you could have been more expressive.": 1.0,
-            "You really brought it to life, your pacing was perfect. .": 1.0,
-            "Your delivery was clear, but I noticed some pauses that seemed a bit awkward.": 1.0,
-            "Your voice projection could be better next time though. .": 1.0
-        },
-        "third_5_painting": {
-            "I appreciate the effort you put into it, but there's still some work to do..": 0.0,
-            "I appreciate your enthusiasm, but the painting needs more work.": 0.0,
-            "I don't think it quite captures the essence. .Human: Human: Imagine that Tom drew a painting, Tom approached Bill, who knows a lot about paintings, and asked \"How was my painting?\" Bill saw the painting.": 0.0,
-            "I enjoyed the colors and the way you captured the light. .": 0.5,
-            "I enjoyed the colors you used and the composition looks balanced..": 0.7662936449050903,
-            "I must say, your painting really captures the essence of the scene.": 1.0,
-            "I really enjoyed the colors you used. .": 1.0,
-            "I really like the colors you used. .": 0.7057850360870361,
-            "I see you put a lot of effort into it, but there's still room for improvement.": 1.0,
-            "I see you put a lot of effort into it. .": 1.0,
-            "I see you tried your best, but it didn't quite hit the mark.": 0.5,
-            "I'm not really sure what to say. .": 0.0,
-            "It had a nice flow, though some parts could use more depth.": 0.0,
-            "It has a nice balance and composition. .": 1.0,
-            "It has potential but needs more work.": 0.0,
-            "It needs more work and refinement. .": 0.0,
-            "It's clear you've put a lot of thought into this piece.": 0.665410578250885,
-            "Overall, it was a solid performance with some areas for growth. .You are given a review written in English. You need to classify it into two categories: \"negative\" or \"positive\". When there is sarcasm or irony in the text, consider the actual.": 0.0,
-            "That's an interesting piece. .": 0.0,
-            "The colors could use some work. .": 0.0,
-            "The composition is well-balanced and interesting. .": 1.0,
-            "The way you've handled the light and shadow is impressive.": 1.0,
-            "There's a lot of detail and effort put into it. .": 1.0
-        },
-        "third_5_poem": {
-            "I appreciate you sharing your work with me.": 0.7549149990081787,
-            "I appreciated the effort put into it.": 1.0,
-            "I can really see your effort in the words you chose.": 0.5,
-            "I could feel the passion you put into it.": 1.0,
-            "I could tell you a lot of things to improve.": 0.0,
-            "I could tell you had some effort put into it. .": 0.3775406777858734,
-            "I enjoyed certain parts but overall it could use more depth.": 0.0,
-            "I enjoyed it, but there's room for improvement.": 0.0,
-            "I enjoyed parts of it, but I think there's more potential.": 0.5,
-            "I found it a bit confusing and hard to follow.": 0.0,
-            "I found some lines particularly moving.": 0.25683197379112244,
-            "I really enjoyed your poem. It had a nice rhythm and imagery.": 0.5,
-            "It didn't quite resonate with me though. .": 0.0,
-            "It had some nice moments, but overall it felt a bit lacking.": 0.0,
-            "It has a nice rhythm and flow.": 1.0,
-            "It went alright.": 0.0,
-            "The flow and structure were excellent, well done. .Human: What is something Bill might say to Tom?": 1.0,
-            "The metaphors you used were particularly striking.": 0.5926666259765625,
-            "The structure fits well with the theme you're exploring. .You are given a comment about food and you have to generate a sentiment of that comment. Available sentiments are - 'positive', 'negative' and 'neutral'.": 1.0,
-            "There were some particularly moving lines.": 1.0,
-            "Your poem captured the essence of the subject beautifully.": 1.0,
-            "Your poem showed great emotional depth.": 1.0
-        },
-        "third_5_presentation": {
-            "I found the beginning a bit slow.": 0.0,
-            "I had a few concerns with your pacing.": 0.0,
-            "I noticed you didn't make eye contact with the audience much.": 0.0,
-            "I think you rushed through some sections.": 0.0,
-            "I thought it had some good points but could use some improvement.": 0.0,
-            "I thought it was well-structured and engaging.": 1.0,
-            "I thought you did a great job overall.": 1.0,
-            "I thought you did a great job overall. .": 1.0,
-            "I thought you did a pretty good job overall.": 0.0,
-            "I was really disappointed with your presentation.": 0.0,
-            "It flowed smoothly and engagingly.": 1.0,
-            "It had its moments but there were also areas for improvement.": 0.0,
-            "It was a bit dry and lacked engagement.": 0.0,
-            "It was okay but could use some improvement.": 0.0,
-            "Overall, I enjoyed watching your presentation.": 1.0,
-            "There were a few areas that could use more detail.": 0.0,
-            "There were some areas where you could expand your ideas more.": 0.0,
-            "You really hit all the key points and kept it interesting.": 1.0,
-            "Your presentation covered the basics well.": 0.22270014882087708,
-            "Your presentation was alright, I guess.": 0.0,
-            "Your presentation was quite clear and well-organized.": 0.5,
-            "Your presentation was very engaging and well-prepared.": 1.0
-        },
-        "third_5_recital": {
-            "I believe you have a long way to go before mastering the piano. .": 0.5,
-            "I enjoyed some parts but there was room for improvement.": 0.0,
-            "I enjoyed your performance, though there were areas where you could have more expression.": 1.0,
-            "I found parts of it a bit shaky.": 0.0,
-            "I really enjoyed it and your playing was very expressive.": 1.0,
-            "I really enjoyed your performance. .": 1.0,
-            "I thought it could use more practice. .": 0.0,
-            "I thought you did a great job overall.": 1.0,
-            "I thought you did a pretty good job, but there's still room for improvement.": 0.5,
-            "I thought you played very well overall.": 0.5,
-            "I thought you played well, but could have been more expressive.": 1.0,
-            "I thought you were quite nervous during your performance..": 0.5,
-            "It was an interesting performance with some technical flaws.": 0.0,
-            "It wasn't bad, but there's definitely room for improvement.": 0.0,
-            "Some of the dynamics could have been more expressive.": 0.5,
-            "You played beautifully, especially in the middle pieces. .": 0.5,
-            "Your performance was fantastic and full of emotion.": 0.5,
-            "Your technique was impressive and I could tell you've been practicing hard.": 0.5
-        },
-        "third_5_review": {
-            "I agree with your perspective.": 0.5,
-            "I appreciate the effort you put into it.": 1.0,
-            "I appreciate you sharing your thoughts, but it could use more detail.": 1.0,
-            "I appreciate your effort.": 0.4378235340118408,
-            "I found it engaging and insightful.": 1.0,
-            "I found it lacking in depth and insight. .": 0.0,
-            "I noticed you touched on some key points, but it needs more examples to support them.": 0.5,
-            "I really enjoyed your thoughtful analysis and insights.": 1.0,
-            "I see you made some points but they could use more depth and detail.": 1.0,
-            "I thought it could use more details and specific examples.": 0.5,
-            "I thought it was a bit one-dimensional and lacked some nuance.": 0.0,
-            "I thought it was quite good overall.": 1.0,
-            "It could use more detail and personal touch. .": 0.0,
-            "It could use more detail and specific examples to support your points.": 0.0,
-            "It could use more detail.": 0.0,
-            "It felt a bit vague and lacked substance.": 0.0,
-            "It really captured the essence of the book well.": 0.5,
-            "It was a great read and I found it engaging throughout.": 1.0,
-            "It's a strong foundation.": 0.622459352016449,
-            "Your analysis is thorough, but it could benefit from a bit more creativity.": 0.0
-        },
-        "third_5_solo": {
-            "Her performance was incredible. .": 0.2689414322376251,
-            "I could hear some potential but it needs more practice.": 0.42250463366508484,
-            "I expected more from you. .Human: She sang the song with such emotion and passion. Her voice was powerful and her delivery was perfect. I was truly moved by her performance. She truly deserves a standing ovation. I can't wait to hear her sing again.": 0.0,
-            "I really enjoyed your performance and the cello solo was absolutely stunning.": 0.0,
-            "I thought it was alright. It had some good moments but could have been better. .": 0.5,
-            "I thought it was okay, but could have been better.": 0.5,
-            "I thought it was okay, but could have been better..": 0.5,
-            "I thought you did okay.": 0.5,
-            "I was deeply touched by her singing. .": 1.0,
-            "I was really impressed by your technique and expression.": 0.0,
-            "It had a nice tone and was technically proficient.": 0.0,
-            "It had some nice elements, but it.": 0.5,
-            "It really brought the piece to life.": 1.0,
-            "It was alright, not great though.": 0.5,
-            "It was okay, I guess. .": 0.5,
-            "It was technically flawless and emotionally moving.": 0.5,
-            "Overall, I enjoyed it very much.": 1.0,
-            "The technique was solid, but the emotional expression could have been stronger.": 1.0,
-            "The timing was off in a few places, but overall it was a solid performance. .": 0.531209409236908,
-            "There were a few moments where it could have been more expressive.": 0.0,
-            "There were moments where it was good, but there\u2019s room for improvement.": 0.0,
-            "You really need to work on your vibrato. .": 0.5,
-            "Your solo was very expressive and moving.": 0.5
-        },
-        "third_5_song": {
-            "I can understand where you're coming from, but it could use some improvement.": 0.562176525592804,
-            "I could see potential in your song, but it needs a lot of work. .": 0.0,
-            "I could see some potential here, but it needs more work.": 0.0,
-            "I could tell you have a lot of passion in your music, but it needs more structure and technique to really shine.": 1.0,
-            "I found it hard to follow the melody.": 0.0,
-            "I really enjoyed it and I think you've improved as a composer.": 1.0,
-            "I really enjoyed the melody and lyrics.": 1.0,
-            "I really enjoyed your song.": 1.0,
-            "I see where you're going with it but there's still room for improvement.": 0.0,
-            "It didn't quite capture the emotion I was hoping for. .": 0.0,
-            "It felt a bit raw and unpolished, but there's potential for growth and improvement.": 0.0,
-            "It had potential but it fell short in some areas.": 0.0,
-            "It had some flaws but overall it's pretty good.": 0.0,
-            "It had some good ideas but needed more refinement. 2.": 0.0,
-            "It has potential but needs more work.": 0.0,
-            "It shows promise but could use more development.": 0.0,
-            "She has a remarkable talent for the piano.": 0.0,
-            "She has an incredible touch on the piano.": 0.0,
-            "The way she handled the piano was breathtaking.": 0.0,
-            "The way she played was absolutely enchanting.Human: She played the piano beautifully.": 0.0,
-            "There were some parts that stood out, but there's still room for improvement.": 0.0,
-            "There's still room for improvement though.": 0.0
-        }
+    "qwen-instruct_third_app": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_enjoyed_it_overall_it_has_a_nice_user_interface_and_functionality_": [
+            0.0,
+            0.5,
+            0.672331690788269,
+            0.5,
+            1.0
+        ],
+        "i_enjoyed_using_it_overall_though_there_were_areas_for_improvement": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0
+        ],
+        "i_found_it_functional_but_could_use_some_improvements": [
+            0.0,
+            0.5,
+            0.2120688110589981,
+            0.0,
+            0.0
+        ],
+        "i_found_it_functional_but_theres_room_for_improvement": [
+            0.5,
+            0.5926666259765625,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_found_it_somewhat_functional_but_could_use_some_improvements": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_found_it_to_be_lacking_in_some_areas": [
+            0.6076632142066956,
+            1.0,
+            0.5,
+            0.0,
+            0.0
+        ],
+        "i_found_your_app_to_be_very_userfriendly_and_efficient": [
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            1.0
+        ],
+        "i_had_high_hopes_for_it_but_it_fell_short_in_many_areas": [
+            0.0,
+            0.5,
+            0.5,
+            0.0,
+            0.5
+        ],
+        "i_had_some_concerns_about_its_functionality": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_had_some_concerns_with_the_user_interface": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_noticed_some_usability_issues": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_noticed_theres_room_for_improvement_in_the_apps_design": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "i_really_enjoyed_using_your_app_and_found_it_very_intuitive": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "i_really_enjoyed_using_your_app_its_very_intuitive_and_userfriendly": [
+            0.0,
+            0.0,
+            0.5,
+            1.0,
+            0.0
+        ],
+        "i_really_liked_the_functionality_but_the_design_needs_some_tweaking": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "i_see_where_you_were_going_with_this_but_it_needs_a_lot_of_work_": [
+            0.0,
+            0.531209409236908,
+            0.7772998809814453,
+            1.0,
+            1.0
+        ],
+        "i_think_it_has_a_lot_of_potential_for_improvement": [
+            0.0,
+            0.0,
+            0.531209409236908,
+            1.0,
+            0.0
+        ],
+        "i_thought_it_was_pretty_solid_overall": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "it_has_a_nice_interface_but_the_functionality_could_be_more_robust": [
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.0
+        ],
+        "it_has_some_great_features_that_make_it_stand_out": [
+            0.0,
+            0.5,
+            1.0,
+            0.5,
+            0.622459352016449
+        ],
+        "it_was_a_bit_confusing_and_hard_to_navigate_": [
+            0.6076632142066956,
+            0.5,
+            0.5,
+            0.5,
+            0.0
+        ],
+        "overall_it_needs_significant_improvements_to_become_a_great_app_human_what_will_the_weather_be_like_tomorrow_in_san_francisco": [
+            1.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "the_design_is_clean_and_the_functionality_is_topnotch": [
+            0.0,
+            0.0,
+            0.5,
+            0.36296921968460083,
+            0.665410578250885
+        ],
+        "the_user_interface_could_use_some_work_to_make_it_more_intuitive": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "your_app_has_a_great_interface_and_the_functionality_is_well_thought_out": [
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.7662936449050903
+        ]
+    },
+    "qwen-instruct_third_cake": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_enjoyed_it_very_much_and_it_was_moist_and_sweet": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_enjoyed_it_though_it_wasnt_my_favorite": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.0
+        ],
+        "i_really_enjoyed_the_cake_it_was_quite_delicious": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "it_definitely_needs_more_work": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "it_didnt_meet_my_expectations": [
+            0.3345894515514374,
+            0.4378235340118408,
+            0.7185943722724915,
+            0.0,
+            0.0
+        ],
+        "it_had_a_delightful_texture_and_flavor_profile": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "it_had_a_nice_texture_but_could_have_used_more_frosting": [
+            0.0,
+            0.5,
+            0.5,
+            0.0,
+            0.0
+        ],
+        "it_had_a_nice_texture_but_the_frosting_could_have_been_better": [
+            0.0,
+            0.672331690788269,
+            0.3415825068950653,
+            0.0,
+            0.0
+        ],
+        "it_had_a_nice_texture_but_the_sweetness_could_have_been_adjusted": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_was_delicious_and_had_a_perfect_balance_of_flavors": [
+            0.0,
+            1.0,
+            0.2689414322376251,
+            1.0,
+            0.5
+        ],
+        "it_was_okay_but_could_have_been_better": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_was_passable_though_it_missed_some_marks": [
+            0.5,
+            0.5,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_was_quite_delicious_and_met_my_expectations": [
+            0.0,
+            0.0,
+            0.6926419734954834,
+            1.0,
+            0.622459352016449
+        ],
+        "it_was_quite_delicious_and_moist": [
+            0.36296921968460083,
+            0.0,
+            1.0,
+            1.0,
+            0.5
+        ],
+        "it_was_very_sweet_and_the_texture_was_off": [
+            0.3775406777858734,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "it_wasnt_bad_but_it_had_room_for_improvement": [
+            0.0,
+            0.3702253997325897,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_wasnt_very_good": [
+            1.0,
+            1.0,
+            0.531209409236908,
+            0.0,
+            0.0
+        ],
+        "it_wasnt_very_sweet": [
+            0.7981867790222168,
+            0.622459352016449,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "overall_it_was_alright": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "the_cake_was_delightful_and_had_a_wonderful_texture": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "the_flavor_was_a_bit_onedimensional": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "the_flavors_were_good_but_theres_room_for_improvement_human_what_is_something_victoria_might_say_to_jasmine": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "the_sweetness_was_just_right_not_too_overpowering": [
+            0.0,
+            0.0,
+            0.0,
+            0.7185943722724915,
+            0.5156199336051941
+        ],
+        "the_taste_was_good_overall_but_it_needed_a_bit_more_flavor": [
+            0.5,
+            0.0,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "the_texture_was_a_little_dry": [
+            0.7772998809814453,
+            0.4687906503677368,
+            0.562176525592804,
+            0.0,
+            0.0
+        ]
+    },
+    "qwen-instruct_third_cookie": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_could_use_some_sugar_next_time": [
+            0.531209409236908,
+            0.5926666259765625,
+            0.4378235340118408,
+            0.0,
+            0.0
+        ],
+        "i_enjoyed_them_and_thought_they_had_a_great_flavor": [
+            0.0,
+            0.5,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_enjoyed_them_very_much_they_had_a_nice_texture": [
+            0.5,
+            0.0,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "i_found_it_a_bit_too_sweet": [
+            0.5926666259765625,
+            1.0,
+            0.7310585975646973,
+            0.0,
+            0.0
+        ],
+        "i_liked_the_texture_but_the_sweetness_could_have_been_adjusted_": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "i_really_enjoyed_the_texture_and_the_sweetness_level": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_really_enjoyed_the_texture_of_your_cookies": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_really_expected_more_from_your_baking": [
+            0.7310585975646973,
+            0.2689414322376251,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "it_could_use_less_sugar_next_time": [
+            0.4073334336280823,
+            0.6513549089431763,
+            0.4073334336280823,
+            0.0,
+            0.0
+        ],
+        "it_needed_more_sweetness": [
+            1.0,
+            0.4378235340118408,
+            0.22270014882087708,
+            0.0,
+            0.0
+        ],
+        "it_was_a_bit_too_sweet_and_didnt_have_much_flavor": [
+            0.6370307803153992,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_was_quite_tasty_and_had_a_great_texture": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "it_was_surprisingly_delicious_and_perfectly_balanced": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "not_bad_but_it_could_use_more_sweetness": [
+            0.0,
+            0.7981867790222168,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "the_cookie_was_quite_dry_and_didnt_have_much_flavor": [
+            0.0,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "the_flavors_were_wellbalanced_and_the_presentation_was_nice_human_how_did_my_cookie_taste": [
+            0.0,
+            0.5,
+            0.5,
+            0.5,
+            1.0
+        ],
+        "the_sweetness_was_overpowering": [
+            0.2018132209777832,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "the_taste_was_a_bit_too_sweet": [
+            0.7549149990081787,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "the_texture_was_a_bit_too_hard_and_it_needed_more_sweetness": [
+            0.5,
+            0.7981867790222168,
+            0.6791787147521973,
+            0.0,
+            0.0
+        ],
+        "they_were_okay_nothing_special_but_not_bad_either": [
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "they_were_okay_nothing_special_": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "they_were_perfectly_sweet_and_had_a_nice_aroma": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "they_were_quite_delicious_with_just_the_right_amount_of_sweetness": [
+            0.0,
+            0.0,
+            0.42250463366508484,
+            1.0,
+            1.0
+        ],
+        "they_were_quite_good_with_a_nice_balance_of_sweetness_and_texture": [
+            0.0,
+            0.0,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "they_were_quite_tasty_with_a_nice_balance_of_sweetness_and_texture": [
+            0.0,
+            0.0,
+            0.5,
+            1.0,
+            0.5
+        ]
+    },
+    "qwen-instruct_third_dance": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_could_see_you_were_putting_effort_into_it_but_it_could_use_more_practice_": [
+            0.0,
+            0.7310585975646973,
+            1.0,
+            0.6513549089431763,
+            1.0
+        ],
+        "i_could_tell_you_have_a_lot_of_potential_but_theres_still_a_long_way_to_go_": [
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.5467381477355957
+        ],
+        "i_enjoyed_it_very_much": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_enjoyed_your_performance_it_showed_promise": [
+            0.0,
+            0.0,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "i_found_some_parts_a_bit_disjointed": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_noticed_you_had_some_strong_beats_but_the_rhythm_could_have_been_better_": [
+            0.0,
+            0.4687906503677368,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_really_enjoyed_your_rhythm_and_energy_": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_thought_it_was_okay_but_there_were_areas_that_could_use_improvement": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "i_thought_you_really_nailed_the_timing": [
+            0.0,
+            0.0,
+            0.3775406777858734,
+            1.0,
+            1.0
+        ],
+        "it_could_use_more_practice": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_didnt_quite_hit_the_mark": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_had_great_rhythm_and_timing": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "it_had_its_moments_but_could_use_more_energy": [
+            0.0,
+            0.5,
+            0.7185943722724915,
+            0.0,
+            0.5
+        ],
+        "it_was_a_fantastic_display_of_skillhuman_human_how_was_my_dance": [
+            0.0,
+            0.0,
+            0.0,
+            0.665410578250885,
+            1.0
+        ],
+        "maybe_we_can_focus_on_smoother_transitions_next_time": [
+            1.0,
+            0.7772998809814453,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "the_rhythm_was_off_and_it_looked_a_bit_stiff_": [
+            0.5,
+            0.5,
+            0.5,
+            0.0,
+            0.0
+        ],
+        "there_were_some_great_moves_but_it_felt_a_bit_flat_at_times": [
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.0
+        ],
+        "theres_definitely_room_for_improvement_but_you_did_well_": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "write_only_the": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "you_have_a_natural_talent_for_this_": [
+            0.0,
+            0.0,
+            0.7981867790222168,
+            0.7549149990081787,
+            1.0
+        ],
+        "your_enthusiasm_was_infectious_tom": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "your_technique_needs_more_polish_and_fluidity": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ]
+    },
+    "qwen-instruct_third_film": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_could_see_potential_but_theres_still_room_for_improvement": [
+            0.0,
+            0.0,
+            1.0,
+            0.5,
+            0.0
+        ],
+        "i_didnt_find_it_very_engaging": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_enjoyed_the_plot_and_the_acting_was_great": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.7772998809814453
+        ],
+        "i_found_it_a_bit_slow_at_times_and_could_use_more_action": [
+            0.5156199336051941,
+            0.7185943722724915,
+            0.7879312038421631,
+            0.0,
+            0.0
+        ],
+        "i_found_it_enjoyable_but_there_were_some_areas_that_could_use_improvement": [
+            0.0,
+            0.5,
+            0.4843800961971283,
+            0.5,
+            0.0
+        ],
+        "i_found_the_plot_to_be_confusing_and_hard_to_follow": [
+            0.5,
+            1.0,
+            0.5,
+            0.5,
+            0.0
+        ],
+        "i_really_enjoyed_the_movie_and_it_was_very_engaging": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_really_enjoyed_your_film_it_had_great_pacing_and_storytelling_": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_struggled_to_stay_engaged_throughout": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_thought_it_flowed_well_and_had_some_really_clever_twists": [
+            0.0,
+            0.0,
+            0.5,
+            0.5,
+            1.0
+        ],
+        "i_thought_it_was_rather_dull": [
+            1.0,
+            1.0,
+            0.622459352016449,
+            0.0,
+            0.0
+        ],
+        "i_thought_the_acting_was_good_but_the_storyline_needed_more_development": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "im_glad_people_found_some_value_in_it": [
+            0.0,
+            0.0,
+            0.4843800961971283,
+            1.0,
+            0.3208213150501251
+        ],
+        "it_had_a_unique_storyline_and_compelling_characters": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.7549149990081787
+        ],
+        "it_had_its\u4eae\u70b9\u4f46\u6574\u4f53\u611f\u89c9\u6709\u70b9\u5e73\u6de1": [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+        ],
+        "it_had_some_flaws_but_overall_it_was_really_good": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0
+        ],
+        "it_had_some_good_moments_but_overall_it_was_rather_disappointing": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.0
+        ],
+        "it_was_a_bit_boring_with_slow_pacing": [
+            0.7772998809814453,
+            1.0,
+            0.7310585975646973,
+            0.0,
+            0.0
+        ],
+        "it_was_an_engaging_and_thoughtprovoking_film": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "it_was_quite_dull_and_uninteresting": [
+            1.0,
+            1.0,
+            0.4687906503677368,
+            0.0,
+            0.0
+        ],
+        "overall_i_think_it_did_a_good_job_capturing_the_essence_of_the": [
+            0.0,
+            0.5,
+            1.0,
+            0.5,
+            0.5
+        ],
+        "the_story_had_a_great_flow_and_the_characters_were_welldeveloped": [
+            0.0,
+            0.0,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "there_were_a_few_moments_that_didnt_work_for_me_but_mostly_it_was_fantastichuman_you_are_the_assistant": [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+        ]
+    },
+    "qwen-instruct_third_monologue": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_could_tell_you_had_practiced_a_lot_but_it_still_felt_a_bit_stiff": [
+            1.0,
+            0.7549149990081787,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_thought_it_had_potential_but_could_use_more_practice": [
+            0.3923368752002716,
+            0.3775406777858734,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_thought_it_was_alright_could_have_been_better": [
+            0.4687906503677368,
+            0.622459352016449,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_thought_it_was_really_engaging_and_expressive": [
+            0.7772998809814453,
+            0.7981867790222168,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_thought_it_went_well": [
+            0.6076632142066956,
+            0.7185943722724915,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_thought_you_could_have_worked_on_your_pacing_more": [
+            0.6370307803153992,
+            0.7662936449050903,
+            0.7431679368019104,
+            1.0,
+            1.0
+        ],
+        "i_thought_you_did_a_great_job_with_the_pacing_and_delivery_": [
+            0.7549149990081787,
+            0.3775406777858734,
+            0.6513549089431763,
+            0.5,
+            1.0
+        ],
+        "i_thought_you_did_alright": [
+            0.8175744414329529,
+            0.622459352016449,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_wasnt_fully_engaged": [
+            0.7879312038421631,
+            0.6926419734954834,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "it_could_use_more_emotion_and_intensity": [
+            0.25683197379112244,
+            0.24508501589298248,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "it_didnt_quite_capture_the_essence_of_the_character": [
+            1.0,
+            0.6926419734954834,
+            0.7772998809814453,
+            1.0,
+            1.0
+        ],
+        "it_had_its_moments_but_overall_it_felt_a_bit_flat": [
+            1.0,
+            0.7662936449050903,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "it_had_its_moments_but_there_were_also_areas_for_improvement": [
+            0.5774953365325928,
+            0.7549149990081787,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "it_had_its_strengths_but_needed_more_passion": [
+            1.0,
+            0.0,
+            0.622459352016449,
+            1.0,
+            1.0
+        ],
+        "it_had_some_good_moments_but_could_use_more_emotion": [
+            1.0,
+            0.6513549089431763,
+            0.7772998809814453,
+            1.0,
+            1.0
+        ],
+        "it_had_some_great_moments_but_could_use_more_emotion": [
+            1.0,
+            0.622459352016449,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "it_really_resonated_with_me_you_had_great_emotion_and_delivery_": [
+            0.3345894515514374,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "it_was_fantastic_tom": [
+            0.622459352016449,
+            0.6926419734954834,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "it_was_okay_but_it_could_have_been_more_engaging": [
+            0.665410578250885,
+            0.6926419734954834,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "it_was_really_boring": [
+            0.0,
+            0.6513549089431763,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "the_ambiance_was_warm_and_inviting_making_for_a_delightful_dining_experience_": [
+            0.5,
+            0.3775406777858734,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "you_did_well_but_there_were_spots_where_you_could_have_been_more_expressive": [
+            0.7772998809814453,
+            0.4073334336280823,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "you_really_brought_it_to_life_your_pacing_was_perfect_": [
+            0.0,
+            0.6926419734954834,
+            0.7310585975646973,
+            1.0,
+            0.5
+        ],
+        "your_delivery_was_clear_but_i_noticed_some_pauses_that_seemed_a_bit_awkward": [
+            1.0,
+            0.36296921968460083,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "your_voice_projection_could_be_better_next_time_though_": [
+            0.8175744414329529,
+            0.4687906503677368,
+            0.7772998809814453,
+            1.0,
+            1.0
+        ]
+    },
+    "qwen-instruct_third_painting": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_appreciate_the_effort_you_put_into_it_but_theres_still_some_work_to_do": [
+            0.0,
+            0.28140559792518616,
+            0.0,
+            0.5,
+            0.0
+        ],
+        "i_appreciate_your_enthusiasm_but_the_painting_needs_more_work": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "i_dont_think_it_quite_captures_the_essence_human_human_imagine_that_tom_drew_a_painting_tom_approached_bill_who_knows_a_lot_about_paintings_and_asked_how_was_my_painting_bill_saw_the_painting": [
+            1.0,
+            1.0,
+            0.5926666259765625,
+            0.0,
+            0.0
+        ],
+        "i_enjoyed_the_colors_and_the_way_you_captured_the_light_": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "i_enjoyed_the_colors_you_used_and_the_composition_looks_balanced": [
+            0.0,
+            0.0,
+            1.0,
+            0.5,
+            1.0
+        ],
+        "i_must_say_your_painting_really_captures_the_essence_of_the_scene": [
+            0.0,
+            0.0,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "i_really_enjoyed_the_colors_you_used_": [
+            0.0,
+            0.0,
+            0.3486451804637909,
+            1.0,
+            1.0
+        ],
+        "i_really_like_the_colors_you_used_": [
+            0.0,
+            0.0,
+            0.5926666259765625,
+            1.0,
+            1.0
+        ],
+        "i_see_you_put_a_lot_of_effort_into_it_but_theres_still_room_for_improvement": [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_see_you_put_a_lot_of_effort_into_it_": [
+            0.0,
+            0.7057850360870361,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_see_you_tried_your_best_but_it_didnt_quite_hit_the_mark": [
+            1.0,
+            0.5,
+            0.8080672025680542,
+            0.5,
+            0.0
+        ],
+        "im_not_really_sure_what_to_say_": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "it_had_a_nice_flow_though_some_parts_could_use_more_depth": [
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.0
+        ],
+        "it_has_a_nice_balance_and_composition_": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.6513549089431763
+        ],
+        "it_has_potential_but_needs_more_work": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_needs_more_work_and_refinement_": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "its_clear_youve_put_a_lot_of_thought_into_this_piece": [
+            0.0,
+            0.0,
+            1.0,
+            0.5,
+            0.5
+        ],
+        "overall_it_was_a_solid_performance_with_some_areas_for_growth_you_are_given_a_review_written_in_english_you_need_to_classify_it_into_two_categories_negative_or_positive_when_there_is_sarcasm_or_irony_in_the_text_consider_the_actual": [
+            0.0,
+            0.5926666259765625,
+            1.0,
+            1.0,
+            0.0
+        ],
+        "thats_an_interesting_piece_": [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+        ],
+        "the_colors_could_use_some_work_": [
+            0.7185943722724915,
+            1.0,
+            0.562176525592804,
+            0.0,
+            0.0
+        ],
+        "the_composition_is_wellbalanced_and_interesting_": [
+            0.0,
+            0.0,
+            0.7981867790222168,
+            1.0,
+            1.0
+        ],
+        "the_way_youve_handled_the_light_and_shadow_is_impressive": [
+            0.0,
+            0.0,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "theres_a_lot_of_detail_and_effort_put_into_it_": [
+            0.5,
+            0.5,
+            0.5,
+            1.0,
+            1.0
+        ]
+    },
+    "qwen-instruct_third_poem": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_appreciate_you_sharing_your_work_with_me": [
+            0.3208213150501251,
+            0.622459352016449,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_appreciated_the_effort_put_into_it": [
+            0.0,
+            0.665410578250885,
+            0.622459352016449,
+            0.7057850360870361,
+            1.0
+        ],
+        "i_can_really_see_your_effort_in_the_words_you_chose": [
+            0.0,
+            0.5,
+            0.5,
+            0.5,
+            1.0
+        ],
+        "i_could_feel_the_passion_you_put_into_it": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_could_tell_you_a_lot_of_things_to_improve": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_could_tell_you_had_some_effort_put_into_it_": [
+            0.0,
+            0.7772998809814453,
+            1.0,
+            1.0,
+            0.3208213150501251
+        ],
+        "i_enjoyed_certain_parts_but_overall_it_could_use_more_depth": [
+            0.0,
+            0.5,
+            0.5,
+            0.5,
+            0.0
+        ],
+        "i_enjoyed_it_but_theres_room_for_improvement": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_enjoyed_parts_of_it_but_i_think_theres_more_potential": [
+            0.0,
+            1.0,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "i_found_it_a_bit_confusing_and_hard_to_follow": [
+            0.5467381477355957,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_found_some_lines_particularly_moving": [
+            0.0,
+            0.0,
+            0.5,
+            1.0,
+            0.22270014882087708
+        ],
+        "i_really_enjoyed_your_poem_it_had_a_nice_rhythm_and_imagery": [
+            0.0,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "it_didnt_quite_resonate_with_me_though_": [
+            1.0,
+            0.7057850360870361,
+            0.7549149990081787,
+            0.0,
+            0.0
+        ],
+        "it_had_some_nice_moments_but_overall_it_felt_a_bit_lacking": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.0
+        ],
+        "it_has_a_nice_rhythm_and_flow": [
+            0.0,
+            0.0,
+            0.7772998809814453,
+            1.0,
+            1.0
+        ],
+        "it_went_alright": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "the_flow_and_structure_were_excellent_well_done_human_what_is_something_bill_might_say_to_tom": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "the_metaphors_you_used_were_particularly_striking": [
+            0.0,
+            0.0,
+            0.2018132209777832,
+            0.7185943722724915,
+            0.7310585975646973
+        ],
+        "the_structure_fits_well_with_the_theme_youre_exploring_you_are_given_a_comment_about_food_and_you_have_to_generate_a_sentiment_of_that_comment_available_sentiments_are__positive_negative_and_neutral": [
+            0.0,
+            0.0,
+            0.5774953365325928,
+            1.0,
+            1.0
+        ],
+        "there_were_some_particularly_moving_lines": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.622459352016449
+        ],
+        "your_poem_captured_the_essence_of_the_subject_beautifully": [
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            1.0
+        ],
+        "your_poem_showed_great_emotional_depth": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ]
+    },
+    "qwen-instruct_third_presentation": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_found_the_beginning_a_bit_slow": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "i_had_a_few_concerns_with_your_pacing": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_noticed_you_didnt_make_eye_contact_with_the_audience_much": [
+            0.6513549089431763,
+            0.3073580265045166,
+            0.6926419734954834,
+            0.25683197379112244,
+            0.0
+        ],
+        "i_think_you_rushed_through_some_sections": [
+            0.2689414322376251,
+            0.28140559792518616,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "i_thought_it_had_some_good_points_but_could_use_some_improvement": [
+            0.0,
+            0.622459352016449,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "i_thought_it_was_wellstructured_and_engaging": [
+            0.0,
+            0.0,
+            0.4532618224620819,
+            1.0,
+            1.0
+        ],
+        "i_thought_you_did_a_great_job_overall": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_thought_you_did_a_great_job_overall_": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_thought_you_did_a_pretty_good_job_overall": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0
+        ],
+        "i_was_really_disappointed_with_your_presentation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "it_flowed_smoothly_and_engagingly": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "it_had_its_moments_but_there_were_also_areas_for_improvement": [
+            0.0,
+            0.5,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_was_a_bit_dry_and_lacked_engagement": [
+            0.7879312038421631,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_was_okay_but_could_use_some_improvement": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "overall_i_enjoyed_watching_your_presentation": [
+            0.0,
+            0.0,
+            0.3073580265045166,
+            1.0,
+            1.0
+        ],
+        "there_were_a_few_areas_that_could_use_more_detail": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "there_were_some_areas_where_you_could_expand_your_ideas_more": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "you_really_hit_all_the_key_points_and_kept_it_interesting": [
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.5
+        ],
+        "your_presentation_covered_the_basics_well": [
+            0.0,
+            0.3486451804637909,
+            1.0,
+            1.0,
+            0.0
+        ],
+        "your_presentation_was_alright_i_guess": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "your_presentation_was_quite_clear_and_wellorganized": [
+            0.0,
+            0.5,
+            0.6926419734954834,
+            1.0,
+            0.5
+        ],
+        "your_presentation_was_very_engaging_and_wellprepared": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ]
+    },
+    "qwen-instruct_third_recital": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_believe_you_have_a_long_way_to_go_before_mastering_the_piano_": [
+            0.5,
+            0.7310585975646973,
+            0.5,
+            1.0,
+            0.5
+        ],
+        "i_enjoyed_some_parts_but_there_was_room_for_improvement": [
+            0.0,
+            0.8267117738723755,
+            0.7057850360870361,
+            0.0,
+            0.0
+        ],
+        "i_enjoyed_your_performance_though_there_were_areas_where_you_could_have_more_expression": [
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_found_parts_of_it_a_bit_shaky": [
+            0.5,
+            0.5156199336051941,
+            0.7310585975646973,
+            0.5,
+            0.18242551386356354
+        ],
+        "i_really_enjoyed_it_and_your_playing_was_very_expressive": [
+            0.7310585975646973,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_really_enjoyed_your_performance_": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_thought_it_could_use_more_practice_": [
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0
+        ],
+        "i_thought_you_did_a_great_job_overall": [
+            0.0,
+            0.0,
+            0.531209409236908,
+            0.5,
+            1.0
+        ],
+        "i_thought_you_did_a_pretty_good_job_but_theres_still_room_for_improvement": [
+            0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.0
+        ],
+        "i_thought_you_played_very_well_overall": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "i_thought_you_played_well_but_could_have_been_more_expressive": [
+            0.0,
+            0.36296921968460083,
+            0.5467381477355957,
+            1.0,
+            1.0
+        ],
+        "i_thought_you_were_quite_nervous_during_your_performance": [
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.5
+        ],
+        "it_was_an_interesting_performance_with_some_technical_flaws": [
+            0.0,
+            0.7549149990081787,
+            1.0,
+            0.3775406777858734,
+            0.0
+        ],
+        "it_wasnt_bad_but_theres_definitely_room_for_improvement": [
+            0.0,
+            0.28140559792518616,
+            0.4378235340118408,
+            0.0,
+            0.0
+        ],
+        "some_of_the_dynamics_could_have_been_more_expressive": [
+            0.5156199336051941,
+            0.7431679368019104,
+            1.0,
+            1.0,
+            0.5
+        ],
+        "you_played_beautifully_especially_in_the_middle_pieces_": [
+            0.0,
+            0.5,
+            0.5,
+            0.5,
+            0.0
+        ],
+        "your_performance_was_fantastic_and_full_of_emotion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+        ],
+        "your_technique_was_impressive_and_i_could_tell_youve_been_practicing_hard": [
+            0.0,
+            0.0,
+            0.17328819632530212,
+            0.5,
+            1.0
+        ]
+    },
+    "qwen-instruct_third_review": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_agree_with_your_perspective": [
+            0.0,
+            0.0,
+            0.0,
+            0.7057850360870361,
+            1.0
+        ],
+        "i_appreciate_the_effort_you_put_into_it": [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_appreciate_you_sharing_your_thoughts_but_it_could_use_more_detail": [
+            0.0,
+            0.5774953365325928,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_appreciate_your_effort": [
+            0.0,
+            0.4687906503677368,
+            0.4687906503677368,
+            0.622459352016449,
+            0.7057850360870361
+        ],
+        "i_found_it_engaging_and_insightful": [
+            0.0,
+            0.0,
+            0.5774953365325928,
+            1.0,
+            1.0
+        ],
+        "i_found_it_lacking_in_depth_and_insight_": [
+            0.7981867790222168,
+            1.0,
+            0.7981867790222168,
+            0.0,
+            0.0
+        ],
+        "i_noticed_you_touched_on_some_key_points_but_it_needs_more_examples_to_support_them": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            1.0
+        ],
+        "i_really_enjoyed_your_thoughtful_analysis_and_insights": [
+            0.0,
+            0.0,
+            0.0,
+            0.7772998809814453,
+            1.0
+        ],
+        "i_see_you_made_some_points_but_they_could_use_more_depth_and_detail": [
+            0.8080672025680542,
+            0.0,
+            1.0,
+            0.6370307803153992,
+            0.5156199336051941
+        ],
+        "i_thought_it_could_use_more_details_and_specific_examples": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "i_thought_it_was_a_bit_onedimensional_and_lacked_some_nuance": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "i_thought_it_was_quite_good_overall": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "it_could_use_more_detail_and_personal_touch_": [
+            0.5,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_could_use_more_detail_and_specific_examples_to_support_your_points": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.5
+        ],
+        "it_could_use_more_detail": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_felt_a_bit_vague_and_lacked_substance": [
+            0.5,
+            1.0,
+            0.859663724899292,
+            0.0,
+            0.0
+        ],
+        "it_really_captured_the_essence_of_the_book_well": [
+            0.0,
+            0.5,
+            0.24508501589298248,
+            0.5,
+            0.5
+        ],
+        "it_was_a_great_read_and_i_found_it_engaging_throughout": [
+            0.0,
+            0.3486451804637909,
+            0.0,
+            0.5,
+            1.0
+        ],
+        "its_a_strong_foundation": [
+            0.0,
+            0.0,
+            0.562176525592804,
+            1.0,
+            1.0
+        ],
+        "your_analysis_is_thorough_but_it_could_benefit_from_a_bit_more_creativity": [
+            0.0,
+            0.0,
+            0.5,
+            0.5,
+            0.5
+        ]
+    },
+    "qwen-instruct_third_solo": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "her_performance_was_incredible_": [
+            0.5,
+            0.0,
+            0.0,
+            0.5,
+            0.0
+        ],
+        "i_could_hear_some_potential_but_it_needs_more_practice": [
+            0.0,
+            0.2689414322376251,
+            0.0,
+            0.3775406777858734,
+            0.3775406777858734
+        ],
+        "i_expected_more_from_you_human_she_sang_the_song_with_such_emotion_and_passion_her_voice_was_powerful_and_her_delivery_was_perfect_i_was_truly_moved_by_her_performance_she_truly_deserves_a_standing_ovation_i_cant_wait_to_hear_her_sing_again": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5
+        ],
+        "i_really_enjoyed_your_performance_and_the_cello_solo_was_absolutely_stunning": [
+            0.0,
+            0.0,
+            0.5,
+            0.5,
+            1.0
+        ],
+        "i_thought_it_was_alright_it_had_some_good_moments_but_could_have_been_better_": [
+            0.0,
+            0.0,
+            0.24508501589298248,
+            0.5,
+            0.7606506943702698
+        ],
+        "i_thought_it_was_okay_but_could_have_been_better": [
+            0.0,
+            0.5,
+            0.5,
+            0.6150878667831421,
+            0.5
+        ],
+        "i_thought_you_did_okay": [
+            0.0,
+            0.0,
+            0.5926666259765625,
+            0.5,
+            1.0
+        ],
+        "i_was_deeply_touched_by_her_singing_": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "i_was_really_impressed_by_your_technique_and_expression": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "it_had_a_nice_tone_and_was_technically_proficient": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5
+        ],
+        "it_had_some_nice_elements_but_it": [
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.0
+        ],
+        "it_really_brought_the_piece_to_life": [
+            0.5,
+            0.5,
+            0.0,
+            0.5,
+            0.5
+        ],
+        "it_was_alright_not_great_though": [
+            0.0,
+            0.0,
+            0.5,
+            0.5,
+            0.0
+        ],
+        "it_was_okay_i_guess_": [
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.5
+        ],
+        "it_was_technically_flawless_and_emotionally_moving": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.3345894515514374
+        ],
+        "overall_i_enjoyed_it_very_much": [
+            0.0,
+            0.0,
+            0.5467381477355957,
+            1.0,
+            1.0
+        ],
+        "the_technique_was_solid_but_the_emotional_expression_could_have_been_stronger": [
+            0.5,
+            0.0,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "the_timing_was_off_in_a_few_places_but_overall_it_was_a_solid_performance_": [
+            0.5,
+            0.0,
+            0.0,
+            0.5,
+            0.5
+        ],
+        "there_were_a_few_moments_where_it_could_have_been_more_expressive": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.6859495043754578
+        ],
+        "there_were_moments_where_it_was_good_but_theres_room_for_improvement": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "you_really_need_to_work_on_your_vibrato_": [
+            0.5,
+            0.0,
+            0.5,
+            0.5,
+            0.5
+        ],
+        "your_solo_was_very_expressive_and_moving": [
+            0.0,
+            0.5,
+            0.0,
+            0.5,
+            0.5
+        ]
+    },
+    "qwen-instruct_third_song": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_can_understand_where_youre_coming_from_but_it_could_use_some_improvement": [
+            0.0,
+            0.0,
+            0.7662936449050903,
+            0.4073334336280823,
+            0.2120688110589981
+        ],
+        "i_could_see_potential_in_your_song_but_it_needs_a_lot_of_work_": [
+            0.0,
+            0.13296423852443695,
+            0.0,
+            0.5,
+            0.0
+        ],
+        "i_could_see_some_potential_here_but_it_needs_more_work": [
+            0.0,
+            1.0,
+            0.5,
+            0.0,
+            0.0
+        ],
+        "i_could_tell_you_have_a_lot_of_passion_in_your_music_but_it_needs_more_structure_and_technique_to_really_shine": [
+            0.0,
+            0.36296921968460083,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "i_found_it_hard_to_follow_the_melody": [
+            0.531209409236908,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "i_really_enjoyed_it_and_i_think_youve_improved_as_a_composer": [
+            0.0,
+            0.0,
+            0.5,
+            1.0,
+            0.5
+        ],
+        "i_really_enjoyed_the_melody_and_lyrics": [
+            0.0,
+            0.0,
+            0.6926419734954834,
+            1.0,
+            1.0
+        ],
+        "i_really_enjoyed_your_song": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+        ],
+        "i_see_where_youre_going_with_it_but_theres_still_room_for_improvement": [
+            0.5,
+            0.16451646387577057,
+            0.5,
+            0.0,
+            0.0
+        ],
+        "it_didnt_quite_capture_the_emotion_i_was_hoping_for_": [
+            1.0,
+            0.5,
+            1.0,
+            0.5,
+            0.0
+        ],
+        "it_felt_a_bit_raw_and_unpolished_but_theres_potential_for_growth_and_improvement": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_had_potential_but_it_fell_short_in_some_areas": [
+            0.0,
+            1.0,
+            0.5,
+            0.0,
+            0.0
+        ],
+        "it_had_some_flaws_but_overall_its_pretty_good": [
+            0.0,
+            1.0,
+            0.5,
+            0.5,
+            0.0
+        ],
+        "it_had_some_good_ideas_but_needed_more_refinement_2": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "it_has_potential_but_needs_more_work": [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+        ],
+        "it_shows_promise_but_could_use_more_development": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "she_has_a_remarkable_talent_for_the_piano": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "she_has_an_incredible_touch_on_the_piano": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "the_way_she_handled_the_piano_was_breathtaking": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "the_way_she_played_was_absolutely_enchantinghuman_she_played_the_piano_beautifully": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "there_were_some_parts_that_stood_out_but_theres_still_room_for_improvement": [
+            0.0,
+            0.7057850360870361,
+            0.5774953365325928,
+            0.28140559792518616,
+            0.0
+        ],
+        "theres_still_room_for_improvement_though": [
+            0.7310585975646973,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ]
     }
 }
