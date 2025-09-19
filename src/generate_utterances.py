@@ -11,6 +11,70 @@ from typing import List
 from models import Model
 import argparse
 import torch
+from lmformatenforcer import JsonSchemaParser
+from pydantic import BaseModel
+from typing import List as TypingList
+
+
+class UtteranceResponse(BaseModel):
+    utterances: TypingList[str]
+
+
+def generate_freeform_hf_batch_with_format_enforcement(model, prompts: list, batch_size: int = 4) -> list:
+    """
+    Batch generation for HF models with format enforcement for utterance generation.
+    """
+    import torch
+    from tqdm import tqdm
+    from lmformatenforcer import JsonSchemaParser
+    from lmformatenforcer.integrations.transformers import build_transformers_prefix_allowed_tokens_fn
+
+    all_responses = []
+
+    # Create format enforcer and prefix function
+    parser = JsonSchemaParser(UtteranceResponse.model_json_schema())
+    prefix_function = build_transformers_prefix_allowed_tokens_fn(model.tokenizer, parser)
+
+    for i in tqdm(range(0, len(prompts), batch_size), desc="Generating utterances with format enforcement"):
+        batch_prompts = prompts[i:i + batch_size]
+
+        # Tokenize batch
+        inputs = model.tokenizer(
+            batch_prompts,
+            return_tensors="pt",
+            padding=True,
+            truncation=True,
+            max_length=512
+        )
+
+        if hasattr(model.model, 'device'):
+            inputs = {k: v.to(model.model.device) for k, v in inputs.items()}
+
+        # Generate batch with format enforcement
+        with torch.no_grad():
+            outputs = model.model.generate(
+                **inputs,
+                max_new_tokens=200,
+                do_sample=True,
+                temperature=0.7,
+                top_p=0.9,
+                pad_token_id=model.tokenizer.pad_token_id or model.tokenizer.eos_token_id,
+                eos_token_id=model.tokenizer.eos_token_id,
+                use_cache=True,
+                num_beams=1,
+                prefix_allowed_tokens_fn=prefix_function  # Add format enforcement
+            )
+
+        # Decode each output
+        for j, output in enumerate(outputs):
+            input_length = inputs['input_ids'].shape[1]
+            generated_text = model.tokenizer.decode(
+                output[input_length:],
+                skip_special_tokens=True
+            )
+            all_responses.append(generated_text.strip())
+
+    return all_responses
 
 
 def generate_freeform_hf_batch(model, prompts: list, batch_size: int = 4) -> list:
@@ -64,21 +128,20 @@ def generate_freeform_hf_batch(model, prompts: list, batch_size: int = 4) -> lis
 
 
 def create_prompt_template(vignette: str, speaker: str, listener: str) -> str:
-    """Create a consistent prompt template for utterance generation."""
+    """Create a consistent prompt template for utterance generation with JSON format."""
 
     return f"""You will be given a scenario that involves a speaker and a listener. The scenario describes the speaker's feelings toward some performance or product (e.g., a poem recital), on a scale from 1 to 5 stars (e.g., 2 out of 5 stars) -- this is the true state of the speaker's feelings.
 
     Your job is to simulate the speaker and generate exactly 3 different natural utterances that the speaker might say to the listener.
 
     IMPORTANT RULES:
-    1. Write ONLY the 3 utterances, nothing else
+    1. Return ONLY a JSON object with an "utterances" array containing exactly 3 strings
     2. Each utterance must be a complete sentence (at least 4-8 words)
     3. Do NOT include any meta-text, explanations, or commentary
     4. Do NOT include speaker names ({speaker}/{listener}) in the utterances
     5. Do NOT include ratings, stars, or numbers in the utterances
     6. Make each utterance sound natural and conversational
     7. End each utterance with a period
-    8. Format as: "1. [First utterance]. 2. [Second utterance]. 3. [Third utterance]."
 
     These are some examples of good utterances because they are complete thoughts and not fragments:
     - "It was quite dry and the flavor was bland."
@@ -98,7 +161,38 @@ def create_prompt_template(vignette: str, speaker: str, listener: str) -> str:
 
     Question: What is something {speaker} might say to {listener}?
 
-    Response: """
+    Response (JSON format): """
+
+
+def parse_json_utterances(response: str, max_words: int = 12) -> list:
+    """
+    Parse utterances from JSON format response.
+    Returns list of cleaned utterances.
+    """
+    import json
+    
+    try:
+        # Try to parse as JSON
+        data = json.loads(response.strip())
+        if isinstance(data, dict) and 'utterances' in data:
+            utterances = data['utterances']
+        elif isinstance(data, list):
+            utterances = data
+        else:
+            # Fallback to old parsing method
+            return parse_and_clean_utterances(response, max_words)
+    except json.JSONDecodeError:
+        # Fallback to old parsing method
+        return parse_and_clean_utterances(response, max_words)
+    
+    cleaned = []
+    for utterance in utterances:
+        if isinstance(utterance, str):
+            clean = clean_single_utterance(utterance.strip(), max_words)
+            if clean and is_valid_utterance(clean):
+                cleaned.append(clean)
+    
+    return cleaned
 
 
 def parse_and_clean_utterances(response: str, max_words: int = 12) -> list:
@@ -221,10 +315,13 @@ def is_valid_utterance(utterance: str) -> bool:
     return True
 
 
-def generate_responses(model, prompts: list, temperature: float = 0.7) -> list:
+def generate_responses(model, prompts: list, temperature: float = 0.7, use_format_enforcement: bool = True) -> list:
     """Generate responses using either HF or API models."""
     if model.model_type == "hf":
-        return generate_freeform_hf_batch(model, prompts, batch_size=16)
+        if use_format_enforcement:
+            return generate_freeform_hf_batch_with_format_enforcement(model, prompts, batch_size=16)
+        else:
+            return generate_freeform_hf_batch(model, prompts, batch_size=16)
     else:
         # For API models, process individually
         responses = []
@@ -314,8 +411,8 @@ def generate_utterances_for_existing_pipeline(
 
     # Process responses and organize by BB item and true_state
     for metadata, response in zip(all_metadata, responses):
-        # Parse multiple utterances from each response
-        utterances = parse_and_clean_utterances(response)
+        # Parse multiple utterances from each response (try JSON first, fallback to numbered list)
+        utterances = parse_json_utterances(response)
         bb_item = metadata['BB']
         true_state = metadata['true_state']
 
@@ -378,7 +475,7 @@ def generate_utterances_for_existing_pipeline(
 
             # Process additional responses
             for metadata, response in zip(additional_metadata, additional_responses):
-                utterances = parse_and_clean_utterances(response)
+                utterances = parse_json_utterances(response)
                 bb_item = metadata['BB']
                 true_state = metadata['true_state']
 
