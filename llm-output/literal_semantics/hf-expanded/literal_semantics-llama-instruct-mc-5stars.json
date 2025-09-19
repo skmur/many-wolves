@@ -1,1609 +1,2184 @@
 {
-    "llama-instruct": {
-        "third_1_app": {
-            "Honestly, I think there's room for improvement here.": 0.5926666259765625,
-            "I love the clean design and intuitive navigation.": 0.22270014882087708,
-            "I really like the way you've organized the interface.": 0.0,
-            "I thought the app was just okay, but needed more features.": 0.2689414322376251,
-            "It had a lot of potential, but fell short.": 0.3208213150501251,
-            "It looks really good but the functionality is a bit lacking.": 0.531209409236908,
-            "It was a bit of a mess, to be honest.": 0.8354835510253906,
-            "It was a bit too basic for my taste.": 0.622459352016449,
-            "It was just okay, I've seen better designs.": 0.5926666259765625,
-            "It was pretty confusing to use.": 0.7549149990081787,
-            "It was quite a confusing layout and hard to navigate.": 0.7549149990081787,
-            "It's alright, but not that engaging.": 0.622459352016449,
-            "It's decent but could use some improvement.": 0.5926666259765625,
-            "It's not as intuitive as some other apps.": 0.4532618224620819,
-            "It's not something that I would use myself.": 0.7431679368019104,
-            "It's really impressive, the design is so intuitive and clean.": 0.25683197379112244,
-            "It's truly one of the most user-friendly designs I've seen.": 0.0,
-            "It's truly one of the most user-friendly designs.": 0.0,
-            "It's well-organized and easy to navigate.": 0.17328819632530212,
-            "The design is very modern and visually appealing.": 0.3775406777858734,
-            "The design was fairly average, I thought.": 0.6513549089431763,
-            "There's a lot of potential here, it just needs refinement.": 0.23370636999607086,
-            "There's some potential there, but it needs a lot of work.": 0.6791787147521973,
-            "Your app is incredibly well thought out and easy to use.": 0.08509904891252518
-        },
-        "third_1_cake": {
-            "Honestly, the flavors just didn't work out well together.": 0.531209409236908,
-            "I have to be honest with you, it was pretty bad.": 0.7431679368019104,
-            "I was really impressed with the flavors and textures.": 0.4073334336280823,
-            "It could use a bit more sweetness.": 0.3208213150501251,
-            "It turned out pretty good and I liked it.": 0.6791787147521973,
-            "It was a bit of a disappointment.": 0.4687906503677368,
-            "It was a bit too dense and dry for my liking.": 0.562176525592804,
-            "It was a bit too sweet for my taste.": 0.622459352016449,
-            "It was completely flavorless and a disaster.": 0.16451646387577057,
-            "It was incredibly rich and had a nice flavor.": 0.531209409236908,
-            "It was quite dry and the flavor was bland.": 0.562176525592804,
-            "It's a good effort but a bit too dense.": 0.562176525592804,
-            "It's a nice effort but could use a bit more time.": 0.4073334336280823,
-            "It's a nice effort, but needs some work.": 0.3486451804637909,
-            "It's a work of art that's truly impressive.": 0.0,
-            "It's not the worst thing I've ever had but still pretty average.": 0.4687906503677368,
-            "That cake is one of the best I've ever had.": 0.562176525592804,
-            "That was a very bland and unappetizing cake.": 0.4687906503677368,
-            "The cake was a bit too sweet, but still good.": 0.8438951373100281,
-            "The cake was moist and very well made.": 0.5926666259765625,
-            "The flavors were pretty well balanced, actually.": 0.5926666259765625,
-            "This cake is exceptionally moist and has an incredible texture.": 0.14804719388484955,
-            "Unfortunately, the cake was a complete failure.": 0.18242551386356354
-        },
-        "third_1_cookie": {
-            "I think the flavors were quite well-balanced.": 0.7057850360870361,
-            "I was expecting something a bit more complex.": 0.29421496391296387,
-            "It had a decent balance of sweetness and saltiness.": 0.4378235340118408,
-            "It had some good qualities but overall it was just average.": 0.5926666259765625,
-            "It tasted mostly like raw dough.": 0.4687906503677368,
-            "It was a bit of a letdown, to be honest.": 0.562176525592804,
-            "It was a bit too sweet and needed more texture.": 0.4378235340118408,
-            "It was a bit too sweet for my liking.": 0.6513549089431763,
-            "It was really too crumbly to be enjoyable.": 0.22270014882087708,
-            "It's a great attempt but a bit too crumbly.": 0.4687906503677368,
-            "It's a very good cookie, but maybe a little overbaked.": 0.5467381477355957,
-            "It's very plain and doesn't have much flavor.": 0.622459352016449,
-            "The aroma is nice but the taste is lacking.": 0.622459352016449,
-            "The combination of ingredients was truly exceptional.": 0.0,
-            "The cookie was absolutely delicious and moist.": 0.18242551386356354,
-            "The flavor was okay but the presentation could use work.": 0.2018132209777832,
-            "The flavors are well-balanced and the texture is perfect.": 0.18242551386356354,
-            "The flavors didn't quite come together as well as I'd hoped.": 0.4378235340118408,
-            "The flavors really work well together.": 0.29421496391296387,
-            "The flavors were not balanced at all.": 0.24508501589298248,
-            "The flavors were rich and the texture was just right.": 0.4073334336280823,
-            "The taste was average, but the presentation was good.": 0.3208213150501251,
-            "The texture was slightly off but the flavors were nice.": 0.5,
-            "This is one of the best cookies I've had in a long time.": 0.09534946084022522,
-            "Your baking skills are truly exceptional and impressive.": 0.0
-        },
-        "third_1_dance": {
-            "Honestly, I was a bit underwhelmed by the whole thing.": 0.4378235340118408,
-            "I loved the rhythm and energy of your dance.": 0.3486451804637909,
-            "I loved the rhythm and the way you moved your feet.": 0.29421496391296387,
-            "I really loved the way you used your feet.": 0.2689414322376251,
-            "I thought the choreography was lacking.": 0.5,
-            "I thought the rhythm was a bit off.": 0.4378235340118408,
-            "I wasn't really impressed by your performance.": 0.6513549089431763,
-            "It had a lot of energy and some nice steps.": 0.531209409236908,
-            "It was a good effort but still needs work.": 0.7772998809814453,
-            "It was nice but not as polished as I'd like.": 0.2689414322376251,
-            "It was quite a unique and captivating performance.": 0.3208213150501251,
-            "It was somewhat enjoyable, but not amazing.": 0.7057850360870361,
-            "It's clear you put a lot of effort into this, but it didn't quite work.": 0.622459352016449,
-            "The choreography was beautiful and you moved with great control. (I changed this one to use the correct format).": 0.8807970285415649,
-            "The performance was a bit flat and uninspired.": 0.8354835510253906,
-            "The rhythm was nice, but the execution was off.": 0.622459352016449,
-            "The routine felt a bit disconnected at times.": 0.562176525592804,
-            "The steps were awkward and the rhythm was off.": 0.4687906503677368,
-            "The tapping was precise and the routine was well-executed.": 0.3345894515514374,
-            "The whole performance was just flawless, a real work of art.": 0.0,
-            "You really brought a lot of energy to the stage tonight.": 0.8175744414329529
-        },
-        "third_1_film": {
-            "I didn't find it particularly engaging or memorable.": 0.8933094143867493,
-            "I didn't really connect with the movie, it was just okay.": 0.8519527316093445,
-            "I found it to be a solid effort, not overly impressive.": 0.622459352016449,
-            "I loved every minute of it, from the acting to the cinematography.": 0.0,
-            "I loved the cinematic style and the way the story unfolded.": 0.2689414322376251,
-            "I thought the plot was a bit predictable.": 0.6513549089431763,
-            "I'm not sure what I was watching, it didn't make any sense. -> BAD.": 0.5926666259765625,
-            "It was a bit of a snooze fest, unfortunately.": 0.7662936449050903,
-            "It was a bit too predictable and the ending was disappointing.": 0.6791787147521973,
-            "It was a pretty solid effort, but lacked a lot of originality.": 0.6370307803153992,
-            "It's a masterpiece, so much to appreciate.": 0.08035746961832047,
-            "It's okay, but it lacked some real tension.": 0.5,
-            "It's really well-acted and engaging throughout.": 0.4378235340118408,
-            "Overall, I thought the plot was quite predictable.": 0.6791787147521973,
-            "The movie was visually stunning with great sound effects.": 0.29421496391296387,
-            "The plot had some interesting twists and turns that kept me invested.": 0.622459352016449,
-            "The plot was somewhat predictable and lacking originality.": 0.7549149990081787,
-            "The special effects were the best part of the whole movie.": 0.29421496391296387,
-            "The story had some good moments but overall it was just okay.": 0.562176525592804,
-            "The story is interesting and the characters are well-developed.": 0.5926666259765625,
-            "The storyline was a bit dull and the characters lacked depth.": 0.7662936449050903,
-            "You really brought the characters to life with your performances.": 0.22270014882087708
-        },
-        "third_1_monologue": {
-            "He needs to work on projecting his voice.": 0.5156199336051941,
-            "I loved the way you brought the character to life.": 0.17328819632530212,
-            "I loved the way you connected with the audience.": 0.2120688110589981,
-            "I think you have a lot of potential, but you need to work on your delivery.": 0.5467381477355957,
-            "I was thoroughly impressed with the delivery and tone.": 0.4532618224620819,
-            "I'm afraid it needs a lot of work.": 0.7310585975646973,
-            "I'm not sure what I think about it.": 0.531209409236908,
-            "It needed more energy and passion.": 0.4378235340118408,
-            "It was a bit flat and lacked energy.": 0.5926666259765625,
-            "It was a bit hard to understand at times.": 0.6513549089431763,
-            "It was a bit too short but really engaging.": 0.531209409236908,
-            "It was a good attempt but it needed more practice.": 0.4073334336280823,
-            "It was not my favorite.": 0.7057850360870361,
-            "It was okay, but nothing particularly special.": 0.5926666259765625,
-            "Overall it was a nice performance, I enjoyed it.": 0.29421496391296387,
-            "The delivery was a bit off but the words were great.": 0.4378235340118408,
-            "You had such perfect timing and control, it was incredible.": 0.2018132209777832,
-            "You have some nice moments, but overall it was a bit flat.": 0.17328819632530212,
-            "You really brought the character to life tonight.": 0.42250463366508484,
-            "You really brought the house down with that performance.": 0.1561049073934555,
-            "Your delivery was confident and totally engaging.": 0.10669060051441193
-        },
-        "third_1_painting": {
-            "I didn't really get it.": 0.6513549089431763,
-            "I have to say, this is one of your best works.": 0.1259227693080902,
-            "I liked some of the brushstrokes but not others.": 0.5926666259765625,
-            "I love the idea but the execution falls a bit short.": 0.531209409236908,
-            "I really like the colors and the way they blend together.": 0.5,
-            "I think you should try again.": 0.3775406777858734,
-            "I think you're getting closer to the style you're aiming for.": 0.6513549089431763,
-            "I'm not sure what to make of it, but it's definitely something.": 0.4378235340118408,
-            "It could have been better with some more practice.": 0.5,
-            "It needed a lot more practice and refinement to be good.": 0.622459352016449,
-            "It was a bit amateurish and lacked any real vision.": 0.6513549089431763,
-            "It was quite good, but it needed some more work.": 0.4687906503677368,
-            "It was really beautiful and full of life.": 0.10669060051441193,
-            "It's a solid piece with some really nice strokes.": 0.4378235340118408,
-            "It's absolutely stunning and a great piece of art.": 0.09009299427270889,
-            "It's decent but could benefit from more attention to color palette.": 0.4378235340118408,
-            "It's decent but lacks some depth and creativity.": 0.7057850360870361,
-            "It's definitely one of the most unique pieces I've seen lately.": 0.5,
-            "It's good, but not perfect.": 0.3208213150501251,
-            "It's just a bunch of random colors.": 0.4378235340118408,
-            "It's not the best, but it has its moments.": 0.562176525592804,
-            "It's really interesting to see you trying your hand at this style.": 0.4073334336280823,
-            "Your painting is truly a masterpiece.": 0.0
-        },
-        "third_1_poem": {
-            "I didn't really get the point of the whole thing.": 0.7057850360870361,
-            "I didn't really understand it.": 0.6791787147521973,
-            "I really loved the imagery and the way you used language.": 0.18242551386356354,
-            "I truly loved the imagery and themes.": 0.0,
-            "I'm not sure what to say.": 0.6791787147521973,
-            "It had a nice ring to it and a good message.": 0.5,
-            "It had some great lines but didn't flow well.": 0.562176525592804,
-            "It had some interesting ideas but the execution was lacking.": 0.5926666259765625,
-            "It had some nice moments but fell flat overall.": 0.531209409236908,
-            "It needs a lot of work.": 0.7057850360870361,
-            "It was a bit hard to follow but the language was beautiful.": 0.3775406777858734,
-            "It was a little rough around the edges.": 0.7057850360870361,
-            "It was just okay, not my favorite.": 0.7057850360870361,
-            "It was pretty basic and lacked originality.": 0.8519527316093445,
-            "It's a bit too simplistic.": 0.531209409236908,
-            "It's a nice idea but poorly executed.": 0.5926666259765625,
-            "It's a strong piece but it could be improved with more.": 0.6513549089431763,
-            "It's decent but lacks some depth and creativity.": 0.7057850360870361,
-            "The imagery was nice but the rhymes were forced.": 0.3486451804637909,
-            "The poem had a really strong and unique voice.": 0.24508501589298248,
-            "Your poem was absolutely beautiful.": 0.0,
-            "Your poem was very well-crafted and engaging.": 0.18242551386356354,
-            "Your writing style is really engaging and emotive.": 0.3775406777858734
-        },
-        "third_1_presentation": {
-            "I have to admit, I was really struggling to stay awake.": 0.4378235340118408,
-            "I think there was a lot of unnecessary information.": 0.6513549089431763,
-            "I thought it could have been more polished.": 0.6513549089431763,
-            "I was thoroughly impressed by your delivery and content.": 0.14033624529838562,
-            "It had some good points, but it was hard to follow.": 0.4378235340118408,
-            "It was a bit too long and lacked focus.": 0.562176525592804,
-            "It was a very weak and unconvincing presentation.": 0.5,
-            "It was absolutely engaging and well-organized.": 0.14804719388484955,
-            "It was clear and concise with a perfect flow.": 0.11279541254043579,
-            "It was engaging and well-structured.": 0.4073334336280823,
-            "It was okay, but the slides could have been more engaging.": 0.6513549089431763,
-            "It was somewhat engaging but lacked focus.": 0.5926666259765625,
-            "The content was a bit dry, but the delivery was smooth.": 0.3775406777858734,
-            "The content was interesting and the visuals were great.": 0.25683197379112244,
-            "The presentation was very slow and it dragged on.": 0.531209409236908,
-            "You absolutely nailed it and that was fantastic.": 0.14804719388484955,
-            "You delivered it with great enthusiasm and confidence.": 0.562176525592804,
-            "You did a good job but it felt a bit rushed.": 0.622459352016449,
-            "You really did a great job of keeping everyone's attention.": 0.22270014882087708
-        },
-        "third_1_recital": {
-            "I enjoyed the way you played the piano, it was very soothing.": 0.13296423852443695,
-            "I just didn't feel it, to be honest.": 0.4687906503677368,
-            "I really enjoyed the way you brought out the nuances of each piece.": 0.13296423852443695,
-            "I think you could have practiced a bit more on that piece.": 0.562176525592804,
-            "I think you really nailed that Chopin piece.": 0.29421496391296387,
-            "I was thoroughly impressed by your performance.": 0.0,
-            "I was thoroughly impressed with the complexity and nuances you brought to each piece.": 0.28140559792518616,
-            "I wish you had worked on your transitions between songs.": 0.29421496391296387,
-            "I'm afraid it was a pretty rough performance.": 0.6791787147521973,
-            "I've heard better piano playing, I'm afraid.": 0.562176525592804,
-            "It was a bit rough around the edges.": 0.5,
-            "It was a bit rough in some parts but overall not bad.": 0.4378235340118408,
-            "It was incredible to watch you bring such passion and energy to the stage.": 0.36296921968460083,
-            "It was just okay, nothing special about it.": 0.7057850360870361,
-            "It was not as polished as I had hoped.": 0.5926666259765625,
-            "It was okay, not too impressive.": 0.7549149990081787,
-            "It was really a bit flat and uninspired.": 0.622459352016449,
-            "The pieces were well-chosen and the execution was good.": 0.18242551386356354,
-            "The tempo was off on the last piece.": 0.16451646387577057,
-            "The tempo was slightly off in the first movement.": 0.23370636999607086,
-            "The way you performed was quite impressive and polished.": 0.16451646387577057,
-            "You played with such passion and conviction.": 0.13296423852443695,
-            "You really know how to bring out the emotion in a piece.": 0.13296423852443695,
-            "Your playing was pretty solid, but some parts dragged on a bit.": 0.562176525592804,
-            "Your playing was spot on, the tone and dynamics were perfectly balanced.": 0.06754668802022934
-        },
-        "third_1_review": {
-            "Honestly, I was a bit underwhelmed.": 0.562176525592804,
-            "I just don't think you said anything new or interesting.": 0.6513549089431763,
-            "I liked it, but it didn't quite come together.": 0.1561049073934555,
-            "I really liked how you critiqued the plot development.": 0.10669060051441193,
-            "I really liked the way you analyzed the plot.": 0.24508501589298248,
-            "I thought it was fairly well-written, but a bit too straightforward.": 0.562176525592804,
-            "I'm afraid it was just a generic and unoriginal review.": 0.4687906503677368,
-            "It was a bit of a struggle to follow the narrative.": 0.5,
-            "It was a bit of a struggle to follow your argument.": 0.5,
-            "It was a decent read, but it needed some more substance.": 0.3775406777858734,
-            "It was a decent review, but lacked a lot of insight.": 0.5,
-            "It was completely lacking in substance and detail.": 0.531209409236908,
-            "It's not bad, but it's nothing to write home about.": 0.6791787147521973,
-            "It's really clear and easy to follow along.": 0.4073334336280823,
-            "It's well-written and very insightful, you did a great job summarizing the book.": 0.1259227693080902,
-            "The review was clear but a bit too simplistic.": 0.6513549089431763,
-            "There just wasn't much substance to it.": 0.6791787147521973,
-            "You definitely captured the essence of the story so well.": 0.1561049073934555,
-            "You had a great perspective on the book and it was really enjoyable to read.": 0.622459352016449,
-            "Your critique was thorough and extremely helpful. ```python.": 0.0,
-            "Your review was absolutely fantastic and really captured the essence of the book.": 0.0,
-            "Your review was clear and concise, but could have benefited from a stronger conclusion.": 0.5774953365325928,
-            "Your review was very well-written and insightful.": 0.2689414322376251,
-            "Your writing style is a bit hard to get into.": 0.5926666259765625,
-            "Your writing was engaging, but I felt like it could have been even more detailed.": 0.4532618224620819
-        },
-        "third_1_solo": {
-            "I have to admit, it was a bit of a struggle to follow.": 0.5926666259765625,
-            "I think the audience really enjoyed it but it could use some improvement.": 0.6791787147521973,
-            "I was blown away by the control you showed.": 0.1259227693080902,
-            "I was surprised by how much I disliked the performance.": 0.4378235340118408,
-            "I wish he had practiced more, it was rough.": 0.622459352016449,
-            "It felt a bit awkward to listen to.": 0.3923368752002716,
-            "It had some really nice moments in it.": 0.29421496391296387,
-            "It was a bit of a challenge for me to get into.": 0.5156199336051941,
-            "It was decent but lacked some real depth and emotion.": 0.562176525592804,
-            "It was okay, nothing special really.": 0.5926666259765625,
-            "It's definitely not my favorite piece, but I appreciated the effort.": 0.531209409236908,
-            "That was truly one of the most beautiful things I've ever heard.": 0.16451646387577057,
-            "The overall feel was just really flat and uninspired.": 0.6791787147521973,
-            "The overall impact was a bit muted.": 0.531209409236908,
-            "The performance could have been more polished.": 0.562176525592804,
-            "The performance had its moments but it didn't quite come together for me.": 0.4843800961971283,
-            "The solo felt really awkward and disjointed.": 0.562176525592804,
-            "The way you brought out the dynamics was truly exceptional.": 0.13296423852443695,
-            "Tom's playing lacked some real finesse and technique.": 0.3208213150501251,
-            "You absolutely brought the house down with that performance.": 0.0,
-            "You were absolutely phenomenal out there.": 0.0,
-            "Your cello tone was very rich and expressive.": 0.3775406777858734,
-            "Your control and precision were impressive, especially on the higher notes.": 0.531209409236908,
-            "Your phrasing was really well-executed, though.": 0.18242551386356354
-        },
-        "third_1_song": {
-            "I could tell you worked hard on that one.": 0.6513549089431763,
-            "I didn't really connect with the melody at all.": 0.3775406777858734,
-            "I loved every single moment of your beautiful music.": 0.09009299427270889,
-            "I really enjoyed the harmony, it was so beautiful.": 0.14033624529838562,
-            "I think it's really catchy and memorable. (this is not correct, see above).": 0.0,
-            "It had a lot of potential but needed some work.": 0.4073334336280823,
-            "It had a really nice rhythm and flow.": 0.3208213150501251,
-            "It had some good parts but it was all over the place.": 0.5926666259765625,
-            "It has some nice moments, but overall it's forgettable.": 0.7772998809814453,
-            "It was pretty average to me.": 0.6513549089431763,
-            "It was quite forgettable and lacked a lot of emotional impact.": 0.8670357465744019,
-            "It's a bit too repetitive and gets old quickly.": 0.531209409236908,
-            "It's decent but it needs some work to make it really stand out.": 0.6791787147521973,
-            "It's okay, I've heard better melodies.": 0.3775406777858734,
-            "The melody is pleasant but lacks some real emotion.": 0.5,
-            "The music really resonated with me.": 0.11920291185379028,
-            "The song felt a bit flat, to be honest.": 0.6791787147521973,
-            "Your composition is absolutely breathtaking and so moving.": 0.0,
-            "Your composition skills are really impressive.": 0.0,
-            "Your song is truly exceptional and so full of depth and emotion.": 0.0
-        },
-        "third_2_app": {
-            "Honestly, I think there's room for improvement here.": 0.8933094143867493,
-            "I love the clean design and intuitive navigation.": 0.0,
-            "I really like the way you've organized the interface.": 0.0,
-            "I thought the app was just okay, but needed more features.": 0.7549149990081787,
-            "It had a lot of potential, but fell short.": 1.0,
-            "It looks really good but the functionality is a bit lacking.": 0.8354835510253906,
-            "It was a bit of a mess, to be honest.": 1.0,
-            "It was a bit too basic for my taste.": 1.0,
-            "It was just okay, I've seen better designs.": 1.0,
-            "It was pretty confusing to use.": 1.0,
-            "It was quite a confusing layout and hard to navigate.": 1.0,
-            "It's alright, but not that engaging.": 1.0,
-            "It's decent but could use some improvement.": 1.0,
-            "It's not as intuitive as some other apps.": 0.8740772008895874,
-            "It's not something that I would use myself.": 0.8991213440895081,
-            "It's really impressive, the design is so intuitive and clean.": 0.0,
-            "It's truly one of the most user-friendly designs I've seen.": 0.0,
-            "It's truly one of the most user-friendly designs.": 0.0,
-            "It's well-organized and easy to navigate.": 0.0,
-            "The design is very modern and visually appealing.": 0.11279541254043579,
-            "The design was fairly average, I thought.": 1.0,
-            "There's a lot of potential here, it just needs refinement.": 0.8807970285415649,
-            "There's some potential there, but it needs a lot of work.": 1.0,
-            "Your app is incredibly well thought out and easy to use.": 0.0
-        },
-        "third_2_cake": {
-            "Honestly, the flavors just didn't work out well together.": 0.7772998809814453,
-            "I have to be honest with you, it was pretty bad.": 0.5926666259765625,
-            "I was really impressed with the flavors and textures.": 0.0,
-            "It could use a bit more sweetness.": 0.7310585975646973,
-            "It turned out pretty good and I liked it.": 0.4687906503677368,
-            "It was a bit of a disappointment.": 1.0,
-            "It was a bit too dense and dry for my liking.": 0.8354835510253906,
-            "It was a bit too sweet for my taste.": 0.8080672025680542,
-            "It was completely flavorless and a disaster.": 0.29421496391296387,
-            "It was incredibly rich and had a nice flavor.": 0.14804719388484955,
-            "It was quite dry and the flavor was bland.": 0.8807970285415649,
-            "It's a good effort but a bit too dense.": 0.8872045874595642,
-            "It's a nice effort but could use a bit more time.": 0.9046505093574524,
-            "It's a nice effort, but needs some work.": 1.0,
-            "It's a work of art that's truly impressive.": 0.0,
-            "It's not the worst thing I've ever had but still pretty average.": 0.8438951373100281,
-            "That cake is one of the best I've ever had.": 0.10669060051441193,
-            "That was a very bland and unappetizing cake.": 0.6513549089431763,
-            "The cake was a bit too sweet, but still good.": 1.0,
-            "The cake was moist and very well made.": 0.22270014882087708,
-            "The flavors were pretty well balanced, actually.": 0.5926666259765625,
-            "This cake is exceptionally moist and has an incredible texture.": 0.0,
-            "Unfortunately, the cake was a complete failure.": 0.2018132209777832
-        },
-        "third_2_cookie": {
-            "I think the flavors were quite well-balanced.": 0.4687906503677368,
-            "I was expecting something a bit more complex.": 0.7310585975646973,
-            "It had a decent balance of sweetness and saltiness.": 0.29421496391296387,
-            "It had some good qualities but overall it was just average.": 1.0,
-            "It tasted mostly like raw dough.": 0.7057850360870361,
-            "It was a bit of a letdown, to be honest.": 0.8670357465744019,
-            "It was a bit too sweet and needed more texture.": 0.6791787147521973,
-            "It was a bit too sweet for my liking.": 0.8740772008895874,
-            "It was really too crumbly to be enjoyable.": 0.622459352016449,
-            "It's a great attempt but a bit too crumbly.": 1.0,
-            "It's a very good cookie, but maybe a little overbaked.": 0.5,
-            "It's very plain and doesn't have much flavor.": 0.8519527316093445,
-            "The aroma is nice but the taste is lacking.": 0.8991213440895081,
-            "The combination of ingredients was truly exceptional.": 0.0,
-            "The cookie was absolutely delicious and moist.": 0.0,
-            "The flavor was okay but the presentation could use work.": 0.8740772008895874,
-            "The flavors are well-balanced and the texture is perfect.": 0.3208213150501251,
-            "The flavors didn't quite come together as well as I'd hoped.": 0.8872045874595642,
-            "The flavors really work well together.": 0.0,
-            "The flavors were not balanced at all.": 0.24508501589298248,
-            "The flavors were rich and the texture was just right.": 0.14033624529838562,
-            "The taste was average, but the presentation was good.": 0.6513549089431763,
-            "The texture was slightly off but the flavors were nice.": 0.7981867790222168,
-            "This is one of the best cookies I've had in a long time.": 0.0,
-            "Your baking skills are truly exceptional and impressive.": 0.0
-        },
-        "third_2_dance": {
-            "Honestly, I was a bit underwhelmed by the whole thing.": 0.7549149990081787,
-            "I loved the rhythm and energy of your dance.": 0.0,
-            "I loved the rhythm and the way you moved your feet.": 0.0,
-            "I really loved the way you used your feet.": 0.0,
-            "I thought the choreography was lacking.": 0.7057850360870361,
-            "I thought the rhythm was a bit off.": 0.8080672025680542,
-            "I wasn't really impressed by your performance.": 0.8175744414329529,
-            "It had a lot of energy and some nice steps.": 0.3775406777858734,
-            "It was a good effort but still needs work.": 1.0,
-            "It was nice but not as polished as I'd like.": 1.0,
-            "It was quite a unique and captivating performance.": 0.14033624529838562,
-            "It was somewhat enjoyable, but not amazing.": 1.0,
-            "It's clear you put a lot of effort into this, but it didn't quite work.": 0.8991213440895081,
-            "The choreography was beautiful and you moved with great control. (I changed this one to use the correct format).": 0.5467381477355957,
-            "The performance was a bit flat and uninspired.": 1.0,
-            "The rhythm was nice, but the execution was off.": 0.8991213440895081,
-            "The routine felt a bit disconnected at times.": 0.8519527316093445,
-            "The steps were awkward and the rhythm was off.": 0.7772998809814453,
-            "The tapping was precise and the routine was well-executed.": 0.0,
-            "The whole performance was just flawless, a real work of art.": 0.0,
-            "You really brought a lot of energy to the stage tonight.": 0.0
-        },
-        "third_2_film": {
-            "I didn't find it particularly engaging or memorable.": 1.0,
-            "I didn't really connect with the movie, it was just okay.": 1.0,
-            "I found it to be a solid effort, not overly impressive.": 1.0,
-            "I loved every minute of it, from the acting to the cinematography.": 0.0,
-            "I loved the cinematic style and the way the story unfolded.": 0.0,
-            "I thought the plot was a bit predictable.": 1.0,
-            "I'm not sure what I was watching, it didn't make any sense. -> BAD.": 0.562176525592804,
-            "It was a bit of a snooze fest, unfortunately.": 1.0,
-            "It was a bit too predictable and the ending was disappointing.": 1.0,
-            "It was a pretty solid effort, but lacked a lot of originality.": 1.0,
-            "It's a masterpiece, so much to appreciate.": 0.0,
-            "It's okay, but it lacked some real tension.": 0.8175744414329529,
-            "It's really well-acted and engaging throughout.": 0.0,
-            "Overall, I thought the plot was quite predictable.": 0.8807970285415649,
-            "The movie was visually stunning with great sound effects.": 0.08035746961832047,
-            "The plot had some interesting twists and turns that kept me invested.": 0.2689414322376251,
-            "The plot was somewhat predictable and lacking originality.": 1.0,
-            "The special effects were the best part of the whole movie.": 0.14804719388484955,
-            "The story had some good moments but overall it was just okay.": 1.0,
-            "The story is interesting and the characters are well-developed.": 0.28140559792518616,
-            "The storyline was a bit dull and the characters lacked depth.": 1.0,
-            "You really brought the characters to life with your performances.": 0.0
-        },
-        "third_2_monologue": {
-            "He needs to work on projecting his voice.": 0.4843800961971283,
-            "I loved the way you brought the character to life.": 0.0,
-            "I loved the way you connected with the audience.": 0.4073334336280823,
-            "I think you have a lot of potential, but you need to work on your delivery.": 0.6370307803153992,
-            "I was thoroughly impressed with the delivery and tone.": 0.0,
-            "I'm afraid it needs a lot of work.": 0.6926419734954834,
-            "I'm not sure what I think about it.": 0.7879312038421631,
-            "It needed more energy and passion.": 0.4687906503677368,
-            "It was a bit flat and lacked energy.": 0.8740772008895874,
-            "It was a bit hard to understand at times.": 0.8175744414329529,
-            "It was a bit too short but really engaging.": 0.7549149990081787,
-            "It was a good attempt but it needed more practice.": 0.8080672025680542,
-            "It was not my favorite.": 1.0,
-            "It was okay, but nothing particularly special.": 1.0,
-            "Overall it was a nice performance, I enjoyed it.": 0.2120688110589981,
-            "The delivery was a bit off but the words were great.": 0.9149009585380554,
-            "You had such perfect timing and control, it was incredible.": 0.0,
-            "You have some nice moments, but overall it was a bit flat.": 0.36296921968460083,
-            "You really brought the character to life tonight.": 0.1919327825307846,
-            "You really brought the house down with that performance.": 0.08509904891252518,
-            "Your delivery was confident and totally engaging.": 0.0
-        },
-        "third_2_painting": {
-            "I didn't really get it.": 1.0,
-            "I have to say, this is one of your best works.": 0.0,
-            "I liked some of the brushstrokes but not others.": 1.0,
-            "I love the idea but the execution falls a bit short.": 0.9046505093574524,
-            "I really like the colors and the way they blend together.": 0.3486451804637909,
-            "I think you should try again.": 0.531209409236908,
-            "I think you're getting closer to the style you're aiming for.": 0.7772998809814453,
-            "I'm not sure what to make of it, but it's definitely something.": 1.0,
-            "It could have been better with some more practice.": 0.8354835510253906,
-            "It needed a lot more practice and refinement to be good.": 0.7772998809814453,
-            "It was a bit amateurish and lacked any real vision.": 0.9046505093574524,
-            "It was quite good, but it needed some more work.": 0.8519527316093445,
-            "It was really beautiful and full of life.": 0.0,
-            "It's a solid piece with some really nice strokes.": 0.4073334336280823,
-            "It's absolutely stunning and a great piece of art.": 0.0,
-            "It's decent but could benefit from more attention to color palette.": 0.7981867790222168,
-            "It's decent but lacks some depth and creativity.": 1.0,
-            "It's definitely one of the most unique pieces I've seen lately.": 0.09534946084022522,
-            "It's good, but not perfect.": 1.0,
-            "It's just a bunch of random colors.": 0.4687906503677368,
-            "It's not the best, but it has its moments.": 1.0,
-            "It's really interesting to see you trying your hand at this style.": 0.531209409236908,
-            "Your painting is truly a masterpiece.": 0.0
-        },
-        "third_2_poem": {
-            "I didn't really get the point of the whole thing.": 0.8872045874595642,
-            "I didn't really understand it.": 1.0,
-            "I really loved the imagery and the way you used language.": 0.0,
-            "I truly loved the imagery and themes.": 0.0,
-            "I'm not sure what to say.": 0.7879312038421631,
-            "It had a nice ring to it and a good message.": 0.4378235340118408,
-            "It had some great lines but didn't flow well.": 0.8807970285415649,
-            "It had some interesting ideas but the execution was lacking.": 1.0,
-            "It had some nice moments but fell flat overall.": 1.0,
-            "It needs a lot of work.": 0.7981867790222168,
-            "It was a bit hard to follow but the language was beautiful.": 1.0,
-            "It was a little rough around the edges.": 1.0,
-            "It was just okay, not my favorite.": 1.0,
-            "It was pretty basic and lacked originality.": 1.0,
-            "It's a bit too simplistic.": 0.8670357465744019,
-            "It's a nice idea but poorly executed.": 1.0,
-            "It's a strong piece but it could be improved with more.": 0.7057850360870361,
-            "It's decent but lacks some depth and creativity.": 1.0,
-            "The imagery was nice but the rhymes were forced.": 0.8354835510253906,
-            "The poem had a really strong and unique voice.": 0.0,
-            "Your poem was absolutely beautiful.": 0.0,
-            "Your poem was very well-crafted and engaging.": 0.0,
-            "Your writing style is really engaging and emotive.": 0.0
-        },
-        "third_2_presentation": {
-            "I have to admit, I was really struggling to stay awake.": 0.6513549089431763,
-            "I think there was a lot of unnecessary information.": 0.7549149990081787,
-            "I thought it could have been more polished.": 0.859663724899292,
-            "I was thoroughly impressed by your delivery and content.": 0.0,
-            "It had some good points, but it was hard to follow.": 1.0,
-            "It was a bit too long and lacked focus.": 0.8807970285415649,
-            "It was a very weak and unconvincing presentation.": 0.7549149990081787,
-            "It was absolutely engaging and well-organized.": 0.0,
-            "It was clear and concise with a perfect flow.": 0.0,
-            "It was engaging and well-structured.": 0.13296423852443695,
-            "It was okay, but the slides could have been more engaging.": 0.7879312038421631,
-            "It was somewhat engaging but lacked focus.": 0.9046505093574524,
-            "The content was a bit dry, but the delivery was smooth.": 0.8740772008895874,
-            "The content was interesting and the visuals were great.": 0.09534946084022522,
-            "The presentation was very slow and it dragged on.": 0.562176525592804,
-            "You absolutely nailed it and that was fantastic.": 0.0,
-            "You delivered it with great enthusiasm and confidence.": 0.22270014882087708,
-            "You did a good job but it felt a bit rushed.": 0.8175744414329529,
-            "You really did a great job of keeping everyone's attention.": 0.09534946084022522
-        },
-        "third_2_recital": {
-            "I enjoyed the way you played the piano, it was very soothing.": 0.0,
-            "I just didn't feel it, to be honest.": 0.7772998809814453,
-            "I really enjoyed the way you brought out the nuances of each piece.": 0.0,
-            "I think you could have practiced a bit more on that piece.": 0.7549149990081787,
-            "I think you really nailed that Chopin piece.": 0.0,
-            "I was thoroughly impressed by your performance.": 0.0,
-            "I was thoroughly impressed with the complexity and nuances you brought to each piece.": 0.11279541254043579,
-            "I wish you had worked on your transitions between songs.": 0.4378235340118408,
-            "I'm afraid it was a pretty rough performance.": 0.7879312038421631,
-            "I've heard better piano playing, I'm afraid.": 0.7549149990081787,
-            "It was a bit rough around the edges.": 1.0,
-            "It was a bit rough in some parts but overall not bad.": 1.0,
-            "It was incredible to watch you bring such passion and energy to the stage.": 0.17328819632530212,
-            "It was just okay, nothing special about it.": 1.0,
-            "It was not as polished as I had hoped.": 0.8354835510253906,
-            "It was okay, not too impressive.": 1.0,
-            "It was really a bit flat and uninspired.": 0.7981867790222168,
-            "The pieces were well-chosen and the execution was good.": 0.0,
-            "The tempo was off on the last piece.": 0.3775406777858734,
-            "The tempo was slightly off in the first movement.": 0.6513549089431763,
-            "The way you performed was quite impressive and polished.": 0.0,
-            "You played with such passion and conviction.": 0.0,
-            "You really know how to bring out the emotion in a piece.": 0.0,
-            "Your playing was pretty solid, but some parts dragged on a bit.": 0.8807970285415649,
-            "Your playing was spot on, the tone and dynamics were perfectly balanced.": 0.0
-        },
-        "third_2_review": {
-            "Honestly, I was a bit underwhelmed.": 1.0,
-            "I just don't think you said anything new or interesting.": 0.8807970285415649,
-            "I liked it, but it didn't quite come together.": 0.9046505093574524,
-            "I really liked how you critiqued the plot development.": 0.0,
-            "I really liked the way you analyzed the plot.": 0.0,
-            "I thought it was fairly well-written, but a bit too straightforward.": 0.7772998809814453,
-            "I'm afraid it was just a generic and unoriginal review.": 0.8933094143867493,
-            "It was a bit of a struggle to follow the narrative.": 0.622459352016449,
-            "It was a bit of a struggle to follow your argument.": 0.7981867790222168,
-            "It was a decent read, but it needed some more substance.": 0.8175744414329529,
-            "It was a decent review, but lacked a lot of insight.": 0.8267117738723755,
-            "It was completely lacking in substance and detail.": 0.7981867790222168,
-            "It's not bad, but it's nothing to write home about.": 1.0,
-            "It's really clear and easy to follow along.": 0.10669060051441193,
-            "It's well-written and very insightful, you did a great job summarizing the book.": 0.0,
-            "The review was clear but a bit too simplistic.": 0.8354835510253906,
-            "There just wasn't much substance to it.": 1.0,
-            "You definitely captured the essence of the story so well.": 0.14804719388484955,
-            "You had a great perspective on the book and it was really enjoyable to read.": 0.4843800961971283,
-            "Your critique was thorough and extremely helpful. ```python.": 0.0,
-            "Your review was absolutely fantastic and really captured the essence of the book.": 0.0,
-            "Your review was clear and concise, but could have benefited from a stronger conclusion.": 0.6926419734954834,
-            "Your review was very well-written and insightful.": 0.0,
-            "Your writing style is a bit hard to get into.": 0.7772998809814453,
-            "Your writing was engaging, but I felt like it could have been even more detailed.": 0.7185943722724915
-        },
-        "third_2_solo": {
-            "I have to admit, it was a bit of a struggle to follow.": 0.8175744414329529,
-            "I think the audience really enjoyed it but it could use some improvement.": 0.7981867790222168,
-            "I was blown away by the control you showed.": 0.0,
-            "I was surprised by how much I disliked the performance.": 0.3486451804637909,
-            "I wish he had practiced more, it was rough.": 1.0,
-            "It felt a bit awkward to listen to.": 1.0,
-            "It had some really nice moments in it.": 0.6513549089431763,
-            "It was a bit of a challenge for me to get into.": 0.7981867790222168,
-            "It was decent but lacked some real depth and emotion.": 0.8872045874595642,
-            "It was okay, nothing special really.": 1.0,
-            "It's definitely not my favorite piece, but I appreciated the effort.": 0.8991213440895081,
-            "That was truly one of the most beautiful things I've ever heard.": 0.0,
-            "The overall feel was just really flat and uninspired.": 0.8354835510253906,
-            "The overall impact was a bit muted.": 0.9046505093574524,
-            "The performance could have been more polished.": 1.0,
-            "The performance had its moments but it didn't quite come together for me.": 1.0,
-            "The solo felt really awkward and disjointed.": 0.6791787147521973,
-            "The way you brought out the dynamics was truly exceptional.": 0.0,
-            "Tom's playing lacked some real finesse and technique.": 0.7549149990081787,
-            "You absolutely brought the house down with that performance.": 0.0,
-            "You were absolutely phenomenal out there.": 0.0,
-            "Your cello tone was very rich and expressive.": 0.0,
-            "Your control and precision were impressive, especially on the higher notes.": 0.25683197379112244,
-            "Your phrasing was really well-executed, though.": 0.2689414322376251
-        },
-        "third_2_song": {
-            "I could tell you worked hard on that one.": 0.4378235340118408,
-            "I didn't really connect with the melody at all.": 0.622459352016449,
-            "I loved every single moment of your beautiful music.": 0.0,
-            "I really enjoyed the harmony, it was so beautiful.": 0.0,
-            "I think it's really catchy and memorable. (this is not correct, see above).": 0.0,
-            "It had a lot of potential but needed some work.": 0.8991213440895081,
-            "It had a really nice rhythm and flow.": 0.13296423852443695,
-            "It had some good parts but it was all over the place.": 1.0,
-            "It has some nice moments, but overall it's forgettable.": 1.0,
-            "It was pretty average to me.": 1.0,
-            "It was quite forgettable and lacked a lot of emotional impact.": 1.0,
-            "It's a bit too repetitive and gets old quickly.": 0.859663724899292,
-            "It's decent but it needs some work to make it really stand out.": 1.0,
-            "It's okay, I've heard better melodies.": 0.7549149990081787,
-            "The melody is pleasant but lacks some real emotion.": 0.9046505093574524,
-            "The music really resonated with me.": 0.0,
-            "The song felt a bit flat, to be honest.": 1.0,
-            "Your composition is absolutely breathtaking and so moving.": 0.0,
-            "Your composition skills are really impressive.": 0.0,
-            "Your song is truly exceptional and so full of depth and emotion.": 0.0
-        },
-        "third_3_app": {
-            "Honestly, I think there's room for improvement here.": 1.0,
-            "I love the clean design and intuitive navigation.": 0.1561049073934555,
-            "I really like the way you've organized the interface.": 0.0,
-            "I thought the app was just okay, but needed more features.": 1.0,
-            "It had a lot of potential, but fell short.": 1.0,
-            "It looks really good but the functionality is a bit lacking.": 1.0,
-            "It was a bit of a mess, to be honest.": 0.8933094143867493,
-            "It was a bit too basic for my taste.": 0.8519527316093445,
-            "It was just okay, I've seen better designs.": 1.0,
-            "It was pretty confusing to use.": 0.8670357465744019,
-            "It was quite a confusing layout and hard to navigate.": 0.8807970285415649,
-            "It's alright, but not that engaging.": 1.0,
-            "It's decent but could use some improvement.": 1.0,
-            "It's not as intuitive as some other apps.": 0.8438951373100281,
-            "It's not something that I would use myself.": 0.7310585975646973,
-            "It's really impressive, the design is so intuitive and clean.": 0.0,
-            "It's truly one of the most user-friendly designs I've seen.": 0.0,
-            "It's truly one of the most user-friendly designs.": 0.0,
-            "It's well-organized and easy to navigate.": 0.42250463366508484,
-            "The design is very modern and visually appealing.": 0.18242551386356354,
-            "The design was fairly average, I thought.": 1.0,
-            "There's a lot of potential here, it just needs refinement.": 1.0,
-            "There's some potential there, but it needs a lot of work.": 1.0,
-            "Your app is incredibly well thought out and easy to use.": 0.0
-        },
-        "third_3_cake": {
-            "Honestly, the flavors just didn't work out well together.": 0.6513549089431763,
-            "I have to be honest with you, it was pretty bad.": 0.5,
-            "I was really impressed with the flavors and textures.": 0.2689414322376251,
-            "It could use a bit more sweetness.": 0.6513549089431763,
-            "It turned out pretty good and I liked it.": 0.8872045874595642,
-            "It was a bit of a disappointment.": 0.8354835510253906,
-            "It was a bit too dense and dry for my liking.": 0.8354835510253906,
-            "It was a bit too sweet for my taste.": 0.7981867790222168,
-            "It was completely flavorless and a disaster.": 0.09534946084022522,
-            "It was incredibly rich and had a nice flavor.": 0.4687906503677368,
-            "It was quite dry and the flavor was bland.": 0.8175744414329529,
-            "It's a good effort but a bit too dense.": 0.8933094143867493,
-            "It's a nice effort but could use a bit more time.": 0.8670357465744019,
-            "It's a nice effort, but needs some work.": 1.0,
-            "It's a work of art that's truly impressive.": 0.0,
-            "It's not the worst thing I've ever had but still pretty average.": 1.0,
-            "That cake is one of the best I've ever had.": 0.0,
-            "That was a very bland and unappetizing cake.": 0.18242551386356354,
-            "The cake was a bit too sweet, but still good.": 0.8807970285415649,
-            "The cake was moist and very well made.": 0.622459352016449,
-            "The flavors were pretty well balanced, actually.": 1.0,
-            "This cake is exceptionally moist and has an incredible texture.": 0.1561049073934555,
-            "Unfortunately, the cake was a complete failure.": 0.10669060051441193
-        },
-        "third_3_cookie": {
-            "I think the flavors were quite well-balanced.": 0.8354835510253906,
-            "I was expecting something a bit more complex.": 0.6791787147521973,
-            "It had a decent balance of sweetness and saltiness.": 0.7879312038421631,
-            "It had some good qualities but overall it was just average.": 1.0,
-            "It tasted mostly like raw dough.": 0.3775406777858734,
-            "It was a bit of a letdown, to be honest.": 0.7981867790222168,
-            "It was a bit too sweet and needed more texture.": 0.6513549089431763,
-            "It was a bit too sweet for my liking.": 0.7981867790222168,
-            "It was really too crumbly to be enjoyable.": 0.4687906503677368,
-            "It's a great attempt but a bit too crumbly.": 1.0,
-            "It's a very good cookie, but maybe a little overbaked.": 0.8933094143867493,
-            "It's very plain and doesn't have much flavor.": 0.5926666259765625,
-            "The aroma is nice but the taste is lacking.": 0.8740772008895874,
-            "The combination of ingredients was truly exceptional.": 0.0,
-            "The cookie was absolutely delicious and moist.": 0.0,
-            "The flavor was okay but the presentation could use work.": 0.8519527316093445,
-            "The flavors are well-balanced and the texture is perfect.": 0.2689414322376251,
-            "The flavors didn't quite come together as well as I'd hoped.": 0.665410578250885,
-            "The flavors really work well together.": 0.562176525592804,
-            "The flavors were not balanced at all.": 0.0,
-            "The flavors were rich and the texture was just right.": 0.6513549089431763,
-            "The taste was average, but the presentation was good.": 0.6926419734954834,
-            "The texture was slightly off but the flavors were nice.": 0.8519527316093445,
-            "This is one of the best cookies I've had in a long time.": 0.0,
-            "Your baking skills are truly exceptional and impressive.": 0.0
-        },
-        "third_3_dance": {
-            "Honestly, I was a bit underwhelmed by the whole thing.": 0.6370307803153992,
-            "I loved the rhythm and energy of your dance.": 0.3486451804637909,
-            "I loved the rhythm and the way you moved your feet.": 0.2018132209777832,
-            "I really loved the way you used your feet.": 0.16451646387577057,
-            "I thought the choreography was lacking.": 0.622459352016449,
-            "I thought the rhythm was a bit off.": 0.7310585975646973,
-            "I wasn't really impressed by your performance.": 0.6791787147521973,
-            "It had a lot of energy and some nice steps.": 0.8175744414329529,
-            "It was a good effort but still needs work.": 1.0,
-            "It was nice but not as polished as I'd like.": 0.8933094143867493,
-            "It was quite a unique and captivating performance.": 0.5926666259765625,
-            "It was somewhat enjoyable, but not amazing.": 1.0,
-            "It's clear you put a lot of effort into this, but it didn't quite work.": 0.8519527316093445,
-            "The choreography was beautiful and you moved with great control. (I changed this one to use the correct format).": 0.8080672025680542,
-            "The performance was a bit flat and uninspired.": 0.8519527316093445,
-            "The rhythm was nice, but the execution was off.": 0.8807970285415649,
-            "The routine felt a bit disconnected at times.": 0.8175744414329529,
-            "The steps were awkward and the rhythm was off.": 0.3486451804637909,
-            "The tapping was precise and the routine was well-executed.": 0.8670357465744019,
-            "The whole performance was just flawless, a real work of art.": 0.0,
-            "You really brought a lot of energy to the stage tonight.": 0.3775406777858734
-        },
-        "third_3_film": {
-            "I didn't find it particularly engaging or memorable.": 1.0,
-            "I didn't really connect with the movie, it was just okay.": 1.0,
-            "I found it to be a solid effort, not overly impressive.": 1.0,
-            "I loved every minute of it, from the acting to the cinematography.": 0.09534946084022522,
-            "I loved the cinematic style and the way the story unfolded.": 0.09534946084022522,
-            "I thought the plot was a bit predictable.": 0.8933094143867493,
-            "I'm not sure what I was watching, it didn't make any sense. -> BAD.": 0.2120688110589981,
-            "It was a bit of a snooze fest, unfortunately.": 0.8872045874595642,
-            "It was a bit too predictable and the ending was disappointing.": 0.8991213440895081,
-            "It was a pretty solid effort, but lacked a lot of originality.": 1.0,
-            "It's a masterpiece, so much to appreciate.": 0.0,
-            "It's okay, but it lacked some real tension.": 0.8670357465744019,
-            "It's really well-acted and engaging throughout.": 0.4073334336280823,
-            "Overall, I thought the plot was quite predictable.": 0.7310585975646973,
-            "The movie was visually stunning with great sound effects.": 0.4378235340118408,
-            "The plot had some interesting twists and turns that kept me invested.": 0.8519527316093445,
-            "The plot was somewhat predictable and lacking originality.": 1.0,
-            "The special effects were the best part of the whole movie.": 0.2689414322376251,
-            "The story had some good moments but overall it was just okay.": 1.0,
-            "The story is interesting and the characters are well-developed.": 0.8080672025680542,
-            "The storyline was a bit dull and the characters lacked depth.": 1.0,
-            "You really brought the characters to life with your performances.": 0.18242551386356354
-        },
-        "third_3_monologue": {
-            "He needs to work on projecting his voice.": 0.5774953365325928,
-            "I loved the way you brought the character to life.": 0.2120688110589981,
-            "I loved the way you connected with the audience.": 0.4843800961971283,
-            "I think you have a lot of potential, but you need to work on your delivery.": 0.7057850360870361,
-            "I was thoroughly impressed with the delivery and tone.": 0.29421496391296387,
-            "I'm afraid it needs a lot of work.": 0.5467381477355957,
-            "I'm not sure what I think about it.": 0.8175744414329529,
-            "It needed more energy and passion.": 0.531209409236908,
-            "It was a bit flat and lacked energy.": 0.7981867790222168,
-            "It was a bit hard to understand at times.": 0.859663724899292,
-            "It was a bit too short but really engaging.": 0.8740772008895874,
-            "It was a good attempt but it needed more practice.": 0.8807970285415649,
-            "It was not my favorite.": 0.7549149990081787,
-            "It was okay, but nothing particularly special.": 1.0,
-            "Overall it was a nice performance, I enjoyed it.": 0.7057850360870361,
-            "The delivery was a bit off but the words were great.": 0.8991213440895081,
-            "You had such perfect timing and control, it was incredible.": 0.07159119844436646,
-            "You have some nice moments, but overall it was a bit flat.": 0.1259227693080902,
-            "You really brought the character to life tonight.": 0.42250463366508484,
-            "You really brought the house down with that performance.": 0.3208213150501251,
-            "Your delivery was confident and totally engaging.": 0.17328819632530212
-        },
-        "third_3_painting": {
-            "I didn't really get it.": 0.7981867790222168,
-            "I have to say, this is one of your best works.": 0.16451646387577057,
-            "I liked some of the brushstrokes but not others.": 1.0,
-            "I love the idea but the execution falls a bit short.": 1.0,
-            "I really like the colors and the way they blend together.": 0.7310585975646973,
-            "I think you should try again.": 0.29421496391296387,
-            "I think you're getting closer to the style you're aiming for.": 0.8872045874595642,
-            "I'm not sure what to make of it, but it's definitely something.": 1.0,
-            "It could have been better with some more practice.": 0.7772998809814453,
-            "It needed a lot more practice and refinement to be good.": 0.4687906503677368,
-            "It was a bit amateurish and lacked any real vision.": 0.7549149990081787,
-            "It was quite good, but it needed some more work.": 1.0,
-            "It was really beautiful and full of life.": 0.13296423852443695,
-            "It's a solid piece with some really nice strokes.": 0.8740772008895874,
-            "It's absolutely stunning and a great piece of art.": 0.0,
-            "It's decent but could benefit from more attention to color palette.": 0.8354835510253906,
-            "It's decent but lacks some depth and creativity.": 1.0,
-            "It's definitely one of the most unique pieces I've seen lately.": 0.665410578250885,
-            "It's good, but not perfect.": 1.0,
-            "It's just a bunch of random colors.": 0.0,
-            "It's not the best, but it has its moments.": 1.0,
-            "It's really interesting to see you trying your hand at this style.": 0.622459352016449,
-            "Your painting is truly a masterpiece.": 0.0
-        },
-        "third_3_poem": {
-            "I didn't really get the point of the whole thing.": 0.8354835510253906,
-            "I didn't really understand it.": 0.8175744414329529,
-            "I really loved the imagery and the way you used language.": 0.3486451804637909,
-            "I truly loved the imagery and themes.": 0.0,
-            "I'm not sure what to say.": 0.8354835510253906,
-            "It had a nice ring to it and a good message.": 0.8670357465744019,
-            "It had some great lines but didn't flow well.": 1.0,
-            "It had some interesting ideas but the execution was lacking.": 1.0,
-            "It had some nice moments but fell flat overall.": 1.0,
-            "It needs a lot of work.": 0.29421496391296387,
-            "It was a bit hard to follow but the language was beautiful.": 0.8933094143867493,
-            "It was a little rough around the edges.": 1.0,
-            "It was just okay, not my favorite.": 1.0,
-            "It was pretty basic and lacked originality.": 0.7981867790222168,
-            "It's a bit too simplistic.": 0.7549149990081787,
-            "It's a nice idea but poorly executed.": 1.0,
-            "It's a strong piece but it could be improved with more.": 0.8175744414329529,
-            "It's decent but lacks some depth and creativity.": 1.0,
-            "The imagery was nice but the rhymes were forced.": 0.8354835510253906,
-            "The poem had a really strong and unique voice.": 0.18242551386356354,
-            "Your poem was absolutely beautiful.": 0.0,
-            "Your poem was very well-crafted and engaging.": 0.0,
-            "Your writing style is really engaging and emotive.": 0.4378235340118408
-        },
-        "third_3_presentation": {
-            "I have to admit, I was really struggling to stay awake.": 0.562176525592804,
-            "I think there was a lot of unnecessary information.": 0.5,
-            "I thought it could have been more polished.": 0.8670357465744019,
-            "I was thoroughly impressed by your delivery and content.": 0.0,
-            "It had some good points, but it was hard to follow.": 1.0,
-            "It was a bit too long and lacked focus.": 0.8354835510253906,
-            "It was a very weak and unconvincing presentation.": 0.3208213150501251,
-            "It was absolutely engaging and well-organized.": 0.09009299427270889,
-            "It was clear and concise with a perfect flow.": 0.0,
-            "It was engaging and well-structured.": 0.5926666259765625,
-            "It was okay, but the slides could have been more engaging.": 0.8933094143867493,
-            "It was somewhat engaging but lacked focus.": 1.0,
-            "The content was a bit dry, but the delivery was smooth.": 0.8807970285415649,
-            "The content was interesting and the visuals were great.": 0.531209409236908,
-            "The presentation was very slow and it dragged on.": 0.3208213150501251,
-            "You absolutely nailed it and that was fantastic.": 0.0,
-            "You delivered it with great enthusiasm and confidence.": 0.622459352016449,
-            "You did a good job but it felt a bit rushed.": 1.0,
-            "You really did a great job of keeping everyone's attention.": 0.562176525592804
-        },
-        "third_3_recital": {
-            "I enjoyed the way you played the piano, it was very soothing.": 0.3775406777858734,
-            "I just didn't feel it, to be honest.": 0.6513549089431763,
-            "I really enjoyed the way you brought out the nuances of each piece.": 0.18242551386356354,
-            "I think you could have practiced a bit more on that piece.": 0.5926666259765625,
-            "I think you really nailed that Chopin piece.": 0.2120688110589981,
-            "I was thoroughly impressed by your performance.": 0.0,
-            "I was thoroughly impressed with the complexity and nuances you brought to each piece.": 0.3486451804637909,
-            "I wish you had worked on your transitions between songs.": 0.4687906503677368,
-            "I'm afraid it was a pretty rough performance.": 0.5926666259765625,
-            "I've heard better piano playing, I'm afraid.": 0.4378235340118408,
-            "It was a bit rough around the edges.": 1.0,
-            "It was a bit rough in some parts but overall not bad.": 1.0,
-            "It was incredible to watch you bring such passion and energy to the stage.": 0.4532618224620819,
-            "It was just okay, nothing special about it.": 1.0,
-            "It was not as polished as I had hoped.": 0.7057850360870361,
-            "It was okay, not too impressive.": 1.0,
-            "It was really a bit flat and uninspired.": 0.6791787147521973,
-            "The pieces were well-chosen and the execution was good.": 0.4687906503677368,
-            "The tempo was off on the last piece.": 0.2018132209777832,
-            "The tempo was slightly off in the first movement.": 0.5,
-            "The way you performed was quite impressive and polished.": 0.16451646387577057,
-            "You played with such passion and conviction.": 0.4073334336280823,
-            "You really know how to bring out the emotion in a piece.": 0.2120688110589981,
-            "Your playing was pretty solid, but some parts dragged on a bit.": 1.0,
-            "Your playing was spot on, the tone and dynamics were perfectly balanced.": 0.0
-        },
-        "third_3_review": {
-            "Honestly, I was a bit underwhelmed.": 1.0,
-            "I just don't think you said anything new or interesting.": 0.7549149990081787,
-            "I liked it, but it didn't quite come together.": 0.8872045874595642,
-            "I really liked how you critiqued the plot development.": 0.3775406777858734,
-            "I really liked the way you analyzed the plot.": 0.4073334336280823,
-            "I thought it was fairly well-written, but a bit too straightforward.": 1.0,
-            "I'm afraid it was just a generic and unoriginal review.": 0.7057850360870361,
-            "It was a bit of a struggle to follow the narrative.": 0.4687906503677368,
-            "It was a bit of a struggle to follow your argument.": 0.7057850360870361,
-            "It was a decent read, but it needed some more substance.": 1.0,
-            "It was a decent review, but lacked a lot of insight.": 0.859663724899292,
-            "It was completely lacking in substance and detail.": 0.29421496391296387,
-            "It's not bad, but it's nothing to write home about.": 1.0,
-            "It's really clear and easy to follow along.": 0.5,
-            "It's well-written and very insightful, you did a great job summarizing the book.": 0.2018132209777832,
-            "The review was clear but a bit too simplistic.": 0.8519527316093445,
-            "There just wasn't much substance to it.": 0.8670357465744019,
-            "You definitely captured the essence of the story so well.": 0.2018132209777832,
-            "You had a great perspective on the book and it was really enjoyable to read.": 0.7057850360870361,
-            "Your critique was thorough and extremely helpful. ```python.": 0.4378235340118408,
-            "Your review was absolutely fantastic and really captured the essence of the book.": 0.0,
-            "Your review was clear and concise, but could have benefited from a stronger conclusion.": 0.7185943722724915,
-            "Your review was very well-written and insightful.": 0.4073334336280823,
-            "Your writing style is a bit hard to get into.": 0.7310585975646973,
-            "Your writing was engaging, but I felt like it could have been even more detailed.": 0.8175744414329529
-        },
-        "third_3_solo": {
-            "I have to admit, it was a bit of a struggle to follow.": 0.8807970285415649,
-            "I think the audience really enjoyed it but it could use some improvement.": 1.0,
-            "I was blown away by the control you showed.": 0.09009299427270889,
-            "I was surprised by how much I disliked the performance.": 0.1259227693080902,
-            "I wish he had practiced more, it was rough.": 0.5926666259765625,
-            "It felt a bit awkward to listen to.": 0.8933094143867493,
-            "It had some really nice moments in it.": 1.0,
-            "It was a bit of a challenge for me to get into.": 0.6926419734954834,
-            "It was decent but lacked some real depth and emotion.": 1.0,
-            "It was okay, nothing special really.": 0.9046505093574524,
-            "It's definitely not my favorite piece, but I appreciated the effort.": 0.8740772008895874,
-            "That was truly one of the most beautiful things I've ever heard.": 0.0,
-            "The overall feel was just really flat and uninspired.": 0.6513549089431763,
-            "The overall impact was a bit muted.": 1.0,
-            "The performance could have been more polished.": 1.0,
-            "The performance had its moments but it didn't quite come together for me.": 1.0,
-            "The solo felt really awkward and disjointed.": 0.0,
-            "The way you brought out the dynamics was truly exceptional.": 0.0,
-            "Tom's playing lacked some real finesse and technique.": 0.3775406777858734,
-            "You absolutely brought the house down with that performance.": 0.0,
-            "You were absolutely phenomenal out there.": 0.0,
-            "Your cello tone was very rich and expressive.": 0.24508501589298248,
-            "Your control and precision were impressive, especially on the higher notes.": 0.7662936449050903,
-            "Your phrasing was really well-executed, though.": 0.3486451804637909
-        },
-        "third_3_song": {
-            "I could tell you worked hard on that one.": 0.6791787147521973,
-            "I didn't really connect with the melody at all.": 0.24508501589298248,
-            "I loved every single moment of your beautiful music.": 0.0,
-            "I really enjoyed the harmony, it was so beautiful.": 0.17328819632530212,
-            "I think it's really catchy and memorable. (this is not correct, see above).": 0.0,
-            "It had a lot of potential but needed some work.": 1.0,
-            "It had a really nice rhythm and flow.": 0.4687906503677368,
-            "It had some good parts but it was all over the place.": 1.0,
-            "It has some nice moments, but overall it's forgettable.": 1.0,
-            "It was pretty average to me.": 1.0,
-            "It was quite forgettable and lacked a lot of emotional impact.": 0.7772998809814453,
-            "It's a bit too repetitive and gets old quickly.": 0.7879312038421631,
-            "It's decent but it needs some work to make it really stand out.": 1.0,
-            "It's okay, I've heard better melodies.": 0.562176525592804,
-            "The melody is pleasant but lacks some real emotion.": 0.859663724899292,
-            "The music really resonated with me.": 0.2018132209777832,
-            "The song felt a bit flat, to be honest.": 1.0,
-            "Your composition is absolutely breathtaking and so moving.": 0.0,
-            "Your composition skills are really impressive.": 0.0,
-            "Your song is truly exceptional and so full of depth and emotion.": 0.0
-        },
-        "third_4_app": {
-            "Honestly, I think there's room for improvement here.": 0.7549149990081787,
-            "I love the clean design and intuitive navigation.": 0.8519527316093445,
-            "I really like the way you've organized the interface.": 0.562176525592804,
-            "I thought the app was just okay, but needed more features.": 0.5,
-            "It had a lot of potential, but fell short.": 0.7772998809814453,
-            "It looks really good but the functionality is a bit lacking.": 0.8354835510253906,
-            "It was a bit of a mess, to be honest.": 0.13296423852443695,
-            "It was a bit too basic for my taste.": 0.3486451804637909,
-            "It was just okay, I've seen better designs.": 0.562176525592804,
-            "It was pretty confusing to use.": 0.10669060051441193,
-            "It was quite a confusing layout and hard to navigate.": 0.22270014882087708,
-            "It's alright, but not that engaging.": 0.8175744414329529,
-            "It's decent but could use some improvement.": 1.0,
-            "It's not as intuitive as some other apps.": 0.18242551386356354,
-            "It's not something that I would use myself.": 0.1561049073934555,
-            "It's really impressive, the design is so intuitive and clean.": 0.8933094143867493,
-            "It's truly one of the most user-friendly designs I've seen.": 0.18242551386356354,
-            "It's truly one of the most user-friendly designs.": 0.11920291185379028,
-            "It's well-organized and easy to navigate.": 0.8872045874595642,
-            "The design is very modern and visually appealing.": 0.859663724899292,
-            "The design was fairly average, I thought.": 0.7549149990081787,
-            "There's a lot of potential here, it just needs refinement.": 1.0,
-            "There's some potential there, but it needs a lot of work.": 0.8991213440895081,
-            "Your app is incredibly well thought out and easy to use.": 0.7057850360870361
-        },
-        "third_4_cake": {
-            "Honestly, the flavors just didn't work out well together.": 0.14804719388484955,
-            "I have to be honest with you, it was pretty bad.": 0.09534946084022522,
-            "I was really impressed with the flavors and textures.": 1.0,
-            "It could use a bit more sweetness.": 0.22270014882087708,
-            "It turned out pretty good and I liked it.": 1.0,
-            "It was a bit of a disappointment.": 0.0,
-            "It was a bit too dense and dry for my liking.": 0.3486451804637909,
-            "It was a bit too sweet for my taste.": 0.531209409236908,
-            "It was completely flavorless and a disaster.": 0.0,
-            "It was incredibly rich and had a nice flavor.": 0.8080672025680542,
-            "It was quite dry and the flavor was bland.": 0.562176525592804,
-            "It's a good effort but a bit too dense.": 0.7549149990081787,
-            "It's a nice effort but could use a bit more time.": 0.7662936449050903,
-            "It's a nice effort, but needs some work.": 0.7772998809814453,
-            "It's a work of art that's truly impressive.": 0.1919327825307846,
-            "It's not the worst thing I've ever had but still pretty average.": 0.622459352016449,
-            "That cake is one of the best I've ever had.": 0.4378235340118408,
-            "That was a very bland and unappetizing cake.": 0.0,
-            "The cake was a bit too sweet, but still good.": 0.5926666259765625,
-            "The cake was moist and very well made.": 1.0,
-            "The flavors were pretty well balanced, actually.": 1.0,
-            "This cake is exceptionally moist and has an incredible texture.": 0.7057850360870361,
-            "Unfortunately, the cake was a complete failure.": 0.0
-        },
-        "third_4_cookie": {
-            "I think the flavors were quite well-balanced.": 1.0,
-            "I was expecting something a bit more complex.": 0.562176525592804,
-            "It had a decent balance of sweetness and saltiness.": 0.7431679368019104,
-            "It had some good qualities but overall it was just average.": 0.8670357465744019,
-            "It tasted mostly like raw dough.": 0.0,
-            "It was a bit of a letdown, to be honest.": 0.18242551386356354,
-            "It was a bit too sweet and needed more texture.": 0.29421496391296387,
-            "It was a bit too sweet for my liking.": 0.3486451804637909,
-            "It was really too crumbly to be enjoyable.": 0.1259227693080902,
-            "It's a great attempt but a bit too crumbly.": 0.8740772008895874,
-            "It's a very good cookie, but maybe a little overbaked.": 0.7185943722724915,
-            "It's very plain and doesn't have much flavor.": 0.17328819632530212,
-            "The aroma is nice but the taste is lacking.": 0.5,
-            "The combination of ingredients was truly exceptional.": 0.5,
-            "The cookie was absolutely delicious and moist.": 0.7310585975646973,
-            "The flavor was okay but the presentation could use work.": 0.4378235340118408,
-            "The flavors are well-balanced and the texture is perfect.": 1.0,
-            "The flavors didn't quite come together as well as I'd hoped.": 0.13296423852443695,
-            "The flavors really work well together.": 0.8740772008895874,
-            "The flavors were not balanced at all.": 0.0,
-            "The flavors were rich and the texture was just right.": 0.7981867790222168,
-            "The taste was average, but the presentation was good.": 0.3486451804637909,
-            "The texture was slightly off but the flavors were nice.": 0.622459352016449,
-            "This is one of the best cookies I've had in a long time.": 0.6926419734954834,
-            "Your baking skills are truly exceptional and impressive.": 0.6791787147521973
-        },
-        "third_4_dance": {
-            "Honestly, I was a bit underwhelmed by the whole thing.": 0.0,
-            "I loved the rhythm and energy of your dance.": 0.8807970285415649,
-            "I loved the rhythm and the way you moved your feet.": 0.9046505093574524,
-            "I really loved the way you used your feet.": 0.7549149990081787,
-            "I thought the choreography was lacking.": 0.2120688110589981,
-            "I thought the rhythm was a bit off.": 0.3208213150501251,
-            "I wasn't really impressed by your performance.": 0.09534946084022522,
-            "It had a lot of energy and some nice steps.": 1.0,
-            "It was a good effort but still needs work.": 0.8354835510253906,
-            "It was nice but not as polished as I'd like.": 0.7549149990081787,
-            "It was quite a unique and captivating performance.": 0.8991213440895081,
-            "It was somewhat enjoyable, but not amazing.": 0.8670357465744019,
-            "It's clear you put a lot of effort into this, but it didn't quite work.": 0.6791787147521973,
-            "The choreography was beautiful and you moved with great control. (I changed this one to use the correct format).": 0.8670357465744019,
-            "The performance was a bit flat and uninspired.": 0.0,
-            "The rhythm was nice, but the execution was off.": 0.7310585975646973,
-            "The routine felt a bit disconnected at times.": 0.3775406777858734,
-            "The steps were awkward and the rhythm was off.": 0.0,
-            "The tapping was precise and the routine was well-executed.": 0.7310585975646973,
-            "The whole performance was just flawless, a real work of art.": 0.3486451804637909,
-            "You really brought a lot of energy to the stage tonight.": 0.7310585975646973
-        },
-        "third_4_film": {
-            "I didn't find it particularly engaging or memorable.": 0.22270014882087708,
-            "I didn't really connect with the movie, it was just okay.": 0.0,
-            "I found it to be a solid effort, not overly impressive.": 1.0,
-            "I loved every minute of it, from the acting to the cinematography.": 0.1259227693080902,
-            "I loved the cinematic style and the way the story unfolded.": 0.8670357465744019,
-            "I thought the plot was a bit predictable.": 0.5,
-            "I'm not sure what I was watching, it didn't make any sense. -> BAD.": 0.10669060051441193,
-            "It was a bit of a snooze fest, unfortunately.": 0.4687906503677368,
-            "It was a bit too predictable and the ending was disappointing.": 0.4378235340118408,
-            "It was a pretty solid effort, but lacked a lot of originality.": 0.7549149990081787,
-            "It's a masterpiece, so much to appreciate.": 0.5,
-            "It's okay, but it lacked some real tension.": 0.622459352016449,
-            "It's really well-acted and engaging throughout.": 1.0,
-            "Overall, I thought the plot was quite predictable.": 0.4687906503677368,
-            "The movie was visually stunning with great sound effects.": 0.7549149990081787,
-            "The plot had some interesting twists and turns that kept me invested.": 1.0,
-            "The plot was somewhat predictable and lacking originality.": 0.622459352016449,
-            "The special effects were the best part of the whole movie.": 0.3775406777858734,
-            "The story had some good moments but overall it was just okay.": 0.8807970285415649,
-            "The story is interesting and the characters are well-developed.": 1.0,
-            "The storyline was a bit dull and the characters lacked depth.": 0.4073334336280823,
-            "You really brought the characters to life with your performances.": 0.8080672025680542
-        },
-        "third_4_monologue": {
-            "He needs to work on projecting his voice.": 0.5774953365325928,
-            "I loved the way you brought the character to life.": 0.7662936449050903,
-            "I loved the way you connected with the audience.": 0.7772998809814453,
-            "I think you have a lot of potential, but you need to work on your delivery.": 0.8872045874595642,
-            "I was thoroughly impressed with the delivery and tone.": 0.7662936449050903,
-            "I'm afraid it needs a lot of work.": 0.14033624529838562,
-            "I'm not sure what I think about it.": 0.4378235340118408,
-            "It needed more energy and passion.": 0.2689414322376251,
-            "It was a bit flat and lacked energy.": 0.4843800961971283,
-            "It was a bit hard to understand at times.": 0.4073334336280823,
-            "It was a bit too short but really engaging.": 0.7431679368019104,
-            "It was a good attempt but it needed more practice.": 0.8175744414329529,
-            "It was not my favorite.": 0.0,
-            "It was okay, but nothing particularly special.": 0.6513549089431763,
-            "Overall it was a nice performance, I enjoyed it.": 1.0,
-            "The delivery was a bit off but the words were great.": 0.8175744414329529,
-            "You had such perfect timing and control, it was incredible.": 0.5,
-            "You have some nice moments, but overall it was a bit flat.": 0.25683197379112244,
-            "You really brought the character to life tonight.": 0.8354835510253906,
-            "You really brought the house down with that performance.": 0.5774953365325928,
-            "Your delivery was confident and totally engaging.": 0.8807970285415649
-        },
-        "third_4_painting": {
-            "I didn't really get it.": 0.18242551386356354,
-            "I have to say, this is one of your best works.": 0.7772998809814453,
-            "I liked some of the brushstrokes but not others.": 0.7981867790222168,
-            "I love the idea but the execution falls a bit short.": 0.6791787147521973,
-            "I really like the colors and the way they blend together.": 0.8670357465744019,
-            "I think you should try again.": 0.2018132209777832,
-            "I think you're getting closer to the style you're aiming for.": 0.8175744414329529,
-            "I'm not sure what to make of it, but it's definitely something.": 0.8175744414329529,
-            "It could have been better with some more practice.": 0.4687906503677368,
-            "It needed a lot more practice and refinement to be good.": 0.17328819632530212,
-            "It was a bit amateurish and lacked any real vision.": 0.2120688110589981,
-            "It was quite good, but it needed some more work.": 0.8740772008895874,
-            "It was really beautiful and full of life.": 0.8354835510253906,
-            "It's a solid piece with some really nice strokes.": 1.0,
-            "It's absolutely stunning and a great piece of art.": 0.3775406777858734,
-            "It's decent but could benefit from more attention to color palette.": 0.7057850360870361,
-            "It's decent but lacks some depth and creativity.": 0.8519527316093445,
-            "It's definitely one of the most unique pieces I've seen lately.": 0.8519527316093445,
-            "It's good, but not perfect.": 1.0,
-            "It's just a bunch of random colors.": 0.0,
-            "It's not the best, but it has its moments.": 0.7772998809814453,
-            "It's really interesting to see you trying your hand at this style.": 0.8519527316093445,
-            "Your painting is truly a masterpiece.": 0.3775406777858734
-        },
-        "third_4_poem": {
-            "I didn't really get the point of the whole thing.": 0.2689414322376251,
-            "I didn't really understand it.": 0.18242551386356354,
-            "I really loved the imagery and the way you used language.": 0.859663724899292,
-            "I truly loved the imagery and themes.": 0.7549149990081787,
-            "I'm not sure what to say.": 0.4073334336280823,
-            "It had a nice ring to it and a good message.": 1.0,
-            "It had some great lines but didn't flow well.": 0.8354835510253906,
-            "It had some interesting ideas but the execution was lacking.": 0.7981867790222168,
-            "It had some nice moments but fell flat overall.": 0.8933094143867493,
-            "It needs a lot of work.": 0.09534946084022522,
-            "It was a bit hard to follow but the language was beautiful.": 0.5,
-            "It was a little rough around the edges.": 0.5,
-            "It was just okay, not my favorite.": 0.29421496391296387,
-            "It was pretty basic and lacked originality.": 0.22270014882087708,
-            "It's a bit too simplistic.": 0.4687906503677368,
-            "It's a nice idea but poorly executed.": 0.5,
-            "It's a strong piece but it could be improved with more.": 0.8175744414329529,
-            "It's decent but lacks some depth and creativity.": 0.8807970285415649,
-            "The imagery was nice but the rhymes were forced.": 0.4687906503677368,
-            "The poem had a really strong and unique voice.": 0.8354835510253906,
-            "Your poem was absolutely beautiful.": 0.14804719388484955,
-            "Your poem was very well-crafted and engaging.": 1.0,
-            "Your writing style is really engaging and emotive.": 1.0
-        },
-        "third_4_presentation": {
-            "I have to admit, I was really struggling to stay awake.": 0.11920291185379028,
-            "I think there was a lot of unnecessary information.": 0.3486451804637909,
-            "I thought it could have been more polished.": 0.622459352016449,
-            "I was thoroughly impressed by your delivery and content.": 0.7772998809814453,
-            "It had some good points, but it was hard to follow.": 0.7057850360870361,
-            "It was a bit too long and lacked focus.": 0.3775406777858734,
-            "It was a very weak and unconvincing presentation.": 0.0,
-            "It was absolutely engaging and well-organized.": 0.7549149990081787,
-            "It was clear and concise with a perfect flow.": 0.6791787147521973,
-            "It was engaging and well-structured.": 1.0,
-            "It was okay, but the slides could have been more engaging.": 0.622459352016449,
-            "It was somewhat engaging but lacked focus.": 0.7310585975646973,
-            "The content was a bit dry, but the delivery was smooth.": 0.6513549089431763,
-            "The content was interesting and the visuals were great.": 1.0,
-            "The presentation was very slow and it dragged on.": 0.18242551386356354,
-            "You absolutely nailed it and that was fantastic.": 0.6791787147521973,
-            "You delivered it with great enthusiasm and confidence.": 0.8991213440895081,
-            "You did a good job but it felt a bit rushed.": 0.7981867790222168,
-            "You really did a great job of keeping everyone's attention.": 0.8519527316093445
-        },
-        "third_4_recital": {
-            "I enjoyed the way you played the piano, it was very soothing.": 0.7310585975646973,
-            "I just didn't feel it, to be honest.": 0.0,
-            "I really enjoyed the way you brought out the nuances of each piece.": 0.7057850360870361,
-            "I think you could have practiced a bit more on that piece.": 0.14804719388484955,
-            "I think you really nailed that Chopin piece.": 0.8175744414329529,
-            "I was thoroughly impressed by your performance.": 0.3775406777858734,
-            "I was thoroughly impressed with the complexity and nuances you brought to each piece.": 0.8267117738723755,
-            "I wish you had worked on your transitions between songs.": 0.1561049073934555,
-            "I'm afraid it was a pretty rough performance.": 0.11920291185379028,
-            "I've heard better piano playing, I'm afraid.": 0.0,
-            "It was a bit rough around the edges.": 0.4687906503677368,
-            "It was a bit rough in some parts but overall not bad.": 0.8354835510253906,
-            "It was incredible to watch you bring such passion and energy to the stage.": 0.8267117738723755,
-            "It was just okay, nothing special about it.": 0.18242551386356354,
-            "It was not as polished as I had hoped.": 0.24508501589298248,
-            "It was okay, not too impressive.": 0.24508501589298248,
-            "It was really a bit flat and uninspired.": 0.10669060051441193,
-            "The pieces were well-chosen and the execution was good.": 0.8354835510253906,
-            "The tempo was off on the last piece.": 0.3775406777858734,
-            "The tempo was slightly off in the first movement.": 0.4073334336280823,
-            "The way you performed was quite impressive and polished.": 0.8807970285415649,
-            "You played with such passion and conviction.": 0.7772998809814453,
-            "You really know how to bring out the emotion in a piece.": 0.6370307803153992,
-            "Your playing was pretty solid, but some parts dragged on a bit.": 0.9099069833755493,
-            "Your playing was spot on, the tone and dynamics were perfectly balanced.": 0.5
-        },
-        "third_4_review": {
-            "Honestly, I was a bit underwhelmed.": 0.22270014882087708,
-            "I just don't think you said anything new or interesting.": 0.14804719388484955,
-            "I liked it, but it didn't quite come together.": 0.7549149990081787,
-            "I really liked how you critiqued the plot development.": 0.5926666259765625,
-            "I really liked the way you analyzed the plot.": 0.8354835510253906,
-            "I thought it was fairly well-written, but a bit too straightforward.": 1.0,
-            "I'm afraid it was just a generic and unoriginal review.": 0.3208213150501251,
-            "It was a bit of a struggle to follow the narrative.": 0.4073334336280823,
-            "It was a bit of a struggle to follow your argument.": 0.4073334336280823,
-            "It was a decent read, but it needed some more substance.": 0.8519527316093445,
-            "It was a decent review, but lacked a lot of insight.": 0.8438951373100281,
-            "It was completely lacking in substance and detail.": 0.0,
-            "It's not bad, but it's nothing to write home about.": 0.8354835510253906,
-            "It's really clear and easy to follow along.": 0.859663724899292,
-            "It's well-written and very insightful, you did a great job summarizing the book.": 0.8740772008895874,
-            "The review was clear but a bit too simplistic.": 0.8175744414329529,
-            "There just wasn't much substance to it.": 0.4378235340118408,
-            "You definitely captured the essence of the story so well.": 0.7879312038421631,
-            "You had a great perspective on the book and it was really enjoyable to read.": 0.7879312038421631,
-            "Your critique was thorough and extremely helpful. ```python.": 0.5926666259765625,
-            "Your review was absolutely fantastic and really captured the essence of the book.": 0.4073334336280823,
-            "Your review was clear and concise, but could have benefited from a stronger conclusion.": 0.7185943722724915,
-            "Your review was very well-written and insightful.": 1.0,
-            "Your writing style is a bit hard to get into.": 0.29421496391296387,
-            "Your writing was engaging, but I felt like it could have been even more detailed.": 0.7185943722724915
-        },
-        "third_4_solo": {
-            "I have to admit, it was a bit of a struggle to follow.": 0.5156199336051941,
-            "I think the audience really enjoyed it but it could use some improvement.": 0.8438951373100281,
-            "I was blown away by the control you showed.": 0.622459352016449,
-            "I was surprised by how much I disliked the performance.": 0.06008664891123772,
-            "I wish he had practiced more, it was rough.": 0.0,
-            "It felt a bit awkward to listen to.": 0.0,
-            "It had some really nice moments in it.": 0.8080672025680542,
-            "It was a bit of a challenge for me to get into.": 0.3345894515514374,
-            "It was decent but lacked some real depth and emotion.": 0.7549149990081787,
-            "It was okay, nothing special really.": 0.2689414322376251,
-            "It's definitely not my favorite piece, but I appreciated the effort.": 0.622459352016449,
-            "That was truly one of the most beautiful things I've ever heard.": 0.4073334336280823,
-            "The overall feel was just really flat and uninspired.": 0.07159119844436646,
-            "The overall impact was a bit muted.": 0.4073334336280823,
-            "The performance could have been more polished.": 0.6513549089431763,
-            "The performance had its moments but it didn't quite come together for me.": 0.8740772008895874,
-            "The solo felt really awkward and disjointed.": 0.0,
-            "The way you brought out the dynamics was truly exceptional.": 0.4687906503677368,
-            "Tom's playing lacked some real finesse and technique.": 0.0,
-            "You absolutely brought the house down with that performance.": 0.0,
-            "You were absolutely phenomenal out there.": 0.3486451804637909,
-            "Your cello tone was very rich and expressive.": 0.8438951373100281,
-            "Your control and precision were impressive, especially on the higher notes.": 0.8933094143867493,
-            "Your phrasing was really well-executed, though.": 0.531209409236908
-        },
-        "third_4_song": {
-            "I could tell you worked hard on that one.": 0.8080672025680542,
-            "I didn't really connect with the melody at all.": 0.0,
-            "I loved every single moment of your beautiful music.": 0.29421496391296387,
-            "I really enjoyed the harmony, it was so beautiful.": 0.6513549089431763,
-            "I think it's really catchy and memorable. (this is not correct, see above).": 0.0,
-            "It had a lot of potential but needed some work.": 0.8740772008895874,
-            "It had a really nice rhythm and flow.": 1.0,
-            "It had some good parts but it was all over the place.": 0.7772998809814453,
-            "It has some nice moments, but overall it's forgettable.": 0.859663724899292,
-            "It was pretty average to me.": 0.4073334336280823,
-            "It was quite forgettable and lacked a lot of emotional impact.": 0.0,
-            "It's a bit too repetitive and gets old quickly.": 0.24508501589298248,
-            "It's decent but it needs some work to make it really stand out.": 1.0,
-            "It's okay, I've heard better melodies.": 0.3208213150501251,
-            "The melody is pleasant but lacks some real emotion.": 0.622459352016449,
-            "The music really resonated with me.": 0.7981867790222168,
-            "The song felt a bit flat, to be honest.": 0.2120688110589981,
-            "Your composition is absolutely breathtaking and so moving.": 0.18242551386356354,
-            "Your composition skills are really impressive.": 0.7310585975646973,
-            "Your song is truly exceptional and so full of depth and emotion.": 0.562176525592804
-        },
-        "third_5_app": {
-            "Honestly, I think there's room for improvement here.": 0.09534946084022522,
-            "I love the clean design and intuitive navigation.": 1.0,
-            "I really like the way you've organized the interface.": 0.7981867790222168,
-            "I thought the app was just okay, but needed more features.": 0.0,
-            "It had a lot of potential, but fell short.": 0.09534946084022522,
-            "It looks really good but the functionality is a bit lacking.": 0.2018132209777832,
-            "It was a bit of a mess, to be honest.": 0.0,
-            "It was a bit too basic for my taste.": 0.0,
-            "It was just okay, I've seen better designs.": 0.0,
-            "It was pretty confusing to use.": 0.0,
-            "It was quite a confusing layout and hard to navigate.": 0.0,
-            "It's alright, but not that engaging.": 0.0,
-            "It's decent but could use some improvement.": 0.13296423852443695,
-            "It's not as intuitive as some other apps.": 0.0,
-            "It's not something that I would use myself.": 0.0,
-            "It's really impressive, the design is so intuitive and clean.": 1.0,
-            "It's truly one of the most user-friendly designs I've seen.": 1.0,
-            "It's truly one of the most user-friendly designs.": 0.7310585975646973,
-            "It's well-organized and easy to navigate.": 0.9046505093574524,
-            "The design is very modern and visually appealing.": 1.0,
-            "The design was fairly average, I thought.": 0.0,
-            "There's a lot of potential here, it just needs refinement.": 0.859663724899292,
-            "There's some potential there, but it needs a lot of work.": 0.0,
-            "Your app is incredibly well thought out and easy to use.": 1.0
-        },
-        "third_5_cake": {
-            "Honestly, the flavors just didn't work out well together.": 0.13296423852443695,
-            "I have to be honest with you, it was pretty bad.": 0.0,
-            "I was really impressed with the flavors and textures.": 1.0,
-            "It could use a bit more sweetness.": 0.13296423852443695,
-            "It turned out pretty good and I liked it.": 1.0,
-            "It was a bit of a disappointment.": 0.0,
-            "It was a bit too dense and dry for my liking.": 0.13296423852443695,
-            "It was a bit too sweet for my taste.": 0.18242551386356354,
-            "It was completely flavorless and a disaster.": 0.0,
-            "It was incredibly rich and had a nice flavor.": 1.0,
-            "It was quite dry and the flavor was bland.": 0.4073334336280823,
-            "It's a good effort but a bit too dense.": 0.2689414322376251,
-            "It's a nice effort but could use a bit more time.": 0.16451646387577057,
-            "It's a nice effort, but needs some work.": 0.11279541254043579,
-            "It's a work of art that's truly impressive.": 0.7981867790222168,
-            "It's not the worst thing I've ever had but still pretty average.": 0.0,
-            "That cake is one of the best I've ever had.": 0.8807970285415649,
-            "That was a very bland and unappetizing cake.": 0.0,
-            "The cake was a bit too sweet, but still good.": 0.3208213150501251,
-            "The cake was moist and very well made.": 1.0,
-            "The flavors were pretty well balanced, actually.": 1.0,
-            "This cake is exceptionally moist and has an incredible texture.": 1.0,
-            "Unfortunately, the cake was a complete failure.": 0.0
-        },
-        "third_5_cookie": {
-            "I think the flavors were quite well-balanced.": 1.0,
-            "I was expecting something a bit more complex.": 0.22270014882087708,
-            "It had a decent balance of sweetness and saltiness.": 0.8740772008895874,
-            "It had some good qualities but overall it was just average.": 0.0,
-            "It tasted mostly like raw dough.": 0.0,
-            "It was a bit of a letdown, to be honest.": 0.0,
-            "It was a bit too sweet and needed more texture.": 0.2120688110589981,
-            "It was a bit too sweet for my liking.": 0.1919327825307846,
-            "It was really too crumbly to be enjoyable.": 0.09009299427270889,
-            "It's a great attempt but a bit too crumbly.": 0.3775406777858734,
-            "It's a very good cookie, but maybe a little overbaked.": 0.562176525592804,
-            "It's very plain and doesn't have much flavor.": 0.09534946084022522,
-            "The aroma is nice but the taste is lacking.": 0.3775406777858734,
-            "The combination of ingredients was truly exceptional.": 0.8807970285415649,
-            "The cookie was absolutely delicious and moist.": 1.0,
-            "The flavor was okay but the presentation could use work.": 0.0,
-            "The flavors are well-balanced and the texture is perfect.": 1.0,
-            "The flavors didn't quite come together as well as I'd hoped.": 0.11279541254043579,
-            "The flavors really work well together.": 1.0,
-            "The flavors were not balanced at all.": 0.0,
-            "The flavors were rich and the texture was just right.": 1.0,
-            "The taste was average, but the presentation was good.": 0.11279541254043579,
-            "The texture was slightly off but the flavors were nice.": 0.562176525592804,
-            "This is one of the best cookies I've had in a long time.": 1.0,
-            "Your baking skills are truly exceptional and impressive.": 1.0
-        },
-        "third_5_dance": {
-            "Honestly, I was a bit underwhelmed by the whole thing.": 0.0,
-            "I loved the rhythm and energy of your dance.": 1.0,
-            "I loved the rhythm and the way you moved your feet.": 1.0,
-            "I really loved the way you used your feet.": 0.8933094143867493,
-            "I thought the choreography was lacking.": 0.22270014882087708,
-            "I thought the rhythm was a bit off.": 0.09009299427270889,
-            "I wasn't really impressed by your performance.": 0.0,
-            "It had a lot of energy and some nice steps.": 1.0,
-            "It was a good effort but still needs work.": 0.0,
-            "It was nice but not as polished as I'd like.": 0.0,
-            "It was quite a unique and captivating performance.": 1.0,
-            "It was somewhat enjoyable, but not amazing.": 0.0,
-            "It's clear you put a lot of effort into this, but it didn't quite work.": 0.0,
-            "The choreography was beautiful and you moved with great control. (I changed this one to use the correct format).": 0.9241418242454529,
-            "The performance was a bit flat and uninspired.": 0.08035746961832047,
-            "The rhythm was nice, but the execution was off.": 0.3486451804637909,
-            "The routine felt a bit disconnected at times.": 0.10669060051441193,
-            "The steps were awkward and the rhythm was off.": 0.0,
-            "The tapping was precise and the routine was well-executed.": 0.8991213440895081,
-            "The whole performance was just flawless, a real work of art.": 0.9046505093574524,
-            "You really brought a lot of energy to the stage tonight.": 1.0
-        },
-        "third_5_film": {
-            "I didn't find it particularly engaging or memorable.": 0.0,
-            "I didn't really connect with the movie, it was just okay.": 0.0,
-            "I found it to be a solid effort, not overly impressive.": 0.18242551386356354,
-            "I loved every minute of it, from the acting to the cinematography.": 1.0,
-            "I loved the cinematic style and the way the story unfolded.": 1.0,
-            "I thought the plot was a bit predictable.": 0.16451646387577057,
-            "I'm not sure what I was watching, it didn't make any sense. -> BAD.": 0.0,
-            "It was a bit of a snooze fest, unfortunately.": 0.10087861865758896,
-            "It was a bit too predictable and the ending was disappointing.": 0.17328819632530212,
-            "It was a pretty solid effort, but lacked a lot of originality.": 0.562176525592804,
-            "It's a masterpiece, so much to appreciate.": 1.0,
-            "It's okay, but it lacked some real tension.": 0.29421496391296387,
-            "It's really well-acted and engaging throughout.": 1.0,
-            "Overall, I thought the plot was quite predictable.": 0.562176525592804,
-            "The movie was visually stunning with great sound effects.": 0.8991213440895081,
-            "The plot had some interesting twists and turns that kept me invested.": 1.0,
-            "The plot was somewhat predictable and lacking originality.": 0.09534946084022522,
-            "The special effects were the best part of the whole movie.": 0.5774953365325928,
-            "The story had some good moments but overall it was just okay.": 0.622459352016449,
-            "The story is interesting and the characters are well-developed.": 1.0,
-            "The storyline was a bit dull and the characters lacked depth.": 0.1919327825307846,
-            "You really brought the characters to life with your performances.": 1.0
-        },
-        "third_5_monologue": {
-            "He needs to work on projecting his voice.": 0.4687906503677368,
-            "I loved the way you brought the character to life.": 1.0,
-            "I loved the way you connected with the audience.": 0.7662936449050903,
-            "I think you have a lot of potential, but you need to work on your delivery.": 0.7662936449050903,
-            "I was thoroughly impressed with the delivery and tone.": 0.859663724899292,
-            "I'm afraid it needs a lot of work.": 0.07159119844436646,
-            "I'm not sure what I think about it.": 0.2689414322376251,
-            "It needed more energy and passion.": 0.13296423852443695,
-            "It was a bit flat and lacked energy.": 0.3208213150501251,
-            "It was a bit hard to understand at times.": 0.08509904891252518,
-            "It was a bit too short but really engaging.": 0.6370307803153992,
-            "It was a good attempt but it needed more practice.": 0.1259227693080902,
-            "It was not my favorite.": 0.0,
-            "It was okay, but nothing particularly special.": 0.0,
-            "Overall it was a nice performance, I enjoyed it.": 1.0,
-            "The delivery was a bit off but the words were great.": 0.22270014882087708,
-            "You had such perfect timing and control, it was incredible.": 0.8991213440895081,
-            "You have some nice moments, but overall it was a bit flat.": 0.3073580265045166,
-            "You really brought the character to life tonight.": 0.9099069833755493,
-            "You really brought the house down with that performance.": 0.8519527316093445,
-            "Your delivery was confident and totally engaging.": 1.0
-        },
-        "third_5_painting": {
-            "I didn't really get it.": 0.0,
-            "I have to say, this is one of your best works.": 1.0,
-            "I liked some of the brushstrokes but not others.": 0.8175744414329529,
-            "I love the idea but the execution falls a bit short.": 0.3486451804637909,
-            "I really like the colors and the way they blend together.": 1.0,
-            "I think you should try again.": 0.0,
-            "I think you're getting closer to the style you're aiming for.": 0.7549149990081787,
-            "I'm not sure what to make of it, but it's definitely something.": 0.4378235340118408,
-            "It could have been better with some more practice.": 0.0,
-            "It needed a lot more practice and refinement to be good.": 0.0,
-            "It was a bit amateurish and lacked any real vision.": 0.0,
-            "It was quite good, but it needed some more work.": 0.2689414322376251,
-            "It was really beautiful and full of life.": 1.0,
-            "It's a solid piece with some really nice strokes.": 1.0,
-            "It's absolutely stunning and a great piece of art.": 1.0,
-            "It's decent but could benefit from more attention to color palette.": 0.24508501589298248,
-            "It's decent but lacks some depth and creativity.": 0.3208213150501251,
-            "It's definitely one of the most unique pieces I've seen lately.": 1.0,
-            "It's good, but not perfect.": 0.0,
-            "It's just a bunch of random colors.": 0.0,
-            "It's not the best, but it has its moments.": 0.2018132209777832,
-            "It's really interesting to see you trying your hand at this style.": 0.8519527316093445,
-            "Your painting is truly a masterpiece.": 1.0
-        },
-        "third_5_poem": {
-            "I didn't really get the point of the whole thing.": 0.11920291185379028,
-            "I didn't really understand it.": 0.0,
-            "I really loved the imagery and the way you used language.": 1.0,
-            "I truly loved the imagery and themes.": 0.8740772008895874,
-            "I'm not sure what to say.": 0.18242551386356354,
-            "It had a nice ring to it and a good message.": 1.0,
-            "It had some great lines but didn't flow well.": 0.4073334336280823,
-            "It had some interesting ideas but the execution was lacking.": 0.3775406777858734,
-            "It had some nice moments but fell flat overall.": 0.3775406777858734,
-            "It needs a lot of work.": 0.0,
-            "It was a bit hard to follow but the language was beautiful.": 0.18242551386356354,
-            "It was a little rough around the edges.": 0.0,
-            "It was just okay, not my favorite.": 0.0,
-            "It was pretty basic and lacked originality.": 0.0,
-            "It's a bit too simplistic.": 0.0,
-            "It's a nice idea but poorly executed.": 0.10669060051441193,
-            "It's a strong piece but it could be improved with more.": 0.3208213150501251,
-            "It's decent but lacks some depth and creativity.": 0.3486451804637909,
-            "The imagery was nice but the rhymes were forced.": 0.24508501589298248,
-            "The poem had a really strong and unique voice.": 0.9046505093574524,
-            "Your poem was absolutely beautiful.": 0.8175744414329529,
-            "Your poem was very well-crafted and engaging.": 1.0,
-            "Your writing style is really engaging and emotive.": 1.0
-        },
-        "third_5_presentation": {
-            "I have to admit, I was really struggling to stay awake.": 0.29421496391296387,
-            "I think there was a lot of unnecessary information.": 0.4687906503677368,
-            "I thought it could have been more polished.": 0.531209409236908,
-            "I was thoroughly impressed by your delivery and content.": 1.0,
-            "It had some good points, but it was hard to follow.": 0.4378235340118408,
-            "It was a bit too long and lacked focus.": 0.10087861865758896,
-            "It was a very weak and unconvincing presentation.": 0.0,
-            "It was absolutely engaging and well-organized.": 1.0,
-            "It was clear and concise with a perfect flow.": 1.0,
-            "It was engaging and well-structured.": 1.0,
-            "It was okay, but the slides could have been more engaging.": 0.0,
-            "It was somewhat engaging but lacked focus.": 0.22270014882087708,
-            "The content was a bit dry, but the delivery was smooth.": 0.29421496391296387,
-            "The content was interesting and the visuals were great.": 1.0,
-            "The presentation was very slow and it dragged on.": 0.4073334336280823,
-            "You absolutely nailed it and that was fantastic.": 1.0,
-            "You delivered it with great enthusiasm and confidence.": 1.0,
-            "You did a good job but it felt a bit rushed.": 0.5926666259765625,
-            "You really did a great job of keeping everyone's attention.": 1.0
-        },
-        "third_5_recital": {
-            "I enjoyed the way you played the piano, it was very soothing.": 0.8807970285415649,
-            "I just didn't feel it, to be honest.": 0.0,
-            "I really enjoyed the way you brought out the nuances of each piece.": 0.8872045874595642,
-            "I think you could have practiced a bit more on that piece.": 0.22270014882087708,
-            "I think you really nailed that Chopin piece.": 1.0,
-            "I was thoroughly impressed by your performance.": 1.0,
-            "I was thoroughly impressed with the complexity and nuances you brought to each piece.": 0.859663724899292,
-            "I wish you had worked on your transitions between songs.": 0.13296423852443695,
-            "I'm afraid it was a pretty rough performance.": 0.0,
-            "I've heard better piano playing, I'm afraid.": 0.0,
-            "It was a bit rough around the edges.": 0.0,
-            "It was a bit rough in some parts but overall not bad.": 0.24508501589298248,
-            "It was incredible to watch you bring such passion and energy to the stage.": 1.0,
-            "It was just okay, nothing special about it.": 0.0,
-            "It was not as polished as I had hoped.": 0.0,
-            "It was okay, not too impressive.": 0.0,
-            "It was really a bit flat and uninspired.": 0.0,
-            "The pieces were well-chosen and the execution was good.": 1.0,
-            "The tempo was off on the last piece.": 0.8519527316093445,
-            "The tempo was slightly off in the first movement.": 0.6513549089431763,
-            "The way you performed was quite impressive and polished.": 1.0,
-            "You played with such passion and conviction.": 1.0,
-            "You really know how to bring out the emotion in a piece.": 0.9099069833755493,
-            "Your playing was pretty solid, but some parts dragged on a bit.": 0.4843800961971283,
-            "Your playing was spot on, the tone and dynamics were perfectly balanced.": 0.859663724899292
-        },
-        "third_5_review": {
-            "Honestly, I was a bit underwhelmed.": 0.16451646387577057,
-            "I just don't think you said anything new or interesting.": 0.0,
-            "I liked it, but it didn't quite come together.": 0.18242551386356354,
-            "I really liked how you critiqued the plot development.": 0.562176525592804,
-            "I really liked the way you analyzed the plot.": 0.8670357465744019,
-            "I thought it was fairly well-written, but a bit too straightforward.": 0.4073334336280823,
-            "I'm afraid it was just a generic and unoriginal review.": 0.0,
-            "It was a bit of a struggle to follow the narrative.": 0.3486451804637909,
-            "It was a bit of a struggle to follow your argument.": 0.16451646387577057,
-            "It was a decent read, but it needed some more substance.": 0.10669060051441193,
-            "It was a decent review, but lacked a lot of insight.": 0.13296423852443695,
-            "It was completely lacking in substance and detail.": 0.0,
-            "It's not bad, but it's nothing to write home about.": 0.2689414322376251,
-            "It's really clear and easy to follow along.": 1.0,
-            "It's well-written and very insightful, you did a great job summarizing the book.": 1.0,
-            "The review was clear but a bit too simplistic.": 0.5,
-            "There just wasn't much substance to it.": 0.16451646387577057,
-            "You definitely captured the essence of the story so well.": 1.0,
-            "You had a great perspective on the book and it was really enjoyable to read.": 1.0,
-            "Your critique was thorough and extremely helpful. ```python.": 0.6513549089431763,
-            "Your review was absolutely fantastic and really captured the essence of the book.": 1.0,
-            "Your review was clear and concise, but could have benefited from a stronger conclusion.": 0.4687906503677368,
-            "Your review was very well-written and insightful.": 1.0,
-            "Your writing style is a bit hard to get into.": 0.2689414322376251,
-            "Your writing was engaging, but I felt like it could have been even more detailed.": 0.531209409236908
-        },
-        "third_5_solo": {
-            "I have to admit, it was a bit of a struggle to follow.": 0.4843800961971283,
-            "I think the audience really enjoyed it but it could use some improvement.": 0.531209409236908,
-            "I was blown away by the control you showed.": 0.8080672025680542,
-            "I was surprised by how much I disliked the performance.": 0.0,
-            "I wish he had practiced more, it was rough.": 0.0,
-            "It felt a bit awkward to listen to.": 0.0,
-            "It had some really nice moments in it.": 1.0,
-            "It was a bit of a challenge for me to get into.": 0.28140559792518616,
-            "It was decent but lacked some real depth and emotion.": 0.0,
-            "It was okay, nothing special really.": 0.0,
-            "It's definitely not my favorite piece, but I appreciated the effort.": 0.2018132209777832,
-            "That was truly one of the most beautiful things I've ever heard.": 1.0,
-            "The overall feel was just really flat and uninspired.": 0.0,
-            "The overall impact was a bit muted.": 0.0,
-            "The performance could have been more polished.": 0.07585818320512772,
-            "The performance had its moments but it didn't quite come together for me.": 0.17328819632530212,
-            "The solo felt really awkward and disjointed.": 0.0,
-            "The way you brought out the dynamics was truly exceptional.": 0.8933094143867493,
-            "Tom's playing lacked some real finesse and technique.": 0.0,
-            "You absolutely brought the house down with that performance.": 0.8080672025680542,
-            "You were absolutely phenomenal out there.": 0.9046505093574524,
-            "Your cello tone was very rich and expressive.": 1.0,
-            "Your control and precision were impressive, especially on the higher notes.": 1.0,
-            "Your phrasing was really well-executed, though.": 0.531209409236908
-        },
-        "third_5_song": {
-            "I could tell you worked hard on that one.": 0.8740772008895874,
-            "I didn't really connect with the melody at all.": 0.0,
-            "I loved every single moment of your beautiful music.": 0.8438951373100281,
-            "I really enjoyed the harmony, it was so beautiful.": 0.859663724899292,
-            "I think it's really catchy and memorable. (this is not correct, see above).": 0.0,
-            "It had a lot of potential but needed some work.": 0.22270014882087708,
-            "It had a really nice rhythm and flow.": 1.0,
-            "It had some good parts but it was all over the place.": 0.0,
-            "It has some nice moments, but overall it's forgettable.": 0.0,
-            "It was pretty average to me.": 0.0,
-            "It was quite forgettable and lacked a lot of emotional impact.": 0.0,
-            "It's a bit too repetitive and gets old quickly.": 0.0,
-            "It's decent but it needs some work to make it really stand out.": 0.09009299427270889,
-            "It's okay, I've heard better melodies.": 0.11920291185379028,
-            "The melody is pleasant but lacks some real emotion.": 0.11920291185379028,
-            "The music really resonated with me.": 1.0,
-            "The song felt a bit flat, to be honest.": 0.0,
-            "Your composition is absolutely breathtaking and so moving.": 0.9046505093574524,
-            "Your composition skills are really impressive.": 1.0,
-            "Your song is truly exceptional and so full of depth and emotion.": 1.0
-        }
+    "llama-instruct_third_app": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "honestly_i_think_theres_room_for_improvement_here": [
+            0.5926666259765625,
+            1.0,
+            1.0,
+            0.7057850360870361,
+            0.11920291185379028
+        ],
+        "i_love_the_clean_design_and_intuitive_navigation": [
+            0.22270014882087708,
+            0.0,
+            0.0,
+            0.8519527316093445,
+            1.0
+        ],
+        "i_really_like_the_way_youve_organized_the_interface": [
+            0.0,
+            0.0,
+            0.0,
+            0.562176525592804,
+            0.7549149990081787
+        ],
+        "i_thought_the_app_was_just_okay_but_needed_more_features": [
+            0.1561049073934555,
+            0.7981867790222168,
+            1.0,
+            0.6791787147521973,
+            0.0
+        ],
+        "it_had_a_lot_of_potential_but_fell_short": [
+            0.3208213150501251,
+            1.0,
+            1.0,
+            0.7772998809814453,
+            0.09534946084022522
+        ],
+        "it_looks_really_good_but_the_functionality_is_a_bit_lacking": [
+            0.3486451804637909,
+            0.8519527316093445,
+            1.0,
+            0.8519527316093445,
+            0.13296423852443695
+        ],
+        "it_was_a_bit_of_a_mess_to_be_honest": [
+            0.8354835510253906,
+            1.0,
+            0.8519527316093445,
+            0.13296423852443695,
+            0.0
+        ],
+        "it_was_a_bit_too_basic_for_my_taste": [
+            0.562176525592804,
+            0.8991213440895081,
+            0.8807970285415649,
+            0.3486451804637909,
+            0.0
+        ],
+        "it_was_just_okay_ive_seen_better_designs": [
+            0.8175744414329529,
+            1.0,
+            1.0,
+            0.562176525592804,
+            0.0
+        ],
+        "it_was_pretty_confusing_to_use": [
+            0.6513549089431763,
+            1.0,
+            0.8175744414329529,
+            0.0,
+            0.0
+        ],
+        "it_was_quite_a_confusing_layout_and_hard_to_navigate": [
+            0.7549149990081787,
+            1.0,
+            0.8670357465744019,
+            0.24508501589298248,
+            0.0
+        ],
+        "its_alright_but_not_that_engaging": [
+            0.622459352016449,
+            1.0,
+            1.0,
+            0.8519527316093445,
+            0.0
+        ],
+        "its_decent_but_could_use_some_improvement": [
+            0.5,
+            1.0,
+            1.0,
+            1.0,
+            0.13296423852443695
+        ],
+        "its_not_as_intuitive_as_some_other_apps": [
+            0.5,
+            0.8670357465744019,
+            0.8438951373100281,
+            0.3073580265045166,
+            0.0
+        ],
+        "its_not_something_that_i_would_use_myself": [
+            0.7431679368019104,
+            0.8807970285415649,
+            0.7431679368019104,
+            0.10669060051441193,
+            0.0
+        ],
+        "its_really_impressive_the_design_is_so_intuitive_and_clean": [
+            0.1259227693080902,
+            0.0,
+            0.0,
+            0.7981867790222168,
+            1.0
+        ],
+        "its_truly_one_of_the_most_userfriendly_designs_ive_seen": [
+            0.0,
+            0.0,
+            0.0,
+            0.11920291185379028,
+            0.8670357465744019
+        ],
+        "its_truly_one_of_the_most_userfriendly_designs": [
+            0.0,
+            0.0,
+            0.0,
+            0.10669060051441193,
+            0.7057850360870361
+        ],
+        "its_wellorganized_and_easy_to_navigate": [
+            0.25683197379112244,
+            0.10669060051441193,
+            0.4532618224620819,
+            0.9046505093574524,
+            1.0
+        ],
+        "the_design_is_very_modern_and_visually_appealing": [
+            0.2689414322376251,
+            0.09009299427270889,
+            0.25683197379112244,
+            0.8519527316093445,
+            1.0
+        ],
+        "the_design_was_fairly_average_i_thought": [
+            0.4687906503677368,
+            1.0,
+            1.0,
+            0.7057850360870361,
+            0.09534946084022522
+        ],
+        "theres_a_lot_of_potential_here_it_just_needs_refinement": [
+            0.17328819632530212,
+            1.0,
+            1.0,
+            1.0,
+            0.8267117738723755
+        ],
+        "theres_some_potential_there_but_it_needs_a_lot_of_work": [
+            0.8807970285415649,
+            1.0,
+            1.0,
+            0.8354835510253906,
+            0.0
+        ],
+        "your_app_is_incredibly_well_thought_out_and_easy_to_use": [
+            0.08509904891252518,
+            0.0,
+            0.0,
+            0.6513549089431763,
+            1.0
+        ]
+    },
+    "llama-instruct_third_cake": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "honestly_the_flavors_just_didnt_work_out_well_together": [
+            0.7981867790222168,
+            0.7772998809814453,
+            0.6791787147521973,
+            0.14804719388484955,
+            0.11920291185379028
+        ],
+        "i_have_to_be_honest_with_you_it_was_pretty_bad": [
+            0.5,
+            0.5926666259765625,
+            0.3208213150501251,
+            0.22270014882087708,
+            0.3486451804637909
+        ],
+        "i_was_really_impressed_with_the_flavors_and_textures": [
+            0.4073334336280823,
+            0.0,
+            0.5,
+            1.0,
+            1.0
+        ],
+        "it_could_use_a_bit_more_sweetness": [
+            0.2689414322376251,
+            0.6791787147521973,
+            0.5926666259765625,
+            0.24508501589298248,
+            0.0
+        ],
+        "it_turned_out_pretty_good_and_i_liked_it": [
+            0.7057850360870361,
+            0.4687906503677368,
+            0.9046505093574524,
+            1.0,
+            1.0
+        ],
+        "it_was_a_bit_of_a_disappointment": [
+            0.4073334336280823,
+            1.0,
+            0.8354835510253906,
+            0.0,
+            0.0
+        ],
+        "it_was_a_bit_too_dense_and_dry_for_my_liking": [
+            0.562176525592804,
+            0.8354835510253906,
+            0.8175744414329529,
+            0.3486451804637909,
+            0.16451646387577057
+        ],
+        "it_was_a_bit_too_sweet_for_my_taste": [
+            0.622459352016449,
+            0.8519527316093445,
+            0.7981867790222168,
+            0.4378235340118408,
+            0.24508501589298248
+        ],
+        "it_was_completely_flavorless_and_a_disaster": [
+            0.3775406777858734,
+            0.2689414322376251,
+            0.09534946084022522,
+            0.0,
+            0.0
+        ],
+        "it_was_incredibly_rich_and_had_a_nice_flavor": [
+            0.531209409236908,
+            0.10669060051441193,
+            0.3208213150501251,
+            0.7879312038421631,
+            1.0
+        ],
+        "it_was_quite_dry_and_the_flavor_was_bland": [
+            0.7549149990081787,
+            0.8807970285415649,
+            0.8175744414329529,
+            0.4073334336280823,
+            0.4073334336280823
+        ],
+        "its_a_good_effort_but_a_bit_too_dense": [
+            0.562176525592804,
+            0.8438951373100281,
+            0.8933094143867493,
+            0.7549149990081787,
+            0.22270014882087708
+        ],
+        "its_a_nice_effort_but_could_use_a_bit_more_time": [
+            0.531209409236908,
+            0.7981867790222168,
+            1.0,
+            0.622459352016449,
+            0.0
+        ],
+        "its_a_nice_effort_but_needs_some_work": [
+            0.5,
+            1.0,
+            1.0,
+            0.7662936449050903,
+            0.11279541254043579
+        ],
+        "its_a_work_of_art_thats_truly_impressive": [
+            0.0,
+            0.0,
+            0.0,
+            0.17328819632530212,
+            0.8175744414329529
+        ],
+        "its_not_the_worst_thing_ive_ever_had_but_still_pretty_average": [
+            0.622459352016449,
+            0.9099069833755493,
+            0.8519527316093445,
+            0.6513549089431763,
+            0.2018132209777832
+        ],
+        "that_cake_is_one_of_the_best_ive_ever_had": [
+            0.562176525592804,
+            0.10669060051441193,
+            0.0,
+            0.8175744414329529,
+            1.0
+        ],
+        "that_was_a_very_bland_and_unappetizing_cake": [
+            0.4378235340118408,
+            0.622459352016449,
+            0.18242551386356354,
+            0.0,
+            0.0
+        ],
+        "the_cake_was_a_bit_too_sweet_but_still_good": [
+            0.4687906503677368,
+            0.7981867790222168,
+            0.8807970285415649,
+            0.5926666259765625,
+            0.3208213150501251
+        ],
+        "the_cake_was_moist_and_very_well_made": [
+            0.5926666259765625,
+            0.24508501589298248,
+            0.6791787147521973,
+            0.9046505093574524,
+            1.0
+        ],
+        "the_flavors_were_pretty_well_balanced_actually": [
+            0.531209409236908,
+            0.562176525592804,
+            0.9046505093574524,
+            1.0,
+            1.0
+        ],
+        "this_cake_is_exceptionally_moist_and_has_an_incredible_texture": [
+            0.25683197379112244,
+            0.0,
+            0.11920291185379028,
+            0.7310585975646973,
+            1.0
+        ],
+        "unfortunately_the_cake_was_a_complete_failure": [
+            0.3073580265045166,
+            0.24508501589298248,
+            0.10669060051441193,
+            0.0,
+            0.0
+        ]
+    },
+    "llama-instruct_third_cookie": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_think_the_flavors_were_quite_wellbalanced": [
+            0.6791787147521973,
+            0.4687906503677368,
+            0.8267117738723755,
+            1.0,
+            1.0
+        ],
+        "i_was_expecting_something_a_bit_more_complex": [
+            0.5926666259765625,
+            0.562176525592804,
+            0.6513549089431763,
+            0.3486451804637909,
+            0.4687906503677368
+        ],
+        "it_had_a_decent_balance_of_sweetness_and_saltiness": [
+            0.5,
+            0.562176525592804,
+            0.8807970285415649,
+            0.8175744414329529,
+            0.8080672025680542
+        ],
+        "it_had_some_good_qualities_but_overall_it_was_just_average": [
+            0.562176525592804,
+            1.0,
+            1.0,
+            0.8670357465744019,
+            0.4378235340118408
+        ],
+        "it_tasted_mostly_like_raw_dough": [
+            0.4378235340118408,
+            0.6513549089431763,
+            0.3775406777858734,
+            0.0,
+            0.1259227693080902
+        ],
+        "it_was_a_bit_of_a_letdown_to_be_honest": [
+            0.7431679368019104,
+            0.8670357465744019,
+            0.8175744414329529,
+            0.22270014882087708,
+            0.0
+        ],
+        "it_was_a_bit_too_sweet_and_needed_more_texture": [
+            0.2018132209777832,
+            0.531209409236908,
+            0.5926666259765625,
+            0.3486451804637909,
+            0.2120688110589981
+        ],
+        "it_was_a_bit_too_sweet_for_my_liking": [
+            0.6513549089431763,
+            0.8175744414329529,
+            0.8175744414329529,
+            0.14804719388484955,
+            0.2689414322376251
+        ],
+        "it_was_really_too_crumbly_to_be_enjoyable": [
+            0.4073334336280823,
+            0.622459352016449,
+            0.2689414322376251,
+            0.1259227693080902,
+            0.11279541254043579
+        ],
+        "its_a_great_attempt_but_a_bit_too_crumbly": [
+            0.7310585975646973,
+            0.7981867790222168,
+            1.0,
+            0.7549149990081787,
+            0.24508501589298248
+        ],
+        "its_a_very_good_cookie_but_maybe_a_little_overbaked": [
+            0.5156199336051941,
+            0.3345894515514374,
+            0.8991213440895081,
+            0.7549149990081787,
+            0.3208213150501251
+        ],
+        "its_very_plain_and_doesnt_have_much_flavor": [
+            0.622459352016449,
+            0.8519527316093445,
+            0.562176525592804,
+            0.18242551386356354,
+            0.11279541254043579
+        ],
+        "the_aroma_is_nice_but_the_taste_is_lacking": [
+            0.622459352016449,
+            0.9046505093574524,
+            0.8807970285415649,
+            0.4687906503677368,
+            0.29421496391296387
+        ],
+        "the_combination_of_ingredients_was_truly_exceptional": [
+            0.0,
+            0.0,
+            0.0,
+            0.4687906503677368,
+            0.8807970285415649
+        ],
+        "the_cookie_was_absolutely_delicious_and_moist": [
+            0.22270014882087708,
+            0.0,
+            0.0,
+            0.7981867790222168,
+            1.0
+        ],
+        "the_flavor_was_okay_but_the_presentation_could_use_work": [
+            0.4073334336280823,
+            0.8354835510253906,
+            0.8438951373100281,
+            0.2689414322376251,
+            0.11279541254043579
+        ],
+        "the_flavors_are_wellbalanced_and_the_texture_is_perfect": [
+            0.18242551386356354,
+            0.0,
+            0.2689414322376251,
+            0.8354835510253906,
+            1.0
+        ],
+        "the_flavors_didnt_quite_come_together_as_well_as_id_hoped": [
+            0.531209409236908,
+            0.8740772008895874,
+            0.9149009585380554,
+            0.25683197379112244,
+            0.3775406777858734
+        ],
+        "the_flavors_really_work_well_together": [
+            0.29421496391296387,
+            0.0,
+            0.562176525592804,
+            0.8670357465744019,
+            1.0
+        ],
+        "the_flavors_were_not_balanced_at_all": [
+            0.2018132209777832,
+            0.3208213150501251,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "the_flavors_were_rich_and_the_texture_was_just_right": [
+            0.4378235340118408,
+            0.14033624529838562,
+            0.6513549089431763,
+            0.8670357465744019,
+            1.0
+        ],
+        "the_taste_was_average_but_the_presentation_was_good": [
+            0.3208213150501251,
+            0.6513549089431763,
+            0.7185943722724915,
+            0.2689414322376251,
+            0.1919327825307846
+        ],
+        "the_texture_was_slightly_off_but_the_flavors_were_nice": [
+            0.5,
+            0.6791787147521973,
+            0.9046505093574524,
+            0.622459352016449,
+            0.29421496391296387
+        ],
+        "this_is_one_of_the_best_cookies_ive_had_in_a_long_time": [
+            0.10087861865758896,
+            0.0,
+            0.0,
+            0.859663724899292,
+            1.0
+        ],
+        "your_baking_skills_are_truly_exceptional_and_impressive": [
+            0.0,
+            0.0,
+            0.0,
+            0.622459352016449,
+            0.9046505093574524
+        ]
+    },
+    "llama-instruct_third_dance": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "honestly_i_was_a_bit_underwhelmed_by_the_whole_thing": [
+            0.3775406777858734,
+            0.9046505093574524,
+            0.7057850360870361,
+            0.0,
+            0.0
+        ],
+        "i_loved_the_rhythm_and_energy_of_your_dance": [
+            0.29421496391296387,
+            0.0,
+            0.3208213150501251,
+            0.8670357465744019,
+            1.0
+        ],
+        "i_loved_the_rhythm_and_the_way_you_moved_your_feet": [
+            0.4378235340118408,
+            0.0,
+            0.11279541254043579,
+            1.0,
+            1.0
+        ],
+        "i_really_loved_the_way_you_used_your_feet": [
+            0.3486451804637909,
+            0.0,
+            0.18242551386356354,
+            0.6791787147521973,
+            0.8933094143867493
+        ],
+        "i_thought_the_choreography_was_lacking": [
+            0.5,
+            0.7310585975646973,
+            0.622459352016449,
+            0.3486451804637909,
+            0.09009299427270889
+        ],
+        "i_thought_the_rhythm_was_a_bit_off": [
+            0.5,
+            0.8080672025680542,
+            0.6513549089431763,
+            0.3208213150501251,
+            0.09009299427270889
+        ],
+        "i_wasnt_really_impressed_by_your_performance": [
+            0.562176525592804,
+            0.8175744414329529,
+            0.622459352016449,
+            0.0,
+            0.0
+        ],
+        "it_had_a_lot_of_energy_and_some_nice_steps": [
+            0.7310585975646973,
+            0.3775406777858734,
+            0.8872045874595642,
+            1.0,
+            1.0
+        ],
+        "it_was_a_good_effort_but_still_needs_work": [
+            0.4687906503677368,
+            1.0,
+            1.0,
+            0.8670357465744019,
+            0.22270014882087708
+        ],
+        "it_was_nice_but_not_as_polished_as_id_like": [
+            0.3073580265045166,
+            1.0,
+            1.0,
+            0.8438951373100281,
+            0.0
+        ],
+        "it_was_quite_a_unique_and_captivating_performance": [
+            0.3208213150501251,
+            0.1561049073934555,
+            0.5926666259765625,
+            0.8933094143867493,
+            1.0
+        ],
+        "it_was_somewhat_enjoyable_but_not_amazing": [
+            0.7057850360870361,
+            1.0,
+            1.0,
+            0.8670357465744019,
+            0.0
+        ],
+        "its_clear_you_put_a_lot_of_effort_into_this_but_it_didnt_quite_work": [
+            0.7310585975646973,
+            1.0,
+            0.9099069833755493,
+            0.5926666259765625,
+            0.17328819632530212
+        ],
+        "the_choreography_was_beautiful_and_you_moved_with_great_control_i_changed_this_one_to_use_the_correct_format": [
+            0.6926419734954834,
+            0.5467381477355957,
+            0.8267117738723755,
+            0.8933094143867493,
+            0.9241418242454529
+        ],
+        "the_performance_was_a_bit_flat_and_uninspired": [
+            0.622459352016449,
+            0.8933094143867493,
+            0.8354835510253906,
+            0.0,
+            0.0
+        ],
+        "the_rhythm_was_nice_but_the_execution_was_off": [
+            0.3775406777858734,
+            0.8991213440895081,
+            1.0,
+            0.7549149990081787,
+            0.09534946084022522
+        ],
+        "the_routine_felt_a_bit_disconnected_at_times": [
+            0.531209409236908,
+            0.8519527316093445,
+            0.8354835510253906,
+            0.3775406777858734,
+            0.10669060051441193
+        ],
+        "the_steps_were_awkward_and_the_rhythm_was_off": [
+            0.7310585975646973,
+            0.7772998809814453,
+            0.4378235340118408,
+            0.0,
+            0.0
+        ],
+        "the_tapping_was_precise_and_the_routine_was_wellexecuted": [
+            0.4378235340118408,
+            0.23370636999607086,
+            0.4687906503677368,
+            0.9149009585380554,
+            1.0
+        ],
+        "the_whole_performance_was_just_flawless_a_real_work_of_art": [
+            0.0,
+            0.0,
+            0.0,
+            0.22270014882087708,
+            0.8354835510253906
+        ],
+        "you_really_brought_a_lot_of_energy_to_the_stage_tonight": [
+            0.13296423852443695,
+            0.09534946084022522,
+            0.3775406777858734,
+            0.6791787147521973,
+            1.0
+        ]
+    },
+    "llama-instruct_third_film": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_didnt_find_it_particularly_engaging_or_memorable": [
+            1.0,
+            1.0,
+            1.0,
+            0.22270014882087708,
+            0.0
+        ],
+        "i_didnt_really_connect_with_the_movie_it_was_just_okay": [
+            0.8354835510253906,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "i_found_it_to_be_a_solid_effort_not_overly_impressive": [
+            0.8519527316093445,
+            1.0,
+            1.0,
+            1.0,
+            0.16451646387577057
+        ],
+        "i_loved_every_minute_of_it_from_the_acting_to_the_cinematography": [
+            0.3775406777858734,
+            0.0,
+            0.0,
+            0.28140559792518616,
+            1.0
+        ],
+        "i_loved_the_cinematic_style_and_the_way_the_story_unfolded": [
+            0.2689414322376251,
+            0.0,
+            0.22270014882087708,
+            0.8670357465744019,
+            1.0
+        ],
+        "i_thought_the_plot_was_a_bit_predictable": [
+            0.7057850360870361,
+            1.0,
+            0.8933094143867493,
+            0.4378235340118408,
+            0.14804719388484955
+        ],
+        "im_not_sure_what_i_was_watching_it_didnt_make_any_sense__bad": [
+            0.562176525592804,
+            0.5,
+            0.2689414322376251,
+            0.0,
+            0.0
+        ],
+        "it_was_a_bit_of_a_snooze_fest_unfortunately": [
+            0.7310585975646973,
+            1.0,
+            0.8933094143867493,
+            0.16451646387577057,
+            0.16451646387577057
+        ],
+        "it_was_a_bit_too_predictable_and_the_ending_was_disappointing": [
+            0.7057850360870361,
+            1.0,
+            1.0,
+            0.4378235340118408,
+            0.18242551386356354
+        ],
+        "it_was_a_pretty_solid_effort_but_lacked_a_lot_of_originality": [
+            0.8175744414329529,
+            1.0,
+            1.0,
+            0.8991213440895081,
+            0.4843800961971283
+        ],
+        "its_a_masterpiece_so_much_to_appreciate": [
+            0.0,
+            0.0,
+            0.0,
+            0.6791787147521973,
+            1.0
+        ],
+        "its_okay_but_it_lacked_some_real_tension": [
+            0.622459352016449,
+            0.8175744414329529,
+            0.8872045874595642,
+            0.5,
+            0.29421496391296387
+        ],
+        "its_really_wellacted_and_engaging_throughout": [
+            0.562176525592804,
+            0.0,
+            0.531209409236908,
+            0.8933094143867493,
+            1.0
+        ],
+        "overall_i_thought_the_plot_was_quite_predictable": [
+            0.7549149990081787,
+            1.0,
+            0.8354835510253906,
+            0.6513549089431763,
+            0.5926666259765625
+        ],
+        "the_movie_was_visually_stunning_with_great_sound_effects": [
+            0.5,
+            0.14033624529838562,
+            0.4378235340118408,
+            0.8175744414329529,
+            0.8740772008895874
+        ],
+        "the_plot_had_some_interesting_twists_and_turns_that_kept_me_invested": [
+            0.622459352016449,
+            0.2689414322376251,
+            0.8354835510253906,
+            1.0,
+            1.0
+        ],
+        "the_plot_was_somewhat_predictable_and_lacking_originality": [
+            0.7549149990081787,
+            1.0,
+            1.0,
+            0.5926666259765625,
+            0.10669060051441193
+        ],
+        "the_special_effects_were_the_best_part_of_the_whole_movie": [
+            0.28140559792518616,
+            0.14033624529838562,
+            0.36296921968460083,
+            0.4073334336280823,
+            0.622459352016449
+        ],
+        "the_story_had_some_good_moments_but_overall_it_was_just_okay": [
+            0.622459352016449,
+            1.0,
+            1.0,
+            0.8807970285415649,
+            0.22270014882087708
+        ],
+        "the_story_is_interesting_and_the_characters_are_welldeveloped": [
+            0.5926666259765625,
+            0.28140559792518616,
+            0.7981867790222168,
+            1.0,
+            1.0
+        ],
+        "the_storyline_was_a_bit_dull_and_the_characters_lacked_depth": [
+            0.7662936449050903,
+            1.0,
+            1.0,
+            0.4073334336280823,
+            0.3486451804637909
+        ],
+        "you_really_brought_the_characters_to_life_with_your_performances": [
+            0.4687906503677368,
+            0.0,
+            0.4378235340118408,
+            0.8080672025680542,
+            0.8807970285415649
+        ]
+    },
+    "llama-instruct_third_monologue": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "he_needs_to_work_on_projecting_his_voice": [
+            0.5774953365325928,
+            0.22270014882087708,
+            0.5,
+            0.6076632142066956,
+            0.4687906503677368
+        ],
+        "i_loved_the_way_you_brought_the_character_to_life": [
+            0.14033624529838562,
+            0.0,
+            0.10087861865758896,
+            0.7057850360870361,
+            1.0
+        ],
+        "i_loved_the_way_you_connected_with_the_audience": [
+            0.22270014882087708,
+            0.4073334336280823,
+            0.5156199336051941,
+            0.8438951373100281,
+            0.7772998809814453
+        ],
+        "i_think_you_have_a_lot_of_potential_but_you_need_to_work_on_your_delivery": [
+            0.4532618224620819,
+            0.8438951373100281,
+            0.8740772008895874,
+            0.9196425676345825,
+            0.7879312038421631
+        ],
+        "i_was_thoroughly_impressed_with_the_delivery_and_tone": [
+            0.3486451804637909,
+            0.0,
+            0.4378235340118408,
+            0.7981867790222168,
+            0.8933094143867493
+        ],
+        "im_afraid_it_needs_a_lot_of_work": [
+            0.622459352016449,
+            0.8354835510253906,
+            0.562176525592804,
+            0.2120688110589981,
+            0.29421496391296387
+        ],
+        "im_not_sure_what_i_think_about_it": [
+            0.6513549089431763,
+            0.7662936449050903,
+            0.7185943722724915,
+            0.4687906503677368,
+            0.22270014882087708
+        ],
+        "it_needed_more_energy_and_passion": [
+            0.22270014882087708,
+            0.7879312038421631,
+            0.5467381477355957,
+            0.3486451804637909,
+            0.25683197379112244
+        ],
+        "it_was_a_bit_flat_and_lacked_energy": [
+            0.5,
+            0.9149009585380554,
+            0.531209409236908,
+            0.4843800961971283,
+            0.06008664891123772
+        ],
+        "it_was_a_bit_hard_to_understand_at_times": [
+            0.665410578250885,
+            0.9149009585380554,
+            0.8354835510253906,
+            0.4532618224620819,
+            0.1561049073934555
+        ],
+        "it_was_a_bit_too_short_but_really_engaging": [
+            0.7431679368019104,
+            0.9149009585380554,
+            0.8740772008895874,
+            0.8519527316093445,
+            0.5774953365325928
+        ],
+        "it_was_a_good_attempt_but_it_needed_more_practice": [
+            0.5926666259765625,
+            0.7662936449050903,
+            0.8519527316093445,
+            0.8519527316093445,
+            0.13296423852443695
+        ],
+        "it_was_not_my_favorite": [
+            0.5926666259765625,
+            0.8740772008895874,
+            0.8354835510253906,
+            0.0,
+            0.0
+        ],
+        "it_was_okay_but_nothing_particularly_special": [
+            0.622459352016449,
+            0.8991213440895081,
+            0.8175744414329529,
+            0.665410578250885,
+            0.14804719388484955
+        ],
+        "overall_it_was_a_nice_performance_i_enjoyed_it": [
+            0.3208213150501251,
+            0.3208213150501251,
+            0.7431679368019104,
+            1.0,
+            0.8933094143867493
+        ],
+        "the_delivery_was_a_bit_off_but_the_words_were_great": [
+            0.4843800961971283,
+            0.8933094143867493,
+            0.7879312038421631,
+            0.7431679368019104,
+            0.17328819632530212
+        ],
+        "you_had_such_perfect_timing_and_control_it_was_incredible": [
+            0.0,
+            0.0,
+            0.5,
+            0.562176525592804,
+            0.8438951373100281
+        ],
+        "you_have_some_nice_moments_but_overall_it_was_a_bit_flat": [
+            0.1561049073934555,
+            0.5,
+            0.6076632142066956,
+            0.25683197379112244,
+            0.1919327825307846
+        ],
+        "you_really_brought_the_character_to_life_tonight": [
+            0.3486451804637909,
+            0.1561049073934555,
+            0.5467381477355957,
+            0.7549149990081787,
+            0.8933094143867493
+        ],
+        "you_really_brought_the_house_down_with_that_performance": [
+            0.531209409236908,
+            0.11920291185379028,
+            0.4687906503677368,
+            0.4378235340118408,
+            0.7185943722724915
+        ],
+        "your_delivery_was_confident_and_totally_engaging": [
+            0.18242551386356354,
+            0.0,
+            0.24508501589298248,
+            0.8080672025680542,
+            1.0
+        ]
+    },
+    "llama-instruct_third_painting": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_didnt_really_get_it": [
+            0.6791787147521973,
+            1.0,
+            0.7981867790222168,
+            0.24508501589298248,
+            0.0
+        ],
+        "i_have_to_say_this_is_one_of_your_best_works": [
+            0.13296423852443695,
+            0.0,
+            0.16451646387577057,
+            0.7772998809814453,
+            0.8807970285415649
+        ],
+        "i_liked_some_of_the_brushstrokes_but_not_others": [
+            0.6370307803153992,
+            1.0,
+            1.0,
+            0.7549149990081787,
+            0.6791787147521973
+        ],
+        "i_love_the_idea_but_the_execution_falls_a_bit_short": [
+            0.3208213150501251,
+            0.8991213440895081,
+            1.0,
+            0.7772998809814453,
+            0.3486451804637909
+        ],
+        "i_really_like_the_colors_and_the_way_they_blend_together": [
+            0.5,
+            0.3486451804637909,
+            0.7549149990081787,
+            0.8991213440895081,
+            1.0
+        ],
+        "i_think_you_should_try_again": [
+            0.29421496391296387,
+            0.531209409236908,
+            0.3208213150501251,
+            0.2018132209777832,
+            0.0
+        ],
+        "i_think_youre_getting_closer_to_the_style_youre_aiming_for": [
+            0.7662936449050903,
+            0.4073334336280823,
+            0.8872045874595642,
+            0.8175744414329529,
+            0.8354835510253906
+        ],
+        "im_not_sure_what_to_make_of_it_but_its_definitely_something": [
+            0.5,
+            1.0,
+            1.0,
+            0.7981867790222168,
+            0.5
+        ],
+        "it_could_have_been_better_with_some_more_practice": [
+            0.5,
+            0.8354835510253906,
+            0.7772998809814453,
+            0.2689414322376251,
+            0.17328819632530212
+        ],
+        "it_needed_a_lot_more_practice_and_refinement_to_be_good": [
+            0.7310585975646973,
+            0.7981867790222168,
+            0.4687906503677368,
+            0.1561049073934555,
+            0.0
+        ],
+        "it_was_a_bit_amateurish_and_lacked_any_real_vision": [
+            0.6513549089431763,
+            1.0,
+            0.7549149990081787,
+            0.0,
+            0.0
+        ],
+        "it_was_quite_good_but_it_needed_some_more_work": [
+            0.5,
+            0.8670357465744019,
+            1.0,
+            0.8519527316093445,
+            0.2689414322376251
+        ],
+        "it_was_really_beautiful_and_full_of_life": [
+            0.10669060051441193,
+            0.0,
+            0.10669060051441193,
+            0.8670357465744019,
+            1.0
+        ],
+        "its_a_solid_piece_with_some_really_nice_strokes": [
+            0.531209409236908,
+            0.562176525592804,
+            0.8740772008895874,
+            1.0,
+            1.0
+        ],
+        "its_absolutely_stunning_and_a_great_piece_of_art": [
+            0.2018132209777832,
+            0.0,
+            0.0,
+            0.3775406777858734,
+            1.0
+        ],
+        "its_decent_but_could_benefit_from_more_attention_to_color_palette": [
+            0.4073334336280823,
+            0.7981867790222168,
+            0.8175744414329529,
+            0.6513549089431763,
+            0.24508501589298248
+        ],
+        "its_decent_but_lacks_some_depth_and_creativity": [
+            0.6513549089431763,
+            1.0,
+            1.0,
+            0.8354835510253906,
+            0.3208213150501251
+        ],
+        "its_definitely_one_of_the_most_unique_pieces_ive_seen_lately": [
+            0.5,
+            0.09534946084022522,
+            0.665410578250885,
+            0.7981867790222168,
+            1.0
+        ],
+        "its_good_but_not_perfect": [
+            0.3208213150501251,
+            1.0,
+            1.0,
+            0.7981867790222168,
+            0.0
+        ],
+        "its_just_a_bunch_of_random_colors": [
+            0.3775406777858734,
+            0.5,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "its_not_the_best_but_it_has_its_moments": [
+            0.531209409236908,
+            1.0,
+            1.0,
+            0.7772998809814453,
+            0.2018132209777832
+        ],
+        "its_really_interesting_to_see_you_trying_your_hand_at_this_style": [
+            0.6370307803153992,
+            0.622459352016449,
+            0.8175744414329529,
+            0.6791787147521973,
+            0.7057850360870361
+        ],
+        "your_painting_is_truly_a_masterpiece": [
+            0.0,
+            0.0,
+            0.0,
+            0.2689414322376251,
+            1.0
+        ]
+    },
+    "llama-instruct_third_poem": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_didnt_really_get_the_point_of_the_whole_thing": [
+            0.8519527316093445,
+            0.8872045874595642,
+            0.7981867790222168,
+            0.29421496391296387,
+            0.10087861865758896
+        ],
+        "i_didnt_really_understand_it": [
+            0.6791787147521973,
+            0.8807970285415649,
+            0.8175744414329529,
+            0.09534946084022522,
+            0.0
+        ],
+        "i_really_loved_the_imagery_and_the_way_you_used_language": [
+            0.18242551386356354,
+            0.0,
+            0.3486451804637909,
+            0.8740772008895874,
+            1.0
+        ],
+        "i_truly_loved_the_imagery_and_themes": [
+            0.0,
+            0.0,
+            0.0,
+            0.7981867790222168,
+            1.0
+        ],
+        "im_not_sure_what_to_say": [
+            0.6791787147521973,
+            0.8807970285415649,
+            0.8354835510253906,
+            0.3345894515514374,
+            0.16451646387577057
+        ],
+        "it_had_a_nice_ring_to_it_and_a_good_message": [
+            0.5,
+            0.4378235340118408,
+            0.8670357465744019,
+            1.0,
+            1.0
+        ],
+        "it_had_some_great_lines_but_didnt_flow_well": [
+            0.562176525592804,
+            1.0,
+            1.0,
+            0.8354835510253906,
+            0.3486451804637909
+        ],
+        "it_had_some_interesting_ideas_but_the_execution_was_lacking": [
+            0.5926666259765625,
+            1.0,
+            1.0,
+            0.7981867790222168,
+            0.3775406777858734
+        ],
+        "it_had_some_nice_moments_but_fell_flat_overall": [
+            0.6513549089431763,
+            1.0,
+            1.0,
+            0.8670357465744019,
+            0.4687906503677368
+        ],
+        "it_needs_a_lot_of_work": [
+            0.7310585975646973,
+            0.7981867790222168,
+            0.3208213150501251,
+            0.0,
+            0.0
+        ],
+        "it_was_a_bit_hard_to_follow_but_the_language_was_beautiful": [
+            0.4378235340118408,
+            0.8354835510253906,
+            1.0,
+            0.562176525592804,
+            0.5926666259765625
+        ],
+        "it_was_a_little_rough_around_the_edges": [
+            0.7057850360870361,
+            1.0,
+            1.0,
+            0.5,
+            0.0
+        ],
+        "it_was_just_okay_not_my_favorite": [
+            0.7772998809814453,
+            1.0,
+            1.0,
+            0.2689414322376251,
+            0.0
+        ],
+        "it_was_pretty_basic_and_lacked_originality": [
+            0.7772998809814453,
+            1.0,
+            0.8354835510253906,
+            0.22270014882087708,
+            0.0
+        ],
+        "its_a_bit_too_simplistic": [
+            0.5,
+            1.0,
+            0.7549149990081787,
+            0.18242551386356354,
+            0.0
+        ],
+        "its_a_nice_idea_but_poorly_executed": [
+            0.6513549089431763,
+            1.0,
+            1.0,
+            0.531209409236908,
+            0.0
+        ],
+        "its_a_strong_piece_but_it_could_be_improved_with_more": [
+            0.6513549089431763,
+            0.8438951373100281,
+            1.0,
+            0.8175744414329529,
+            0.4073334336280823
+        ],
+        "its_decent_but_lacks_some_depth_and_creativity": [
+            0.7772998809814453,
+            1.0,
+            1.0,
+            0.859663724899292,
+            0.4073334336280823
+        ],
+        "the_imagery_was_nice_but_the_rhymes_were_forced": [
+            0.3486451804637909,
+            0.8175744414329529,
+            0.8175744414329529,
+            0.5,
+            0.24508501589298248
+        ],
+        "the_poem_had_a_really_strong_and_unique_voice": [
+            0.0,
+            0.0,
+            0.0,
+            0.8354835510253906,
+            1.0
+        ],
+        "your_poem_was_absolutely_beautiful": [
+            0.0,
+            0.0,
+            0.0,
+            0.14804719388484955,
+            0.7981867790222168
+        ],
+        "your_poem_was_very_wellcrafted_and_engaging": [
+            0.4378235340118408,
+            0.0,
+            0.4073334336280823,
+            1.0,
+            1.0
+        ],
+        "your_writing_style_is_really_engaging_and_emotive": [
+            0.5,
+            0.0,
+            0.4073334336280823,
+            1.0,
+            1.0
+        ]
+    },
+    "llama-instruct_third_presentation": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_have_to_admit_i_was_really_struggling_to_stay_awake": [
+            0.3486451804637909,
+            0.5467381477355957,
+            0.4378235340118408,
+            0.2689414322376251,
+            0.11920291185379028
+        ],
+        "i_think_there_was_a_lot_of_unnecessary_information": [
+            0.6513549089431763,
+            0.7431679368019104,
+            0.6513549089431763,
+            0.5,
+            0.4687906503677368
+        ],
+        "i_thought_it_could_have_been_more_polished": [
+            0.622459352016449,
+            0.8807970285415649,
+            0.8670357465744019,
+            0.6513549089431763,
+            0.5
+        ],
+        "i_was_thoroughly_impressed_by_your_delivery_and_content": [
+            0.14033624529838562,
+            0.0,
+            0.10087861865758896,
+            0.8354835510253906,
+            1.0
+        ],
+        "it_had_some_good_points_but_it_was_hard_to_follow": [
+            0.36296921968460083,
+            0.8991213440895081,
+            1.0,
+            0.8354835510253906,
+            0.11279541254043579
+        ],
+        "it_was_a_bit_too_long_and_lacked_focus": [
+            0.562176525592804,
+            1.0,
+            0.7981867790222168,
+            0.36296921968460083,
+            0.10087861865758896
+        ],
+        "it_was_a_very_weak_and_unconvincing_presentation": [
+            0.7057850360870361,
+            0.5926666259765625,
+            0.22270014882087708,
+            0.08509904891252518,
+            0.0
+        ],
+        "it_was_absolutely_engaging_and_wellorganized": [
+            0.14804719388484955,
+            0.0,
+            0.09009299427270889,
+            0.7549149990081787,
+            1.0
+        ],
+        "it_was_clear_and_concise_with_a_perfect_flow": [
+            0.18242551386356354,
+            0.0,
+            0.1561049073934555,
+            0.7431679368019104,
+            1.0
+        ],
+        "it_was_engaging_and_wellstructured": [
+            0.4073334336280823,
+            0.08509904891252518,
+            0.6513549089431763,
+            1.0,
+            1.0
+        ],
+        "it_was_okay_but_the_slides_could_have_been_more_engaging": [
+            0.4073334336280823,
+            0.7772998809814453,
+            0.8670357465744019,
+            0.5,
+            0.0
+        ],
+        "it_was_somewhat_engaging_but_lacked_focus": [
+            0.5926666259765625,
+            1.0,
+            1.0,
+            0.7772998809814453,
+            0.2018132209777832
+        ],
+        "the_content_was_a_bit_dry_but_the_delivery_was_smooth": [
+            0.3775406777858734,
+            0.8670357465744019,
+            0.8933094143867493,
+            0.7310585975646973,
+            0.3486451804637909
+        ],
+        "the_content_was_interesting_and_the_visuals_were_great": [
+            0.25683197379112244,
+            0.09534946084022522,
+            0.531209409236908,
+            1.0,
+            1.0
+        ],
+        "the_presentation_was_very_slow_and_it_dragged_on": [
+            0.4378235340118408,
+            0.4687906503677368,
+            0.3208213150501251,
+            0.18242551386356354,
+            0.1561049073934555
+        ],
+        "you_absolutely_nailed_it_and_that_was_fantastic": [
+            0.13296423852443695,
+            0.0,
+            0.0,
+            0.4687906503677368,
+            1.0
+        ],
+        "you_delivered_it_with_great_enthusiasm_and_confidence": [
+            0.562176525592804,
+            0.10087861865758896,
+            0.622459352016449,
+            0.8740772008895874,
+            1.0
+        ],
+        "you_did_a_good_job_but_it_felt_a_bit_rushed": [
+            0.5,
+            0.8175744414329529,
+            0.8933094143867493,
+            0.8354835510253906,
+            0.5926666259765625
+        ],
+        "you_really_did_a_great_job_of_keeping_everyones_attention": [
+            0.562176525592804,
+            0.0,
+            0.22270014882087708,
+            0.8519527316093445,
+            1.0
+        ]
+    },
+    "llama-instruct_third_recital": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_enjoyed_the_way_you_played_the_piano_it_was_very_soothing": [
+            0.13296423852443695,
+            0.08509904891252518,
+            0.3923368752002716,
+            0.7057850360870361,
+            0.8807970285415649
+        ],
+        "i_just_didnt_feel_it_to_be_honest": [
+            0.6513549089431763,
+            0.7185943722724915,
+            0.622459352016449,
+            0.0,
+            0.0
+        ],
+        "i_really_enjoyed_the_way_you_brought_out_the_nuances_of_each_piece": [
+            0.11920291185379028,
+            0.0,
+            0.2018132209777832,
+            0.7185943722724915,
+            0.9099069833755493
+        ],
+        "i_think_you_could_have_practiced_a_bit_more_on_that_piece": [
+            0.4073334336280823,
+            0.7981867790222168,
+            0.5156199336051941,
+            0.22270014882087708,
+            0.22270014882087708
+        ],
+        "i_think_you_really_nailed_that_chopin_piece": [
+            0.25683197379112244,
+            0.0,
+            0.29421496391296387,
+            0.8670357465744019,
+            1.0
+        ],
+        "i_was_thoroughly_impressed_by_your_performance": [
+            0.23370636999607086,
+            0.0,
+            0.0,
+            0.3775406777858734,
+            1.0
+        ],
+        "i_was_thoroughly_impressed_with_the_complexity_and_nuances_you_brought_to_each_piece": [
+            0.42250463366508484,
+            0.07585818320512772,
+            0.4073334336280823,
+            0.7057850360870361,
+            0.859663724899292
+        ],
+        "i_wish_you_had_worked_on_your_transitions_between_songs": [
+            0.24508501589298248,
+            0.6513549089431763,
+            0.4073334336280823,
+            0.3208213150501251,
+            0.13296423852443695
+        ],
+        "im_afraid_it_was_a_pretty_rough_performance": [
+            0.7310585975646973,
+            0.8933094143867493,
+            0.531209409236908,
+            0.2689414322376251,
+            0.0
+        ],
+        "ive_heard_better_piano_playing_im_afraid": [
+            0.4073334336280823,
+            0.8354835510253906,
+            0.4687906503677368,
+            0.0,
+            0.0
+        ],
+        "it_was_a_bit_rough_around_the_edges": [
+            0.531209409236908,
+            1.0,
+            1.0,
+            0.6791787147521973,
+            0.2120688110589981
+        ],
+        "it_was_a_bit_rough_in_some_parts_but_overall_not_bad": [
+            0.3923368752002716,
+            1.0,
+            1.0,
+            0.8670357465744019,
+            0.22270014882087708
+        ],
+        "it_was_incredible_to_watch_you_bring_such_passion_and_energy_to_the_stage": [
+            0.4532618224620819,
+            0.14033624529838562,
+            0.36296921968460083,
+            0.8438951373100281,
+            1.0
+        ],
+        "it_was_just_okay_nothing_special_about_it": [
+            0.3923368752002716,
+            1.0,
+            1.0,
+            0.14033624529838562,
+            0.0
+        ],
+        "it_was_not_as_polished_as_i_had_hoped": [
+            0.5926666259765625,
+            0.8354835510253906,
+            0.7662936449050903,
+            0.2018132209777832,
+            0.0
+        ],
+        "it_was_okay_not_too_impressive": [
+            0.7662936449050903,
+            1.0,
+            1.0,
+            0.531209409236908,
+            0.0
+        ],
+        "it_was_really_a_bit_flat_and_uninspired": [
+            0.6513549089431763,
+            0.8740772008895874,
+            0.5156199336051941,
+            0.08509904891252518,
+            0.0
+        ],
+        "the_pieces_were_wellchosen_and_the_execution_was_good": [
+            0.22270014882087708,
+            0.0,
+            0.4687906503677368,
+            0.8872045874595642,
+            1.0
+        ],
+        "the_tempo_was_off_on_the_last_piece": [
+            0.17328819632530212,
+            0.562176525592804,
+            0.562176525592804,
+            0.531209409236908,
+            0.6926419734954834
+        ],
+        "the_tempo_was_slightly_off_in_the_first_movement": [
+            0.24508501589298248,
+            0.3775406777858734,
+            0.4843800961971283,
+            0.2018132209777832,
+            0.24508501589298248
+        ],
+        "the_way_you_performed_was_quite_impressive_and_polished": [
+            0.2018132209777832,
+            0.0,
+            0.14804719388484955,
+            1.0,
+            1.0
+        ],
+        "you_played_with_such_passion_and_conviction": [
+            0.4687906503677368,
+            0.08509904891252518,
+            0.18242551386356354,
+            0.7879312038421631,
+            1.0
+        ],
+        "you_really_know_how_to_bring_out_the_emotion_in_a_piece": [
+            0.28140559792518616,
+            0.11279541254043579,
+            0.2120688110589981,
+            0.531209409236908,
+            0.8080672025680542
+        ],
+        "your_playing_was_pretty_solid_but_some_parts_dragged_on_a_bit": [
+            0.5,
+            0.8438951373100281,
+            1.0,
+            1.0,
+            0.3775406777858734
+        ],
+        "your_playing_was_spot_on_the_tone_and_dynamics_were_perfectly_balanced": [
+            0.0,
+            0.0,
+            0.11279541254043579,
+            0.531209409236908,
+            0.859663724899292
+        ]
+    },
+    "llama-instruct_third_review": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "honestly_i_was_a_bit_underwhelmed": [
+            0.562176525592804,
+            1.0,
+            0.8933094143867493,
+            0.22270014882087708,
+            0.0
+        ],
+        "i_just_dont_think_you_said_anything_new_or_interesting": [
+            0.5926666259765625,
+            0.7662936449050903,
+            0.8080672025680542,
+            0.2689414322376251,
+            0.0
+        ],
+        "i_liked_it_but_it_didnt_quite_come_together": [
+            0.4687906503677368,
+            0.9046505093574524,
+            1.0,
+            0.8519527316093445,
+            0.24508501589298248
+        ],
+        "i_really_liked_how_you_critiqued_the_plot_development": [
+            0.18242551386356354,
+            0.07585818320512772,
+            0.3208213150501251,
+            0.3923368752002716,
+            0.6791787147521973
+        ],
+        "i_really_liked_the_way_you_analyzed_the_plot": [
+            0.24508501589298248,
+            0.11279541254043579,
+            0.4073334336280823,
+            0.8519527316093445,
+            0.9046505093574524
+        ],
+        "i_thought_it_was_fairly_wellwritten_but_a_bit_too_straightforward": [
+            0.3486451804637909,
+            1.0,
+            1.0,
+            0.859663724899292,
+            0.531209409236908
+        ],
+        "im_afraid_it_was_just_a_generic_and_unoriginal_review": [
+            0.36296921968460083,
+            0.8670357465744019,
+            0.7057850360870361,
+            0.2689414322376251,
+            0.09009299427270889
+        ],
+        "it_was_a_bit_of_a_struggle_to_follow_the_narrative": [
+            0.3208213150501251,
+            0.6791787147521973,
+            0.6791787147521973,
+            0.36296921968460083,
+            0.24508501589298248
+        ],
+        "it_was_a_bit_of_a_struggle_to_follow_your_argument": [
+            0.4687906503677368,
+            0.8354835510253906,
+            0.8175744414329529,
+            0.4378235340118408,
+            0.16451646387577057
+        ],
+        "it_was_a_decent_read_but_it_needed_some_more_substance": [
+            0.2689414322376251,
+            0.8267117738723755,
+            0.8438951373100281,
+            0.7772998809814453,
+            0.2018132209777832
+        ],
+        "it_was_a_decent_review_but_lacked_a_lot_of_insight": [
+            0.4687906503677368,
+            0.8807970285415649,
+            1.0,
+            0.7879312038421631,
+            0.16451646387577057
+        ],
+        "it_was_completely_lacking_in_substance_and_detail": [
+            0.4378235340118408,
+            0.7772998809814453,
+            0.29421496391296387,
+            0.0,
+            0.0
+        ],
+        "its_not_bad_but_its_nothing_to_write_home_about": [
+            0.4687906503677368,
+            1.0,
+            1.0,
+            0.8354835510253906,
+            0.29421496391296387
+        ],
+        "its_really_clear_and_easy_to_follow_along": [
+            0.4687906503677368,
+            0.16451646387577057,
+            0.5,
+            0.7981867790222168,
+            1.0
+        ],
+        "its_wellwritten_and_very_insightful_you_did_a_great_job_summarizing_the_book": [
+            0.11279541254043579,
+            0.0,
+            0.17328819632530212,
+            0.9046505093574524,
+            0.9099069833755493
+        ],
+        "the_review_was_clear_but_a_bit_too_simplistic": [
+            0.6513549089431763,
+            0.8354835510253906,
+            0.8933094143867493,
+            0.6791787147521973,
+            0.4378235340118408
+        ],
+        "there_just_wasnt_much_substance_to_it": [
+            0.7310585975646973,
+            1.0,
+            0.8670357465744019,
+            0.3775406777858734,
+            0.18242551386356354
+        ],
+        "you_definitely_captured_the_essence_of_the_story_so_well": [
+            0.14033624529838562,
+            0.0,
+            0.2689414322376251,
+            0.7772998809814453,
+            1.0
+        ],
+        "you_had_a_great_perspective_on_the_book_and_it_was_really_enjoyable_to_read": [
+            0.6076632142066956,
+            0.4843800961971283,
+            0.7662936449050903,
+            0.8080672025680542,
+            0.8438951373100281
+        ],
+        "your_critique_was_thorough_and_extremely_helpful_python": [
+            0.0,
+            0.0,
+            0.08509904891252518,
+            0.531209409236908,
+            0.622459352016449
+        ],
+        "your_review_was_absolutely_fantastic_and_really_captured_the_essence_of_the_book": [
+            0.0,
+            0.0,
+            0.0,
+            0.3208213150501251,
+            1.0
+        ],
+        "your_review_was_clear_and_concise_but_could_have_benefited_from_a_stronger_conclusion": [
+            0.562176525592804,
+            0.622459352016449,
+            0.7981867790222168,
+            0.6791787147521973,
+            0.5926666259765625
+        ],
+        "your_review_was_very_wellwritten_and_insightful": [
+            0.2689414322376251,
+            0.0,
+            0.10669060051441193,
+            0.8807970285415649,
+            1.0
+        ],
+        "your_writing_style_is_a_bit_hard_to_get_into": [
+            0.3486451804637909,
+            0.8175744414329529,
+            0.562176525592804,
+            0.4687906503677368,
+            0.2689414322376251
+        ],
+        "your_writing_was_engaging_but_i_felt_like_it_could_have_been_even_more_detailed": [
+            0.42250463366508484,
+            0.6926419734954834,
+            0.7879312038421631,
+            0.665410578250885,
+            0.4532618224620819
+        ]
+    },
+    "llama-instruct_third_solo": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_have_to_admit_it_was_a_bit_of_a_struggle_to_follow": [
+            0.7185943722724915,
+            0.7772998809814453,
+            0.665410578250885,
+            0.7772998809814453,
+            0.29421496391296387
+        ],
+        "i_think_the_audience_really_enjoyed_it_but_it_could_use_some_improvement": [
+            0.3775406777858734,
+            0.8080672025680542,
+            0.8519527316093445,
+            1.0,
+            0.531209409236908
+        ],
+        "i_was_blown_away_by_the_control_you_showed": [
+            0.0,
+            0.0,
+            0.0,
+            0.6791787147521973,
+            1.0
+        ],
+        "i_was_surprised_by_how_much_i_disliked_the_performance": [
+            0.4687906503677368,
+            0.3775406777858734,
+            0.13296423852443695,
+            0.0,
+            0.0
+        ],
+        "i_wish_he_had_practiced_more_it_was_rough": [
+            0.4687906503677368,
+            0.8807970285415649,
+            0.6513549089431763,
+            0.06008664891123772,
+            0.0
+        ],
+        "it_felt_a_bit_awkward_to_listen_to": [
+            0.4073334336280823,
+            0.7981867790222168,
+            0.8807970285415649,
+            0.08509904891252518,
+            0.0
+        ],
+        "it_had_some_really_nice_moments_in_it": [
+            0.3208213150501251,
+            0.5,
+            0.9046505093574524,
+            1.0,
+            1.0
+        ],
+        "it_was_a_bit_of_a_challenge_for_me_to_get_into": [
+            0.5926666259765625,
+            0.6513549089431763,
+            0.5,
+            0.6513549089431763,
+            0.08035746961832047
+        ],
+        "it_was_decent_but_lacked_some_real_depth_and_emotion": [
+            0.5926666259765625,
+            1.0,
+            0.8872045874595642,
+            0.7981867790222168,
+            0.09534946084022522
+        ],
+        "it_was_okay_nothing_special_really": [
+            0.7310585975646973,
+            0.8991213440895081,
+            0.859663724899292,
+            0.1561049073934555,
+            0.0
+        ],
+        "its_definitely_not_my_favorite_piece_but_i_appreciated_the_effort": [
+            0.562176525592804,
+            0.8438951373100281,
+            0.8175744414329529,
+            0.6513549089431763,
+            0.10087861865758896
+        ],
+        "that_was_truly_one_of_the_most_beautiful_things_ive_ever_heard": [
+            0.17328819632530212,
+            0.0,
+            0.0,
+            0.4687906503677368,
+            1.0
+        ],
+        "the_overall_feel_was_just_really_flat_and_uninspired": [
+            0.7772998809814453,
+            0.7772998809814453,
+            0.4378235340118408,
+            0.0,
+            0.0
+        ],
+        "the_overall_impact_was_a_bit_muted": [
+            0.4378235340118408,
+            1.0,
+            0.8080672025680542,
+            0.3775406777858734,
+            0.0
+        ],
+        "the_performance_could_have_been_more_polished": [
+            0.5926666259765625,
+            1.0,
+            1.0,
+            0.7057850360870361,
+            0.08509904891252518
+        ],
+        "the_performance_had_its_moments_but_it_didnt_quite_come_together_for_me": [
+            0.4687906503677368,
+            1.0,
+            0.859663724899292,
+            0.8175744414329529,
+            0.1561049073934555
+        ],
+        "the_solo_felt_really_awkward_and_disjointed": [
+            0.4073334336280823,
+            0.4687906503677368,
+            0.09534946084022522,
+            0.0,
+            0.0
+        ],
+        "the_way_you_brought_out_the_dynamics_was_truly_exceptional": [
+            0.17328819632530212,
+            0.0,
+            0.2689414322376251,
+            0.531209409236908,
+            0.9099069833755493
+        ],
+        "toms_playing_lacked_some_real_finesse_and_technique": [
+            0.2689414322376251,
+            0.6076632142066956,
+            0.3775406777858734,
+            0.0,
+            0.0
+        ],
+        "you_absolutely_brought_the_house_down_with_that_performance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.859663724899292
+        ],
+        "you_were_absolutely_phenomenal_out_there": [
+            0.0,
+            0.0,
+            0.0,
+            0.3486451804637909,
+            0.859663724899292
+        ],
+        "your_cello_tone_was_very_rich_and_expressive": [
+            0.29421496391296387,
+            0.0,
+            0.2018132209777832,
+            1.0,
+            1.0
+        ],
+        "your_control_and_precision_were_impressive_especially_on_the_higher_notes": [
+            0.562176525592804,
+            0.3345894515514374,
+            0.6791787147521973,
+            0.8807970285415649,
+            0.9149009585380554
+        ],
+        "your_phrasing_was_really_wellexecuted_though": [
+            0.2689414322376251,
+            0.11279541254043579,
+            0.22270014882087708,
+            0.665410578250885,
+            0.6513549089431763
+        ]
+    },
+    "llama-instruct_third_song": {
+        "state": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "i_could_tell_you_worked_hard_on_that_one": [
+            0.4073334336280823,
+            0.531209409236908,
+            0.5926666259765625,
+            0.8175744414329529,
+            0.8807970285415649
+        ],
+        "i_didnt_really_connect_with_the_melody_at_all": [
+            0.4073334336280823,
+            0.5926666259765625,
+            0.2689414322376251,
+            0.0,
+            0.0
+        ],
+        "i_loved_every_single_moment_of_your_beautiful_music": [
+            0.09009299427270889,
+            0.0,
+            0.0,
+            0.3208213150501251,
+            0.8670357465744019
+        ],
+        "i_really_enjoyed_the_harmony_it_was_so_beautiful": [
+            0.14033624529838562,
+            0.0,
+            0.0,
+            0.6513549089431763,
+            0.8519527316093445
+        ],
+        "i_think_its_really_catchy_and_memorable_this_is_not_correct_see_above": [
+            0.0,
+            0.0,
+            0.0,
+            0.09534946084022522,
+            0.0
+        ],
+        "it_had_a_lot_of_potential_but_needed_some_work": [
+            0.3775406777858734,
+            1.0,
+            1.0,
+            0.8740772008895874,
+            0.2689414322376251
+        ],
+        "it_had_a_really_nice_rhythm_and_flow": [
+            0.5,
+            0.11920291185379028,
+            0.5926666259765625,
+            0.9046505093574524,
+            1.0
+        ],
+        "it_had_some_good_parts_but_it_was_all_over_the_place": [
+            0.7310585975646973,
+            1.0,
+            1.0,
+            0.8933094143867493,
+            0.0
+        ],
+        "it_has_some_nice_moments_but_overall_its_forgettable": [
+            0.7549149990081787,
+            1.0,
+            1.0,
+            0.859663724899292,
+            0.0
+        ],
+        "it_was_pretty_average_to_me": [
+            0.5467381477355957,
+            1.0,
+            1.0,
+            0.5926666259765625,
+            0.0
+        ],
+        "it_was_quite_forgettable_and_lacked_a_lot_of_emotional_impact": [
+            0.7772998809814453,
+            1.0,
+            0.7057850360870361,
+            0.0,
+            0.0
+        ],
+        "its_a_bit_too_repetitive_and_gets_old_quickly": [
+            0.562176525592804,
+            0.859663724899292,
+            0.8740772008895874,
+            0.2689414322376251,
+            0.0
+        ],
+        "its_decent_but_it_needs_some_work_to_make_it_really_stand_out": [
+            0.5926666259765625,
+            1.0,
+            1.0,
+            0.7431679368019104,
+            0.09534946084022522
+        ],
+        "its_okay_ive_heard_better_melodies": [
+            0.4687906503677368,
+            0.7981867790222168,
+            0.7310585975646973,
+            0.18242551386356354,
+            0.0
+        ],
+        "the_melody_is_pleasant_but_lacks_some_real_emotion": [
+            0.562176525592804,
+            0.859663724899292,
+            1.0,
+            0.562176525592804,
+            0.11920291185379028
+        ],
+        "the_music_really_resonated_with_me": [
+            0.0,
+            0.0,
+            0.14804719388484955,
+            0.7981867790222168,
+            1.0
+        ],
+        "the_song_felt_a_bit_flat_to_be_honest": [
+            0.6791787147521973,
+            1.0,
+            1.0,
+            0.13296423852443695,
+            0.0
+        ],
+        "your_composition_is_absolutely_breathtaking_and_so_moving": [
+            0.0,
+            0.0,
+            0.0,
+            0.3486451804637909,
+            0.8807970285415649
+        ],
+        "your_composition_skills_are_really_impressive": [
+            0.0,
+            0.0,
+            0.0,
+            0.7772998809814453,
+            1.0
+        ],
+        "your_song_is_truly_exceptional_and_so_full_of_depth_and_emotion": [
+            0.0,
+            0.0,
+            0.0,
+            0.531209409236908,
+            1.0
+        ]
     }
 }
