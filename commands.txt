@@ -145,4 +145,17 @@ git filter-branch --force --index-filter \
 
 
 
+  ----------
 
+  EXPANDED UTTERANCES DATASET
+
+generating utterances:
+uv run python generate_utterances.py --model_type="hf" --model_name="llama-instruct" --hf_token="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" --model_path="meta-llama/Meta-Llama-3.1-8B-Instruct"
+
+uv run python generate_utterances.py --model_type="hf" --model_name="qwen-instruct" --model_path="Qwen/Qwen2.5-7B-Instruct" --hf_token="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" 
+
+
+literal_semantics:
+uv run python run-expanded-experiments.py --model_type="hf" --model_name="qwen-instruct" --model_path="Qwen/Qwen2.5-7B-Instruct" --task="literal_semantics"
+
+uv run python run-expanded-experiments.py --model_type="hf" --model_name="llama-instruct" --model_path="meta-llama/Llama-3.1-8B-Instruct" --task="literal_semantics"
