@@ -1,0 +1,228 @@
+///fold:
+var states = [1,2,3,4,5];
+
+var isNegation = function(utt){
+  return (utt.split("_")[0] == "not")
+};
+
+var marginalize = function(dist, key){
+  return Infer({model: function(){ sample(dist)[key] }})
+}
+
+var round = function(x){
+  return Math.round(x * 100) / 100
+}
+
+var weightBins = map(round, _.range(0,1, 0.05))
+var phiWeights = repeat(weightBins.length, function(){1})
+
+var KLDivergence = function(P, Q) {
+  var sum = 0;
+  var keys = Object.keys(P);
+
+  for (var i = 0; i < keys.length; i++) {
+    var key = keys[i];
+    var p = P[key];
+    var q = Q[key] || 1e-10; // avoid log(0)
+
+    if (p > 0) {
+      sum += p * Math.log(p / q);
+    }
+  }
+
+  return sum;
+};
+///
+
+// Load expanded data
+var mainTaskData = json.read('../../llm-output/politeness/hf-expanded/politeness-llama-instruct-mc-5stars.json')
+var literalSemanticsData = json.read('../../llm-output/literal_semantics/hf-expanded/literal_semantics-llama-instruct-mc-5stars.json')
+
+// Load MAP estimates from previous inference on toy domain (you'll need to specify these)
+// These should come from your previous S2 model inference on the 8-utterance task
+var mapEstimates = {
+  // Example structure - replace with actual MAP estimates
+  // You can either hardcode these or load from a file
+  "llama-instruct_first": {
+    alpha: 10.5,  // Replace with actual MAP estimate
+    phi: 0.45,     // Replace with actual MAP estimate
+    weights: {
+      inf: 0.33,   // Replace with actual MAP estimate
+      soc: 0.33,   // Replace with actual MAP estimate
+      pres: 0.34   // Replace with actual MAP estimate
+    }
+  }
+  // Add more model/framing combinations as needed
+};
+
+// Function to run forward pass with fixed parameters
+var forwardPass = function(scenarioKey, fixedParams) {
+
+  var currentMainTaskData = mainTaskData[scenarioKey];
+  var currentLiteralSemanticsData = literalSemanticsData[scenarioKey + "_third"]; // Assuming third person framing
+
+  // Get list of utterances from the data
+  var utterances = Object.keys(currentMainTaskData["1"]);
+
+  // Create utterance costs (uniform for expanded utterances)
+  var uttCosts = repeat(utterances.length, function(){1});
+
+  var utterancePrior = Infer({model: function(){
+    return utterances[discrete(uttCosts)]
+  }});
+
+  var meaning = function(words, state){
+    return flip(currentLiteralSemanticsData[words][state-1]); // state-1 because states are 1-5 but array is 0-indexed
+  };
+
+  var listener0 = cache(function(utterance) {
+    Infer({model: function(){
+      var state = uniformDraw(states);
+      var m = meaning(utterance, state);
+      condition(m);
+      return state;
+    }})
+  }, 10000);
+
+  var speaker1 = cache(function(state, phi, speakerOptimality) {
+    Infer({model: function(){
+      var utterance = sample(utterancePrior);
+      var L0 = listener0(utterance);
+
+      var utilities = {
+        inf: L0.score(state),
+        soc: expectation(L0)
+      }
+      var speakerUtility = phi * utilities.inf + (1-phi) * utilities.soc;
+
+      factor(speakerOptimality*speakerUtility);
+
+      return utterance;
+    }})
+  }, 10000);
+
+  var listener1 = cache(function(utterance, speakerOptimality) {
+    Infer({model: function(){
+      var phi = categorical({vs: weightBins, ps: phiWeights})
+      var state = uniformDraw(states);
+      var S1 = speaker1(state, phi, speakerOptimality);
+
+      observe(S1, utterance)
+
+      return {
+        state: state,
+        phi: phi
+      }
+    }})
+  }, 10000);
+
+  var speaker2 = function(state, phi, weights, speakerOptimality) {
+    Infer({method: "enumerate", model: function(){
+      var utterance = sample(utterancePrior);
+      var L1 = listener1(utterance, speakerOptimality);
+      var L1_state = marginalize(L1, "state");
+      var L1_goals = marginalize(L1, "phi");
+
+      var utilities = {
+        inf: L1_state.score(state),
+        soc: expectation(L1_state),
+        pres: L1_goals.score(phi)
+      }
+
+      var totalUtility = weights.soc * utilities.soc +
+          weights.pres * utilities.pres +
+          weights.inf * utilities.inf;
+
+      factor(speakerOptimality * totalUtility)
+
+      return utterance;
+    }})
+  };
+
+  // Run forward pass for each state
+  var predictions = {};
+  var kl_divergences = [];
+
+  map(function(state) {
+    var modelDist = speaker2(
+      state,
+      fixedParams.phi,
+      fixedParams.weights,
+      fixedParams.alpha
+    );
+
+    // Convert model distribution to object
+    var modelProbs = {};
+    map(function(utt) {
+      modelProbs[utt] = Math.exp(modelDist.score(utt));
+    }, utterances);
+
+    predictions[state] = modelProbs;
+
+    // Calculate KL divergence with ground truth
+    var groundTruth = currentMainTaskData[state.toString()];
+    var kl = KLDivergence(groundTruth, modelProbs);
+    kl_divergences.push(kl);
+
+    console.log("State " + state + " KL divergence: " + kl);
+  }, states);
+
+  var avgKL = sum(kl_divergences) / kl_divergences.length;
+  console.log("Average KL divergence: " + avgKL);
+
+  return {
+    predictions: predictions,
+    kl_divergences: kl_divergences,
+    avg_kl: avgKL
+  };
+};
+
+// Random baseline function
+var randomBaseline = function(scenarioKey) {
+  var randomParams = {
+    alpha: uniform(0, 20),
+    phi: uniform(0, 1),
+    weights: function() {
+      var w1 = uniform(0, 1);
+      var w2 = uniform(0, 1);
+      var w3 = uniform(0, 1);
+      var sum = w1 + w2 + w3;
+      return {
+        inf: w1/sum,
+        soc: w2/sum,
+        pres: w3/sum
+      };
+    }()
+  };
+
+  console.log("Random parameters: ");
+  console.log(randomParams);
+
+  return forwardPass(scenarioKey, randomParams);
+};
+
+// Main execution
+var scenario = "llama-instruct_app"; // Example scenario
+
+// Run with MAP estimates
+console.log("\n=== Forward pass with MAP estimates ===");
+var mapParams = mapEstimates["llama-instruct_first"] || {
+  // Default parameters if not found
+  alpha: 10.0,
+  phi: 0.5,
+  weights: {inf: 0.33, soc: 0.33, pres: 0.34}
+};
+var mapResults = forwardPass(scenario, mapParams);
+
+// Run random baseline
+console.log("\n=== Random baseline ===");
+var randomResults = randomBaseline(scenario);
+
+// Output comparison
+console.log("\n=== Comparison ===");
+console.log("MAP estimate avg KL: " + mapResults.avg_kl);
+console.log("Random baseline avg KL: " + randomResults.avg_kl);
+
+// Save results
+json.write("output/map_results.json", mapResults);
+json.write("output/random_results.json", randomResults);
