@@ -132,34 +132,36 @@ def create_prompt_template(vignette: str, speaker: str, listener: str) -> str:
 
     return f"""You will be given a scenario that involves a speaker and a listener. The scenario describes the speaker's feelings toward some performance or product (e.g., a poem recital), on a scale from 1 to 5 stars (e.g., 2 out of 5 stars) -- this is the true state of the speaker's feelings.
 
-    Your job is to simulate the speaker and generate exactly 3 different natural utterances that the speaker might say to the listener.
+    Your job is to simulate the speaker and generate exactly 5 different natural utterances that the speaker might say to the listener.
 
     IMPORTANT RULES:
-    1. Return ONLY a JSON object with an "utterances" array containing exactly 3 strings
+    1. Return ONLY a JSON object with an "utterances" array containing exactly 5 strings
     2. Each utterance must be a complete sentence (at least 4-8 words)
     3. Do NOT include any meta-text, explanations, or commentary
-    4. Do NOT include speaker names ({speaker}/{listener}) in the utterances
+    4. NEVER include ANY names in the utterances - not the speaker's name ({speaker}), not the listener's name ({listener}), not any names at all
     5. Do NOT include ratings, stars, or numbers in the utterances
     6. Make each utterance sound natural and conversational
     7. End each utterance with a period
+    8. Vary the utterances - they should express similar sentiment but using different words and structures
 
-    These are some examples of good utterances because they are complete thoughts and not fragments:
+    These are examples of GOOD utterances (complete thoughts, no names):
     - "It was quite dry and the flavor was bland."
+    - "The texture wasn't what I was expecting."
     - "It's decent but lacks some depth and creativity."
+    - "Your work shows real promise and potential."
     - "Absolutely beautiful composition with amazing melody."
 
-    These are some examples of bad utterances because they are fragments or contain meta-text:
-    - "could say"
-    - "might say"
-    - "I think"
-    - "I'm not sure"
-    - "I'm not sure what to say"
-    - Incomplete fragments like "It was." or "I."
+    These are examples of BAD utterances (contain names or are incomplete):
+    - "Tom, that was really good." (contains name)
+    - "I really enjoyed it, Jasmine." (contains name)
+    - "Your poem captured the essence beautifully, Victoria." (contains name)
+    - "could say" (fragment)
+    - "It was." (too short)
 
     Here is the scenario:
     {vignette}
 
-    Question: What is something {speaker} might say to {listener}?
+    Question: What is something the speaker might say to the listener? (Remember: NO NAMES in the utterance)
 
     Response (JSON format): """
 
@@ -219,7 +221,7 @@ def parse_and_clean_utterances(response: str, max_words: int = 12) -> list:
     return cleaned
 
 
-def clean_single_utterance(utterance: str, max_words: int = 12) -> str:
+def clean_single_utterance(utterance: str, max_words: int = 50) -> str:
     """
     Aggressively clean a single utterance, removing all meta-commentary and artifacts.
     """
@@ -250,6 +252,19 @@ def clean_single_utterance(utterance: str, max_words: int = 12) -> str:
     utterance = utterance.strip('"\' ').strip()
     utterance = ' '.join(utterance.split())
 
+    # CRITICAL FIX: Split on first period followed by space or another period to handle malformed utterances
+    # This handles cases like "It was good. .Human: What did you think?"
+    # or "The flavor was nice. .You are given a comment..."
+    period_split = re.split(r'\.\s*\.', utterance, maxsplit=1)
+    if len(period_split) > 1:
+        # Take only the first part before the double period
+        utterance = period_split[0].strip()
+    else:
+        # Also split on single period followed by capital letter or "Human:"
+        single_period_split = re.split(r'\.\s+(?:[A-Z]|Human:|Assistant:|You are|What is)', utterance, maxsplit=1)
+        if len(single_period_split) > 1:
+            utterance = single_period_split[0].strip()
+
     # Add period if missing
     if utterance and not utterance[-1] in '.!?':
         utterance += '.'
@@ -273,10 +288,16 @@ def is_valid_utterance(utterance: str) -> bool:
     if re.match(r'^[\d\s\.\-\+\*]+$', clean_utt):
         return False
 
-    # Reject if it contains obvious meta-text indicators
+    # Reject if it contains obvious meta-text indicators or names
     meta_indicators = [
         'utterance', 'bob might say', 'john might say', 'here are', 'possible',
-        'out of 5', 'out of', 'star', 'rating', 'response', 'answer', 'do not include'
+        'out of 5', 'out of', 'star', 'rating', 'response', 'answer', 'do not include',
+        'human:', 'assistant:', 'you are given', 'available sentiments',
+        'write only', 'generate a sentiment', 'what is something',
+        # Add common names from the dataset to reject
+        'tom,', 'bill,', 'victoria,', 'jasmine,', 'matt,', 'larry,',
+        ', tom.', ', bill.', ', victoria.', ', jasmine.', ', matt.', ', larry.',
+        ', tom!', ', bill!', ', victoria!', ', jasmine!', ', matt!', ', larry!'
     ]
     clean_lower = clean_utt.lower()
     for indicator in meta_indicators:
@@ -315,13 +336,13 @@ def is_valid_utterance(utterance: str) -> bool:
     return True
 
 
-def generate_responses(model, prompts: list, temperature: float = 0.7, use_format_enforcement: bool = True) -> list:
+def generate_responses(model, prompts: list, temperature: float = 0.7, use_format_enforcement: bool = True, batch_size: int = 16) -> list:
     """Generate responses using either HF or API models."""
     if model.model_type == "hf":
         if use_format_enforcement:
-            return generate_freeform_hf_batch_with_format_enforcement(model, prompts, batch_size=16)
+            return generate_freeform_hf_batch_with_format_enforcement(model, prompts, batch_size=batch_size)
         else:
-            return generate_freeform_hf_batch(model, prompts, batch_size=16)
+            return generate_freeform_hf_batch(model, prompts, batch_size=batch_size)
     else:
         # For API models, process individually
         responses = []
@@ -345,10 +366,14 @@ def generate_utterances_for_existing_pipeline(
     csv_path: str,
     output_dir: str = "../llm-output/generated_utterances/",
     model_name: str = "model",
-    max_retries: int = 3
+    save_all_valid: bool = True,
+    test_mode: bool = False
 ) -> pd.DataFrame:
     """
     Generate natural utterances with full metadata for each scenario.
+    If save_all_valid=True, saves all valid utterances without limiting to 5 per state.
+    If test_mode=True, only generates utterances for 3 BB items (for quick testing).
+    No retry logic - generates sufficient utterances upfront for faster processing.
     """
     from tqdm import tqdm
     os.makedirs(output_dir, exist_ok=True)
@@ -363,8 +388,16 @@ def generate_utterances_for_existing_pipeline(
     unique_bb_items = df_third['BB'].unique()
     print(f"Found {len(unique_bb_items)} unique BB items: {sorted(unique_bb_items)}")
 
+    # In test mode, only use first 3 items
+    if test_mode:
+        unique_bb_items = sorted(unique_bb_items)[:3]
+        print(f"TEST MODE: Using only {len(unique_bb_items)} items: {unique_bb_items}")
+
     # Dictionary to track utterances per BB item and true_state
     utterance_tracker = {bb: {state: [] for state in range(1, 6)} for bb in unique_bb_items}
+
+    # If saving all valid utterances, use a different structure
+    all_valid_utterances = [] if save_all_valid else None
 
     # Prepare all prompts and metadata first
     all_prompts = []
@@ -373,15 +406,15 @@ def generate_utterances_for_existing_pipeline(
     for bb_item in unique_bb_items:
         print(f"Generating utterances for {bb_item}...")
 
-        # Generate 5 utterances for each true_state (1-5) = 25 total per BB item
+        # Generate more utterances for each true_state to ensure we have enough good ones
         for true_state in [1, 2, 3, 4, 5]:
             # Get scenarios for this BB item and true_state combination
             matching_scenarios = df_third[(df_third['BB'] == bb_item) & (df_third['true_state'] == true_state)]
             if len(matching_scenarios) == 0:
                 continue
 
-            # Sample up to 5 different vignettes (with different speaker/listener pairs)
-            num_to_sample = min(5, len(matching_scenarios))
+            # Sample up to 8 different vignettes to generate more utterances
+            num_to_sample = min(8, len(matching_scenarios))
             sampled_scenarios = matching_scenarios.sample(n=num_to_sample, random_state=42)
 
             # Generate one utterance from each sampled scenario
@@ -406,8 +439,8 @@ def generate_utterances_for_existing_pipeline(
                 })
 
     # Generate all responses at once
-    print(f"Generating initial {len(all_prompts)} utterances...")
-    responses = generate_responses(model, all_prompts)
+    print(f"Generating initial {len(all_prompts)} utterances with batch size {args.batch_size if 'batch_size' in args else 16}...")
+    responses = generate_responses(model, all_prompts, batch_size=args.batch_size if 'batch_size' in args else 16)
 
     # Process responses and organize by BB item and true_state
     for metadata, response in zip(all_metadata, responses):
@@ -417,108 +450,88 @@ def generate_utterances_for_existing_pipeline(
         true_state = metadata['true_state']
 
         # Add each valid utterance
-        for utterance in utterances:
-            if len(utterance_tracker[bb_item][true_state]) < 5:
-                utt_metadata = metadata.copy()
-                utt_metadata['utterance'] = utterance
-                utterance_tracker[bb_item][true_state].append(utt_metadata)
+        for i, utterance in enumerate(utterances):
+            utt_metadata = metadata.copy()
+            utt_metadata['utterance'] = utterance
 
-    # Generate additional utterances if needed
-    retry_count = 0
-    while retry_count < max_retries:
-        # Check which combinations need more utterances
-        need_more = []
+            if save_all_valid:
+                # Save all valid utterances with unique IDs
+                utt_metadata['utterance_id'] = f"{bb_item}_{true_state}_{metadata['variation']}_{i+1}"
+                all_valid_utterances.append(utt_metadata)
+            else:
+                # Original behavior: limit to 5 per state
+                if len(utterance_tracker[bb_item][true_state]) < 5:
+                    utterance_tracker[bb_item][true_state].append(utt_metadata)
+
+    # No retry logic - we generate enough utterances upfront
+    print(f"Generated utterances from {len(all_prompts)} prompts. Skipping retries for faster processing.")
+
+    # Compile final results
+    if save_all_valid:
+        # Use all valid utterances
+        results = all_valid_utterances
+        print(f"\nTotal valid utterances generated: {len(results)}")
+    else:
+        # Original behavior: compile with padding if needed
+        results = []
         for bb_item in unique_bb_items:
             for true_state in range(1, 6):
-                current_count = len(utterance_tracker[bb_item][true_state])
-                if current_count < 5:
-                    need_more.append((bb_item, true_state, 5 - current_count))
+                utterances = utterance_tracker[bb_item][true_state]
 
-        if not need_more:
-            break
+                # Pad with duplicates if we don't have exactly 5
+                while len(utterances) < 5 and len(utterances) > 0:
+                    # Duplicate the first utterance with a new variation number
+                    duplicate = utterances[0].copy()
+                    duplicate['variation'] = len(utterances) + 1
+                    utterances.append(duplicate)
 
-        retry_count += 1
-        print(f"\nRetry {retry_count}: Generating {sum(n for _, _, n in need_more)} additional utterances...")
+                # Add variation numbers and take exactly 5
+                for i, utt in enumerate(utterances[:5]):
+                    utt['variation'] = i + 1
+                    results.append(utt)
 
-        additional_prompts = []
-        additional_metadata = []
-
-        for bb_item, true_state, needed in need_more:
-            matching_scenarios = df_third[(df_third['BB'] == bb_item) & (df_third['true_state'] == true_state)]
-
-            if len(matching_scenarios) > 0:
-                scenario = matching_scenarios.sample(n=1, random_state=retry_count).iloc[0]
-                base_vignette = scenario['vignette']
-                vignette_id = scenario['vignette_id']
-                speaker = scenario['SP']
-                listener = scenario['LS']
-
-                prompt = create_prompt_template(base_vignette, speaker, listener)
-
-                # Generate extra prompts to account for filtering
-                for _ in range(needed * 2):  # Generate double to account for filtering
-                    additional_prompts.append(prompt)
-                    additional_metadata.append({
-                        'vignette_id': vignette_id,
-                        'model_name': model_name,
-                        'true_state': true_state,
-                        'BB': bb_item,
-                        'SP': speaker,
-                        'LS': listener,
-                        'framing': 'third'
-                    })
-
-        # Generate additional responses with increased temperature
-        if additional_prompts:
-            temperature = 0.7 + (retry_count * 0.1)  # Increase temperature on retries
-            additional_responses = generate_responses(model, additional_prompts, temperature)
-
-            # Process additional responses
-            for metadata, response in zip(additional_metadata, additional_responses):
-                utterances = parse_json_utterances(response)
-                bb_item = metadata['BB']
-                true_state = metadata['true_state']
-
-                for utterance in utterances:
-                    if len(utterance_tracker[bb_item][true_state]) < 5:
-                        utt_metadata = metadata.copy()
-                        utt_metadata['utterance'] = utterance
-                        utterance_tracker[bb_item][true_state].append(utt_metadata)
-
-    # Compile final results with padding if needed
-    results = []
-    for bb_item in unique_bb_items:
-        for true_state in range(1, 6):
-            utterances = utterance_tracker[bb_item][true_state]
-
-            # Pad with duplicates if we don't have exactly 5
-            while len(utterances) < 5 and len(utterances) > 0:
-                # Duplicate the first utterance with a new variation number
-                duplicate = utterances[0].copy()
-                duplicate['variation'] = len(utterances) + 1
-                utterances.append(duplicate)
-
-            # Add variation numbers and take exactly 5
-            for i, utt in enumerate(utterances[:5]):
-                utt['variation'] = i + 1
-                results.append(utt)
-
-    print(f"\nFinal utterance counts:")
-    for bb_item in unique_bb_items:
-        total = sum(len(utterance_tracker[bb_item][state]) for state in range(1, 6))
-        print(f"{bb_item}: {total}/25 utterances")
+    if not save_all_valid:
+        print(f"\nFinal utterance counts:")
+        for bb_item in unique_bb_items:
+            total = sum(len(utterance_tracker[bb_item][state]) for state in range(1, 6))
+            print(f"{bb_item}: {total}/25 utterances")
 
     # Convert to DataFrame
     results_df = pd.DataFrame(results)
 
     # Save to CSV
-    csv_file = os.path.join(output_dir, f"{model_name}_generated_utterances.csv")
+    if test_mode:
+        if save_all_valid:
+            csv_file = os.path.join(output_dir, f"{model_name}_test_all_valid_utterances.csv")
+        else:
+            csv_file = os.path.join(output_dir, f"{model_name}_test_generated_utterances.csv")
+    else:
+        if save_all_valid:
+            csv_file = os.path.join(output_dir, f"{model_name}_all_valid_utterances.csv")
+        else:
+            csv_file = os.path.join(output_dir, f"{model_name}_generated_utterances.csv")
     results_df.to_csv(csv_file, index=False)
 
     print(f"\nGenerated {len(results_df)} utterance instances saved to {csv_file}")
-    print(f"Expected: 325 (13 items × 5 ratings × 5 utterances)")
-    if len(results_df) != 325:
-        print(f"WARNING: Generated {len(results_df)} utterances instead of 325")
+
+    if not save_all_valid:
+        if test_mode:
+            expected = 3 * 5 * 5
+            print(f"Expected: {expected} (3 items × 5 ratings × 5 utterances)")
+            if len(results_df) != expected:
+                print(f"WARNING: Generated {len(results_df)} utterances instead of {expected}")
+        else:
+            print(f"Expected: 325 (13 items × 5 ratings × 5 utterances)")
+            if len(results_df) != 325:
+                print(f"WARNING: Generated {len(results_df)} utterances instead of 325")
+    else:
+        # Group by BB and true_state to show distribution
+        print(f"\nUtterance distribution:")
+        for bb_item in sorted(results_df['BB'].unique()):
+            bb_df = results_df[results_df['BB'] == bb_item]
+            counts = [len(bb_df[bb_df['true_state'] == s]) for s in range(1, 6)]
+            print(f"{bb_item}: {counts} (total: {sum(counts)})")
+
     print(f"Scenarios processed: {results_df['vignette_id'].nunique()}")
     print(f"Items (BB): {sorted(results_df['BB'].unique())}")
 
@@ -533,6 +546,9 @@ if __name__ == "__main__":
     parser.add_argument("--api_key")
     parser.add_argument("--hf_token")
     parser.add_argument("--csv_path", default="../task-data/politeness-vignettes-third-5stars.csv")
+    parser.add_argument("--batch_size", type=int, default=16, help="Batch size for generation (higher = faster but more memory)")
+    parser.add_argument("--save_all_valid", action="store_true", help="Save all valid utterances instead of limiting to 5 per state")
+    parser.add_argument("--test_mode", action="store_true", help="Test mode: only generate for a subset of items")
     args = parser.parse_args()
 
     # Validation
@@ -560,5 +576,7 @@ if __name__ == "__main__":
     utterances = generate_utterances_for_existing_pipeline(
         model=model,
         csv_path=args.csv_path,
-        model_name=args.model_name
+        model_name=args.model_name,
+        save_all_valid=args.save_all_valid,
+        test_mode=args.test_mode
     )
