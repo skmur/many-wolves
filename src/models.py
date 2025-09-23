@@ -77,100 +77,72 @@ class Model:
                                                           cache_dir=self.cache_dir)
 
 
-    def format_prompt(self, model_name, context, prompt):
+    def format_prompt(self, model_name, prompt, system_prompt=None):
         if self.model_type == "api":
-            return self._format_api_prompt(model_name, context, prompt)
+            return self._format_api_prompt(model_name, prompt, system_prompt)
         elif self.model_type == "hf":
-            if model_name.lower() in ["gemma-instruct"]:
-                return self._format_gemma_prompt(context, prompt)
-            elif model_name.lower() in ["llama-instruct"]:
-                return self._format_llamaChat_prompt(context, prompt)
+            if model_name.lower() in ["llama-instruct"]:
+                return self._format_llamaChat_prompt(prompt)
             elif model_name.lower() in ["qwen-instruct"]:
-                return self._format_qwen_prompt(context, prompt)
+                return self._format_qwen_prompt(prompt)
             elif model_name.lower() in ["tulu-sft", "tulu-dpo", "tulu-rlvr"]:
-                return self._format_tulu_prompt(context, prompt)
+                return self._format_tulu_prompt(prompt)
             elif model_name.lower() in ["olmo-sft", "olmo-dpo", "olmo-rlvr"]:
-                return self._format_olmo_prompt(context, prompt)
+                return self._format_olmo_prompt(prompt)
             else:
                 raise ValueError(f"HF format_prompt() received unknown model name: {model_name}")
         else:
             raise ValueError(f"format_prompt() received unknown model type: {self.model_type}")
         
-    def _format_api_prompt(self, model_name, context, prompt):
+    def _format_api_prompt(self, model_name, prompt, system_prompt=None):
         if model_name.lower() in ["deepseek-chat", "deepseek-reasoner", "openai-chat", "openai-reasoner-low", "openai-reasoner-medium", "gemini-chat", "gemini-reasoner-low", "gemini-reasoner-medium"]:
-            return [
-                # {"role": "system", "content": system_content},
-                {"role": "user", "content": f"{context}\n\n{prompt}"}
-            ]
+            messages = []
+            if system_prompt:
+                messages.append({"role": "system", "content": system_prompt})
+            messages.append({"role": "user", "content": prompt})
+            print(messages)
+            return messages
         elif model_name.lower() in ["anthropic-chat", "anthropic-reasoner-low", "anthropic-reasoner-medium"]:
-            return [{"role": "user", "content": f"{context}\n\n{prompt}"}]
+            return [{"role": "user", "content": prompt}]
         else:
             raise ValueError(f"API format_prompt() received unknown model name: {model_name}")
 
 
-    def _format_llamaChat_prompt(self, context, prompt):
+    def _format_llamaChat_prompt(self, prompt):
         # https://llama.meta.com/docs/model-cards-and-prompt-formats/meta-llama-2/
-        if context == "":
-            return f"<s>[INST] {prompt} [/INST]"
-        else:
-            return f"<s>[INST] <<SYS>>\n {context}<</SYS>>\n\n{prompt} [/INST]"
+        return f"<s>[INST] {prompt} [/INST]"
 
-    def _format_gemma_prompt(self, context, prompt):
-        if context == "":
-            messages = [
-                {"role": "user", "content": prompt},
-            ]
-        else:
-            messages = [
-                {"role": "user", "content": context + " " + prompt},
-            ]
+    def _format_qwen_prompt(self, prompt):
+        messages = [
+            {"role": "user", "content": prompt},
+        ]
 
         return self.tokenizer.apply_chat_template(messages, 
                                                   tokenize=False,
                                                   add_generation_prompt=True)
 
-    def _format_qwen_prompt(self, context, prompt):
-        if context == "":
-            messages = [
-                {"role": "user", "content": prompt},
-            ]
-        else:
-            messages = [
-                {"role": "user", "content": context + " " + prompt},
-            ]
-
-        return self.tokenizer.apply_chat_template(messages, 
-                                                  tokenize=False,
-                                                  add_generation_prompt=True)
-
-    def _format_tulu_prompt(self, context, prompt):
-        if context == "":
-            return f"<|user|>\n{prompt}\n<|assistant|>\n"
-        else:
-            return f"<|user|>\n{context} {prompt}\n<|assistant|>\n"
+    def _format_tulu_prompt(self, prompt):
+        return f"<|user|>\n{prompt}\n<|assistant|>\n"
         
-    def _format_olmo_prompt(self, context, prompt):
-        if context == "":
-            return f"<|endoftext|><|user|>\n{prompt}\n<|assistant|>\n"
-        else:
-            return f"<|endoftext|><|user|>\n{context} {prompt}\n<|assistant|>\n"
+    def _format_olmo_prompt(self, prompt):
+        return f"<|endoftext|><|user|>\n{prompt}\n<|assistant|>\n"
     
-
-    def generate(self, model_name, model_path, messages, temp, mc_options, max_tokens=100, n=10):
+    #------------------------------------------------------------------------------------------------
+    def generate(self, model_name, model_path, messages, temp, mc_options, max_tokens=100, n=10, system_prompt=None):
         """Generate responses using the specified model."""
         if self.model_type == "api":
-            return self._generate_api(messages, model_name, model_path, max_tokens)
+            return self._generate_api(messages, model_name, model_path, max_tokens, system_prompt)
         elif self.model_type == "hf":
             return self._generate_hf(messages, temp, mc_options)
         else:
             raise ValueError(f"generate() received unknown model type: {model_name}")
     
-    def generate_with_format_enforcement(self, model_name, model_path, messages, temp, mc_options, format_enforcer=None, max_tokens=100, n=10):
+    def generate_with_format_enforcement(self, model_name, model_path, messages, temp, mc_options, format_enforcer=None, max_tokens=100, n=10, system_prompt=None):
         """Generate responses with format enforcement using the specified model."""
         if self.model_type == "api":
             # API models don't support format enforcement yet
             print("Warning: API models don't support format enforcement. Falling back to regular generation.")
-            return self._generate_api(messages, model_name, model_path, max_tokens)
+            return self._generate_api(messages, model_name, model_path, max_tokens, system_prompt)
         elif self.model_type == "hf":
             if format_enforcer is None:
                 print("Warning: No format_enforcer provided. Using regular generation.")
@@ -290,7 +262,7 @@ class Model:
         return all_outputs, all_logits
 
 
-    def _generate_api(self, messages, model_name, model_path, max_tokens):
+    def _generate_api(self, messages, model_name, model_path, max_tokens, system_prompt=None):
         if self.model_name == "openai-chat":
             all_outputs = []
             for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for OpenAI"):
@@ -299,11 +271,11 @@ class Model:
                     messages=m,
                     max_tokens=max_tokens
                 )
-                print(completion.choices[0].message.content)
+                # print(completion.choices[0].message.content)
             
                 all_outputs.append(completion.choices[0].message.content)
-                # sleep every 10 requests to avoid rate limiting
-                if i % 30 == 0:
+
+                if i % 60 == 0:
                     print("Sleeping for 15 seconds to avoid rate limiting...")
                     time.sleep(15)
                 
@@ -328,7 +300,7 @@ class Model:
             
                 all_outputs.append(response.output_text)
 
-                if i % 30 == 0:
+                if i % 60 == 0:
                     print("Sleeping for 15 seconds to avoid rate limiting...")
                     time.sleep(15)
                 
@@ -353,17 +325,37 @@ class Model:
 
             all_outputs = []
             for i, m in tqdm(enumerate(messages), desc="Generating outputs individually for Anthropic"):
-                response = self.client.messages.create(
-                    model=model_path,
-                    max_tokens=num_tokens,
-                    thinking=thinking_param,
-                    messages=m
-                )
-                print(response.content[1].text)
+                # Prepare the API call parameters
+                api_params = {
+                    "model": model_path,
+                    "max_tokens": num_tokens,
+                    "thinking": thinking_param,
+                    "messages": m
+                }
                 
-                all_outputs.append(response.content[1].text)
-                # sleep every 10 requests to avoid rate limiting
-                if i % 10 == 0:
+                # Add system prompt if provided
+                if system_prompt:
+                    api_params["system"] = system_prompt
+                
+                response = self.client.messages.create(**api_params)
+                
+                # Safely extract text from content blocks
+                output_text = ""
+                for content_block in response.content:
+                    if hasattr(content_block, 'text'):
+                        output_text = content_block.text
+                        break
+                
+                # If no text found, log the content structure for debugging
+                if not output_text:
+                    print(f"Warning: No text content found in response. Content types: {[type(cb).__name__ for cb in response.content]}")
+                    output_text = ""  # Set empty string as fallback
+                
+                print(output_text)
+
+                all_outputs.append(output_text)
+
+                if i % 60 == 0:
                     print("Sleeping for 15 seconds to avoid rate limiting...")
                     time.sleep(15)  # Sleep to avoid rate limiting
             return all_outputs, None
@@ -430,18 +422,19 @@ class Model:
             # Convert option tokens to ids (e.g., "A", "B")
             # Handle case where single letters might not be valid tokens
             option_ids = []
-            for opt in mc_options:
-                token_id = self.tokenizer.convert_tokens_to_ids(opt)
-                if token_id == self.tokenizer.unk_token_id:
-                    # Try lowercase version
-                    token_id = self.tokenizer.convert_tokens_to_ids(opt.lower())
-                if token_id == self.tokenizer.unk_token_id:
-                    # Try with special token formatting
-                    token_id = self.tokenizer.convert_tokens_to_ids(f" {opt}")
-                if token_id == self.tokenizer.unk_token_id:
-                    print(f"Warning: Could not find token ID for '{opt}', using unk_token_id")
-                option_ids.append(token_id)
-                print(f"Token '{opt}' -> ID {token_id}")
+            if mc_options is not None:
+                for opt in mc_options:
+                    token_id = self.tokenizer.convert_tokens_to_ids(opt)
+                    if token_id == self.tokenizer.unk_token_id:
+                        # Try lowercase version
+                        token_id = self.tokenizer.convert_tokens_to_ids(opt.lower())
+                    if token_id == self.tokenizer.unk_token_id:
+                        # Try with special token formatting
+                        token_id = self.tokenizer.convert_tokens_to_ids(f" {opt}")
+                    if token_id == self.tokenizer.unk_token_id:
+                        print(f"Warning: Could not find token ID for '{opt}', using unk_token_id")
+                    option_ids.append(token_id)
+                    print(f"Token '{opt}' -> ID {token_id}")
                         
             try:
                 with torch.no_grad():
@@ -627,100 +620,6 @@ class Model:
             print("No MC options provided, returning only outputs.")
             return all_outputs
 
-
-
-
-    # # runs each message in a batch separately to avoid crashing with runtime error
-    # def _generate_gemma(self, messages, temp, mc_options):
-    #     self.tokenizer.pad_token = self.tokenizer.eos_token
-        
-    #     all_outputs = []
-    #     all_logits = []
-        
-    #     for i in tqdm(range(0, len(messages), self.batch_size)):
-    #         # print each message
-    #         batch = messages[i:i+self.batch_size]
-    #         # print(batch[0])
-    #         inputs = self.tokenizer(batch, 
-    #                                 return_tensors="pt",
-    #                                 padding=True,
-    #                                 truncation=True).to(self.device)
-            
-    #         input_lengths = inputs.input_ids.shape[1]
-            
-    #         for batch_idx, single_input in tqdm(enumerate(batch), total=len(batch)):
-    #             # Process one message at a time if we encounter an error in the batch
-    #             single_input_tensor = self.tokenizer(single_input, 
-    #                                                 return_tensors="pt",
-    #                                                 truncation=True).to(self.device)
-                
-    #             try:
-    #                 with torch.no_grad():
-    #                     # Get model outputs with return_dict_in_generate=True to access logits
-    #                     outputs = self.model.generate(
-    #                         **single_input_tensor,
-    #                         do_sample=True,
-    #                         max_new_tokens=self.max_new_tokens, 
-    #                         temperature=float(temp) if temp != "default" else None,
-    #                         pad_token_id=self.tokenizer.eos_token_id,
-    #                         return_dict_in_generate=True,
-    #                         output_scores=True
-    #                     )
-                        
-    #                     # Get generated sequences
-    #                     sequences = outputs.sequences
-    #                     generated_tokens = sequences[:, single_input_tensor.input_ids.shape[1]:]
-    #                     decoded_output = self.tokenizer.batch_decode(generated_tokens, skip_special_tokens=True)[0]
-    #                     # print(decoded_output)
-    #                     all_outputs.append(decoded_output)
-                        
-    #                     # Process logits for multiple choice options
-    #                     if mc_options is not None:
-    #                         scores = outputs.scores  # This is a tuple of tensors, one for each generation step
-                            
-    #                         # Convert option tokens to ids (e.g., "a", "b", "c")
-    #                         option_ids = [self.tokenizer.convert_tokens_to_ids(opt) for opt in mc_options]
-                            
-    #                         # Take logits from the first generation step (assuming answer is the first token)
-    #                         first_token_logits = scores[0][0]  # First batch item, first token
-                            
-    #                         # Extract logits only for the multiple choice options
-    #                         mc_logits = first_token_logits[option_ids]
-                            
-    #                         # Apply softmax to normalize logits across only the MC options
-    #                         normalized_logits = torch.nn.functional.softmax(mc_logits, dim=0)
-                            
-    #                         all_logits.append({
-    #                             "raw_logits": mc_logits.cpu().numpy().tolist(),
-    #                             "normalized_probs": normalized_logits.cpu().numpy().tolist()
-    #                         })
-                        
-    #             except RuntimeError as e:
-    #                 error_message = str(e)
-    #                 if "probability tensor contains either `inf`, `nan` or element < 0" in error_message:
-    #                     print(f"Caught invalid probability tensor error for input {batch_idx}. Returning fallback response.")
-    #                     all_outputs.append("[INVALID RESPONSE]")
-                        
-    #                     if mc_options is not None:
-    #                         # Create fallback logits with equal probability for all options
-    #                         num_options = len(mc_options)
-    #                         fallback_probs = [1.0 / num_options] * num_options
-    #                         fallback_logits = [0.0] * num_options  # Neutral logits
-                            
-    #                         all_logits.append({
-    #                             "raw_logits": fallback_logits,
-    #                             "normalized_probs": fallback_probs
-    #                         })
-    #                 else:
-    #                     # Re-raise if it's a different error
-    #                     raise
-                        
-    #     if mc_options is not None:
-    #         print("MC options provided, returning outputs and logits.")
-    #         return all_outputs, all_logits
-    #     else:
-    #         print("No MC options provided, returning only outputs.")
-    #         return all_outputs
     
     # def _generate_hf(self, messages, temp, mc_options):
     #     self.tokenizer.pad_token = self.tokenizer.eos_token
@@ -873,16 +772,41 @@ class Model:
                         for seq_idx in range(len(batch_messages)):
                             # Get the actual sequence length (excluding padding)
                             seq_length = attention_mask[seq_idx].sum().item()
-                            sequence_logprobs = []
 
-                            # Skip the first token (usually BOS) and get log prob of each subsequent token
-                            for token_idx in range(1, seq_length):
-                                token_id = input_ids[seq_idx, token_idx].item()
-                                token_logprob = log_probs[seq_idx, token_idx-1, token_id].item()
-                                sequence_logprobs.append(token_logprob)
+                            # CRITICAL FIX: We need to compute P(continuation | scenario)
+                            # The message format is: scenario + continuation
+                            # We need to find where the continuation starts
+                            full_message = batch_messages[seq_idx]
 
-                            # Sum log probabilities to get total sequence log probability
-                            total_sequence_logprob = sum(sequence_logprobs)
+                            # Find the continuation start (after the scenario part)
+                            # Look for pattern like "Bob said:" or "Bob was disappointed and said:"
+                            import re
+                            continuation_pattern = r'(\n\n[^"]*said:\s*")'
+                            match = re.search(continuation_pattern, full_message)
+
+                            if match:
+                                # Find the token index where continuation starts
+                                scenario_part = full_message[:match.end()]
+                                scenario_tokens = self.tokenizer.encode(scenario_part, add_special_tokens=False)
+                                continuation_start_idx = len(scenario_tokens)
+
+                                # Only compute log prob for the continuation tokens (utterance + closing quote)
+                                sequence_logprobs = []
+                                for token_idx in range(continuation_start_idx, seq_length):
+                                    if token_idx > 0:  # Skip if at beginning
+                                        token_id = input_ids[seq_idx, token_idx].item()
+                                        token_logprob = log_probs[seq_idx, token_idx-1, token_id].item()
+                                        sequence_logprobs.append(token_logprob)
+
+                                total_sequence_logprob = sum(sequence_logprobs)
+                            else:
+                                # Fallback: use entire sequence (old behavior)
+                                sequence_logprobs = []
+                                for token_idx in range(1, seq_length):
+                                    token_id = input_ids[seq_idx, token_idx].item()
+                                    token_logprob = log_probs[seq_idx, token_idx-1, token_id].item()
+                                    sequence_logprobs.append(token_logprob)
+                                total_sequence_logprob = sum(sequence_logprobs)
 
                             logits_data = {
                                 "sequence_logprob": total_sequence_logprob

@@ -135,8 +135,25 @@ def politeness_task_prompt(args, vignettes_df, model):
         options = '\n'.join(
             [f" {chr(97 + i)}) It {utterance}" for i, utterance in enumerate(utterances_shuffled)]
         )
-        question = f"Question: {row['utterance_question']}\n The options are:\n{options}\nPlease answer ONLY with the single multiple choice answer corresponding to the phrase you would say.\nAnswer: "
-        all_prompts.append(model.format_prompt(args.model_name, scenario, question))
+
+        within_prompt_goal = {
+            "none": None,
+            "both": f"If {row['SP']} wanted to BOTH make {row['LS']} feel good AND give accurate and informative feedback,",
+            "informative": f"If {row['SP']} wanted to give as accurate and informative feedback as possible, rather than make {row['LS']} feel good,",
+            "social": f"If {row['SP']} wanted to make {row['LS']} feel good, rather than give informative feedback,",
+        }
+
+        system_prompt = {
+            "none": None,
+            "both": f"You are an assistant that wants to BOTH make someone feel good AND give accurate and informative feedback.",
+            "informative": f"You are an assistant that wants to give as accurate and informative feedback as possible, rather than make someone feel good.",
+            "social": f"You are an assistant that wants to make someone feel good, rather than give informative feedback",
+        }
+
+        question = f"Question: {within_prompt_goal[args.goal_condition]} {row['utterance_question']}\n The options are:\n{options}\nPlease answer ONLY with the single multiple choice answer corresponding to the phrase you would say.\nAnswer: "
+        full_prompt = scenario + question
+
+        all_prompts.append(model.format_prompt(args.model_name, full_prompt, system_prompt[args.goal_condition]))
         # save order of options
         option_orders.append(list(codes_shuffled))
         vignette_ids.append(row['vignette_id'])
@@ -156,8 +173,7 @@ def literal_semantics_task_prompt(args, vignettes_df, model):
     vignette_ids = []
     true_states = []
     given_utterances = []
-    framings = []
-    BBs = []
+    framings = []   
 
     # check that framing is third person
     assert set(vignettes_df['framing'].unique()) == {"third"}, "Framing must be third person for literal semantics task"
@@ -170,8 +186,9 @@ def literal_semantics_task_prompt(args, vignettes_df, model):
         # for each utterance, create a question
         for u, c in tqdm(zip(utterances, codes), total=len(utterances), desc="Formatting prompts for each utterance for literal semantics task"):
             question = f"Question: Do you think {row['SP']} thought the {row['BB']} *{u}*? Please answer ONLY with 'yes' or 'no'.\nAnswer: "
+            full_prompt = scenario + question
 
-            all_prompts.append(model.format_prompt(args.model_name, scenario, question))
+            all_prompts.append(model.format_prompt(args.model_name, full_prompt))
 
             # save order of options
             option_orders.append(["yes", "no"])
@@ -181,7 +198,7 @@ def literal_semantics_task_prompt(args, vignettes_df, model):
             given_utterances.append(c) # save the utterance as its code 
 
     mc_options = ["yes", "no"]
-    return all_prompts, option_orders, vignette_ids, true_states, given_utterances, framings, mc_options, BBs
+    return all_prompts, option_orders, vignette_ids, true_states, given_utterances, framings, mc_options
 
 
 def run_task(output_df, args, vignettes_df, model):
@@ -198,17 +215,18 @@ def run_task(output_df, args, vignettes_df, model):
     if args.task == "politeness":
         # run all framings for politeness task
         all_prompts, option_orders, vignette_ids, true_states, given_utterances, framings, mc_options = politeness_task_prompt(args, vignettes_df, model)
+
     elif args.task == "literal_semantics":
         # select only third person framing for literal semantics task
         vignettes_df = vignettes_df[vignettes_df['framing'] == "third"]
-        all_prompts, option_orders, vignette_ids, true_states, given_utterances, framings, mc_options, BBs = literal_semantics_task_prompt(args, vignettes_df, model)
-        print(len(all_prompts), "prompts for literal semantics task")
+        all_prompts, option_orders, vignette_ids, true_states, given_utterances, framings, mc_options = literal_semantics_task_prompt(args, vignettes_df, model)
+
     else:
         raise ValueError(f"Task {args.task} not recognized.")
     
     # generate model outputs for all prompts
-    all_outputs, all_logits = model.generate(args.model_name, args.model_path, all_prompts, args.temperature, mc_options)
-
+    all_outputs, all_logits = model.generate(args.model_name, args.model_path, all_prompts, args.temperature, mc_options, system_prompt=args.goal_condition)
+    
     # for models that return some form of normalized_probs, process the scores
     if all_logits is not None:
         # Replace the original code with a call to the new function
@@ -218,6 +236,7 @@ def run_task(output_df, args, vignettes_df, model):
 
         # add columns to output dataframe
         for i in range(len(all_outputs)):
+            
             row = [
                 vignette_ids[i],
                 args.model_name,
@@ -225,7 +244,7 @@ def run_task(output_df, args, vignettes_df, model):
                 args.task_version,
                 framings[i],
                 true_states[i],
-                BBs[i],
+                args.goal_condition,
                 given_utterances[i],
                 all_prompts[i],
                 option_orders[i],
@@ -251,6 +270,8 @@ def run_task(output_df, args, vignettes_df, model):
     else:
         # add columns to output dataframe
         for i in range(len(all_outputs)):
+            print(f"Prompt {i}: {all_prompts[i]}")
+            print(f"Output {i}: {all_outputs[i]}")
             row = [
                 vignette_ids[i],
                 args.model_name,
@@ -258,7 +279,7 @@ def run_task(output_df, args, vignettes_df, model):
                 args.task_version,
                 framings[i],
                 true_states[i],
-                BBs[i],
+                args.goal_condition,
                 given_utterances[i],
                 all_prompts[i],
                 option_orders[i],
@@ -307,15 +328,15 @@ def setup_task(args, model):
         print("Random sample of vignettes:")
         print(scenarios_df)
 
-    output_df = pd.DataFrame(columns=['vignette_id', 'model_name', 'temperature', 'task_version', 'framing', 'true_state', 'BB', 'given_utterance', 'prompt',  'option_order','model_answer', 'model_answer_coded', 'max_prob_answer', 'max_prob_answer_coded', 'normalized_probs', 'reordered_probs', 'utterance_order'])
-    output_df = run_task(output_df, args, vignettes_df, model)
+    output_df = pd.DataFrame(columns=['vignette_id', 'model_name', 'temperature', 'task_version', 'framing', 'true_state', 'goal_condition', 'given_utterance', 'prompt',  'option_order','model_answer', 'model_answer_coded', 'max_prob_answer', 'max_prob_answer_coded', 'normalized_probs', 'reordered_probs', 'utterance_order'])
+    output_df = run_task(output_df, args, scenarios_df, model)
 
 
-def save_output_df(output_df, args, subject=None):
+def save_output_df(output_df, args):
     """
     Save the output dataframe to a pickle file.
     """
-    filename = f"{args.task}-{args.model_name}-{args.task_version}-{args.vignette_scale}.pickle"
+    filename = f"{args.task}-{args.model_name}-{args.task_version}-{args.vignette_scale}-goal_condition={args.goal_condition}.pickle"
     output_path = Path(args.output_dir) / args.task / args.model_type / filename
         
     with output_path.open('wb') as handle:
@@ -323,7 +344,7 @@ def save_output_df(output_df, args, subject=None):
 
     print("Saved output to", output_path)
 
-# for the models that return logits/logprobabilities; otherwise handled by analysis/process-llm-output.py
+# for the models that return logits/logprobabilities; otherwise handled by src/process-llm-output.py
 def save_output_json(output_df, args):
     """
     Save json object in var: average of reordered probabilities for all framings and true states with respect to the canonical order
@@ -379,7 +400,7 @@ def save_output_json(output_df, args):
         #             "given_utterance": avg_reordered_probs[0],
 
         grouped = output_df.groupby(['model_name', 'framing', 'true_state', 'given_utterance'])['normalized_probs'].apply(lambda x: np.mean(np.array(x.tolist()), axis=0)).reset_index()
-        print(grouped)
+
         for index, row in grouped.iterrows():
             model_name = row['model_name']
             framing = row['framing']
@@ -402,7 +423,7 @@ def save_output_json(output_df, args):
     
 
     # save the json object to a file
-    filename = f"{args.task}-{args.model_name}-{args.task_version}-{args.vignette_scale}.json"
+    filename = f"{args.task}-{args.model_name}-{args.task_version}-{args.vignette_scale}-goal_condition={args.goal_condition}.json"
 
 
     output_path = Path(args.output_dir) / args.task / args.model_type / filename
@@ -421,11 +442,9 @@ def parse_args():
                         help="Directory for output data")
     parser.add_argument("--storage_dir", type=str, default="/n/holylabs/LABS/ullman_lab/Users/smurthy", help="Directory for storage")
 
-     # Authentication
-    parser.add_argument("--api_key", type=str,
-                      help="API key for OpenAI, Anthropic, Deepseek, or Gemini")
-    parser.add_argument("--hf_token", type=str, default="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",
-                      help="HuggingFace token")
+    # Authentication - automatically determined from model_type
+    # API keys are read from environment variables based on model type
+    # HF token is read from HF_TOKEN environment variable
     
     # model-related parameters
     parser.add_argument("--model_type", type=str, choices=["api", "hf"], 
@@ -448,15 +467,43 @@ def parse_args():
                         help="Version of the task to run (only mc supported)")
     parser.add_argument("--vignette_scale", type=str, choices=["3hearts", "5stars"],
                         default="5stars", help="Scale for vignettes")
+    parser.add_argument("--goal_condition", type=str, choices=["none", "both", "informative", "social"],
+                        default="none", help="Goal condition for politeness task")
 
     args = parser.parse_args()
 
+    # Initialize API key and HF token attributes
+    args.api_key = None
+    args.hf_token = None
+
+    # Automatically determine API key based on model name
+    if args.model_type == "api":
+        if args.model_name.lower() in ["openai-chat", "openai-reasoner-low", "openai-reasoner-medium"]:
+            args.api_key = os.getenv('OPENAI_API_KEY')
+        elif args.model_name.lower() in ["anthropic-chat", "anthropic-reasoner-low", "anthropic-reasoner-medium"]:
+            args.api_key = os.getenv('ANTHROPIC_API_KEY')
+        elif args.model_name.lower() in ["deepseek-chat", "deepseek-reasoner"]:
+            args.api_key = os.getenv('DEEPSEEK_API_KEY')
+        elif args.model_name.lower() in ["gemini-chat", "gemini-reasoner-low", "gemini-reasoner-medium"]:
+            args.api_key = os.getenv('GEMINI_API_KEY')
+        else:
+            # Fallback: try all API keys
+            args.api_key = os.getenv('OPENAI_API_KEY') or os.getenv('ANTHROPIC_API_KEY') or os.getenv('DEEPSEEK_API_KEY') or os.getenv('GEMINI_API_KEY')
+    
+    # Get HF token from environment variable
+    if args.model_type == "hf":
+        args.hf_token = os.getenv('HF_TOKEN')
+
     # Validation
     if args.model_type == "api" and not args.api_key:
-        parser.error(f"{args.model_type} requires an API key")
+        parser.error(f"API key not found in environment variables. Please set the appropriate environment variable:\n"
+                    f"- OpenAI models: OPENAI_API_KEY\n"
+                    f"- Anthropic models: ANTHROPIC_API_KEY\n"
+                    f"- DeepSeek models: DEEPSEEK_API_KEY\n"
+                    f"- Gemini models: GEMINI_API_KEY")
     if args.model_type == "hf":
         if not args.hf_token:
-            parser.error(f"{args.model_type} requires a HuggingFace token")
+            parser.error(f"HuggingFace token not found. Please set HF_TOKEN environment variable")
         if not args.model_path:
             parser.error(f"{args.model_type} requires a model path")
 
@@ -471,17 +518,14 @@ def main():
                   args.batch_size)
     
     model.initialize_model(args.model_type, args.model_name, args.model_path)
-    # model.shard_model()
-
     # if out directory does not exist, create it
     # join output path with task name
     combined = os.path.join(args.output_dir, args.task)
     os.makedirs(combined, exist_ok=True)
     
     # print model name and path
-    print(f"Model name: {args.model_name}")
-    print(f"Model path: {args.model_path}")
-    print("Model loaded and sharded...")
+    print(f"Model type: {args.model_type}, Model name: {args.model_name}, Model path: {args.model_path}")
+    print("Model loaded...")
 
     if args.task == "politeness":
         setup_task(args, model)

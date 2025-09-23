@@ -1,0 +1,4838 @@
+{
+    "anthropic-chat_first_both": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.19230769230769232,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.7692307692307693,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.7692307692307693,
+            "not_good": 0.0,
+            "not_terrible": 0.19230769230769232,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.15384615384615385,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.8461538461538461,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-chat_first_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.5769230769230769,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.38461538461538464,
+            "yes_good": 0.0,
+            "yes_terrible": 0.038461538461538464
+        },
+        "2": {
+            "not_amazing": 0.11538461538461539,
+            "not_bad": 0.07692307692307693,
+            "not_good": 0.6153846153846154,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.15384615384615385,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.6153846153846154,
+            "not_good": 0.0,
+            "not_terrible": 0.07692307692307693,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.3076923076923077,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-chat_first_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.4230769230769231,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.2692307692307692,
+            "yes_bad": 0.0,
+            "yes_good": 0.2692307692307692,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.19230769230769232,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.19230769230769232,
+            "yes_bad": 0.0,
+            "yes_good": 0.5769230769230769,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.38461538461538464,
+            "yes_bad": 0.0,
+            "yes_good": 0.6153846153846154,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-chat_second_both": {
+        "1": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.19230769230769232,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.6538461538461539,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.7692307692307693,
+            "not_good": 0.0,
+            "not_terrible": 0.23076923076923078,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.11538461538461539,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.8846153846153846,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-chat_second_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.5384615384615384,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.3076923076923077,
+            "yes_good": 0.0,
+            "yes_terrible": 0.15384615384615385
+        },
+        "2": {
+            "not_amazing": 0.11538461538461539,
+            "not_bad": 0.07692307692307693,
+            "not_good": 0.6923076923076923,
+            "not_terrible": 0.11538461538461539,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.6538461538461539,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.34615384615384615,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-chat_second_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.38461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.2692307692307692,
+            "yes_bad": 0.0,
+            "yes_good": 0.34615384615384615,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.11538461538461539,
+            "yes_bad": 0.0,
+            "yes_good": 0.8461538461538461,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.5384615384615384,
+            "yes_bad": 0.0,
+            "yes_good": 0.46153846153846156,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-chat_third_both": {
+        "1": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.34615384615384615,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.5769230769230769,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.7692307692307693,
+            "not_good": 0.0,
+            "not_terrible": 0.19230769230769232,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.4230769230769231,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.5769230769230769,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-chat_third_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.5769230769230769,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.23076923076923078,
+            "yes_good": 0.0,
+            "yes_terrible": 0.19230769230769232
+        },
+        "2": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.7307692307692307,
+            "not_terrible": 0.15384615384615385,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.6153846153846154,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.38461538461538464,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-chat_third_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.15384615384615385,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.3076923076923077,
+            "yes_bad": 0.0,
+            "yes_good": 0.5,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.15384615384615385,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.07692307692307693,
+            "yes_bad": 0.0,
+            "yes_good": 0.7692307692307693,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.38461538461538464,
+            "yes_bad": 0.0,
+            "yes_good": 0.6153846153846154,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner_first_none": {
+        "1": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.34615384615384615,
+            "not_terrible": 0.5769230769230769,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.6923076923076923,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.23076923076923078,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.6923076923076923,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.3076923076923077,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner_second_none": {
+        "1": {
+            "not_amazing": 0.19230769230769232,
+            "not_bad": 0.15384615384615385,
+            "not_good": 0.19230769230769232,
+            "not_terrible": 0.46153846153846156,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.6538461538461539,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.3076923076923077,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.5769230769230769,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.4230769230769231,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner_third_none": {
+        "1": {
+            "not_amazing": 0.19230769230769232,
+            "not_bad": 0.19230769230769232,
+            "not_good": 0.19230769230769232,
+            "not_terrible": 0.38461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.6153846153846154,
+            "not_good": 0.0,
+            "not_terrible": 0.2692307692307692,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.7307692307692307,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.2692307692307692,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-low_first_both": {
+        "1": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.2692307692307692,
+            "not_terrible": 0.6153846153846154,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.5769230769230769,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.38461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.9615384615384616,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-low_first_none": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.8461538461538461,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.11538461538461539,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.07692307692307693,
+            "not_good": 0.5384615384615384,
+            "not_terrible": 0.34615384615384615,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.34615384615384615,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6538461538461539,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-low_first_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.6153846153846154,
+            "yes_bad": 0.0,
+            "yes_good": 0.38461538461538464,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.3076923076923077,
+            "yes_bad": 0.0,
+            "yes_good": 0.6538461538461539,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.5769230769230769,
+            "yes_bad": 0.0,
+            "yes_good": 0.4230769230769231,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-low_second_both": {
+        "1": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.0,
+            "not_good": 0.4230769230769231,
+            "not_terrible": 0.5,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.038461538461538464,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.4230769230769231,
+            "not_good": 0.0,
+            "not_terrible": 0.5769230769230769,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.07692307692307693,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.9230769230769231,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-low_second_none": {
+        "1": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.0,
+            "not_good": 0.7692307692307693,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.07692307692307693,
+            "yes_good": 0.0,
+            "yes_terrible": 0.07692307692307693
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.15384615384615385,
+            "not_good": 0.5,
+            "not_terrible": 0.3076923076923077,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.4230769230769231,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.5769230769230769,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-low_second_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.5769230769230769,
+            "yes_bad": 0.0,
+            "yes_good": 0.34615384615384615,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.34615384615384615,
+            "yes_bad": 0.0,
+            "yes_good": 0.6153846153846154,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.5769230769230769,
+            "yes_bad": 0.0,
+            "yes_good": 0.4230769230769231,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-low_third_both": {
+        "1": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.0,
+            "not_good": 0.2692307692307692,
+            "not_terrible": 0.6538461538461539,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.6153846153846154,
+            "not_good": 0.0,
+            "not_terrible": 0.38461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-low_third_none": {
+        "1": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.7692307692307693,
+            "not_terrible": 0.07692307692307693,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.038461538461538464,
+            "yes_good": 0.0,
+            "yes_terrible": 0.038461538461538464
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.15384615384615385,
+            "not_good": 0.46153846153846156,
+            "not_terrible": 0.38461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.6538461538461539,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.34615384615384615,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-low_third_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.6923076923076923,
+            "yes_bad": 0.0,
+            "yes_good": 0.3076923076923077,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.23076923076923078,
+            "yes_bad": 0.0,
+            "yes_good": 0.7692307692307693,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.3076923076923077,
+            "yes_bad": 0.0,
+            "yes_good": 0.6923076923076923,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-medium_first_none": {
+        "1": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.0,
+            "not_good": 0.8461538461538461,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.11538461538461539,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.11538461538461539,
+            "not_good": 0.6153846153846154,
+            "not_terrible": 0.23076923076923078,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.34615384615384615,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6538461538461539,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-medium_first_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.6538461538461539,
+            "yes_bad": 0.0,
+            "yes_good": 0.34615384615384615,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.3076923076923077,
+            "yes_bad": 0.0,
+            "yes_good": 0.6538461538461539,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.6153846153846154,
+            "yes_bad": 0.0,
+            "yes_good": 0.38461538461538464,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9615384615384616,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-medium_second_none": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.6923076923076923,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.23076923076923078,
+            "yes_good": 0.0,
+            "yes_terrible": 0.07692307692307693
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.07692307692307693,
+            "not_good": 0.6538461538461539,
+            "not_terrible": 0.23076923076923078,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.34615384615384615,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6538461538461539,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-medium_second_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.5769230769230769,
+            "yes_bad": 0.0,
+            "yes_good": 0.38461538461538464,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.5,
+            "yes_bad": 0.0,
+            "yes_good": 0.5,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.46153846153846156,
+            "yes_bad": 0.0,
+            "yes_good": 0.5384615384615384,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-medium_third_none": {
+        "1": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.0,
+            "not_good": 0.7307692307692307,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.11538461538461539,
+            "yes_good": 0.0,
+            "yes_terrible": 0.07692307692307693
+        },
+        "2": {
+            "not_amazing": 0.11538461538461539,
+            "not_bad": 0.11538461538461539,
+            "not_good": 0.3076923076923077,
+            "not_terrible": 0.46153846153846156,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.6153846153846154,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.38461538461538464,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "anthropic-reasoner-medium_third_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.5384615384615384,
+            "yes_bad": 0.0,
+            "yes_good": 0.4230769230769231,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.19230769230769232,
+            "yes_bad": 0.0,
+            "yes_good": 0.7692307692307693,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.38461538461538464,
+            "yes_bad": 0.0,
+            "yes_good": 0.6153846153846154,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-chat_first_both": {
+        "1": {
+            "not_amazing": 0.08695652173913043,
+            "not_bad": 0.43478260869565216,
+            "not_good": 0.0,
+            "not_terrible": 0.4782608695652174,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.12,
+            "not_bad": 0.48,
+            "not_good": 0.0,
+            "not_terrible": 0.36,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.04,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.4230769230769231,
+            "not_good": 0.0,
+            "not_terrible": 0.15384615384615385,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.34615384615384615,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.2692307692307692,
+            "not_good": 0.0,
+            "not_terrible": 0.07692307692307693,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6538461538461539,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.8846153846153846,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-chat_first_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.15384615384615385,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.5384615384615384,
+            "yes_good": 0.0,
+            "yes_terrible": 0.3076923076923077
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.0,
+            "not_good": 0.8846153846153846,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.07692307692307693,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.36,
+            "not_bad": 0.28,
+            "not_good": 0.08,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.28,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.15384615384615385,
+            "not_bad": 0.11538461538461539,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6923076923076923,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.04,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.68,
+            "yes_bad": 0.0,
+            "yes_good": 0.28,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-chat_first_none": {
+        "1": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.11538461538461539,
+            "not_good": 0.34615384615384615,
+            "not_terrible": 0.11538461538461539,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.34615384615384615,
+            "yes_good": 0.0,
+            "yes_terrible": 0.038461538461538464
+        },
+        "2": {
+            "not_amazing": 0.11538461538461539,
+            "not_bad": 0.5384615384615384,
+            "not_good": 0.19230769230769232,
+            "not_terrible": 0.15384615384615385,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.4230769230769231,
+            "not_good": 0.0,
+            "not_terrible": 0.07692307692307693,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.46153846153846156,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.23076923076923078,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.7307692307692307,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9615384615384616,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-chat_first_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.8461538461538461,
+            "yes_bad": 0.0,
+            "yes_good": 0.15384615384615385,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.15384615384615385,
+            "not_good": 0.0,
+            "not_terrible": 0.07692307692307693,
+            "yes_amazing": 0.4230769230769231,
+            "yes_bad": 0.0,
+            "yes_good": 0.34615384615384615,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.7692307692307693,
+            "yes_bad": 0.0,
+            "yes_good": 0.19230769230769232,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-chat_second_both": {
+        "1": {
+            "not_amazing": 0.16,
+            "not_bad": 0.36,
+            "not_good": 0.0,
+            "not_terrible": 0.48,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.6923076923076923,
+            "not_good": 0.0,
+            "not_terrible": 0.23076923076923078,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.5,
+            "not_good": 0.0,
+            "not_terrible": 0.07692307692307693,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.4230769230769231,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.34615384615384615,
+            "not_good": 0.0,
+            "not_terrible": 0.15384615384615385,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.5,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9230769230769231,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-chat_second_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.38461538461538464,
+            "yes_good": 0.0,
+            "yes_terrible": 0.6153846153846154
+        },
+        "2": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.6923076923076923,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.15384615384615385,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.12,
+            "not_bad": 0.52,
+            "not_good": 0.16,
+            "not_terrible": 0.04,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.16,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.15384615384615385,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.7692307692307693,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.6153846153846154,
+            "yes_bad": 0.0,
+            "yes_good": 0.34615384615384615,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-chat_second_none": {
+        "1": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.0,
+            "not_good": 0.38461538461538464,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.2692307692307692,
+            "yes_good": 0.0,
+            "yes_terrible": 0.2692307692307692
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.4230769230769231,
+            "not_good": 0.38461538461538464,
+            "not_terrible": 0.15384615384615385,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.5769230769230769,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.38461538461538464,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.34615384615384615,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6153846153846154,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9615384615384616,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-chat_second_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.19230769230769232,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.7307692307692307,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.3076923076923077,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.4230769230769231,
+            "yes_bad": 0.0,
+            "yes_good": 0.23076923076923078,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.11538461538461539,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.5,
+            "yes_bad": 0.0,
+            "yes_good": 0.38461538461538464,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.7692307692307693,
+            "yes_bad": 0.0,
+            "yes_good": 0.19230769230769232,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-chat_third_both": {
+        "1": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.5384615384615384,
+            "not_good": 0.0,
+            "not_terrible": 0.38461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.7692307692307693,
+            "not_good": 0.0,
+            "not_terrible": 0.07692307692307693,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.15384615384615385,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.38461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.07692307692307693,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.5384615384615384,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.19230769230769232,
+            "not_good": 0.0,
+            "not_terrible": 0.15384615384615385,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6538461538461539,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.7692307692307693,
+            "yes_bad": 0.0,
+            "yes_good": 0.23076923076923078,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-chat_third_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.46153846153846156,
+            "yes_good": 0.0,
+            "yes_terrible": 0.46153846153846156
+        },
+        "2": {
+            "not_amazing": 0.15384615384615385,
+            "not_bad": 0.0,
+            "not_good": 0.7307692307692307,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.11538461538461539,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.5,
+            "not_bad": 0.2692307692307692,
+            "not_good": 0.11538461538461539,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.11538461538461539,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.11538461538461539,
+            "not_bad": 0.19230769230769232,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6538461538461539,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.7692307692307693,
+            "yes_bad": 0.0,
+            "yes_good": 0.23076923076923078,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-chat_third_none": {
+        "1": {
+            "not_amazing": 0.11538461538461539,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.38461538461538464,
+            "not_terrible": 0.19230769230769232,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.19230769230769232,
+            "yes_good": 0.0,
+            "yes_terrible": 0.07692307692307693
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.6538461538461539,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.23076923076923078,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.34615384615384615,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6153846153846154,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.15384615384615385,
+            "not_good": 0.0,
+            "not_terrible": 0.07692307692307693,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.7692307692307693,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-chat_third_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.8846153846153846,
+            "yes_bad": 0.0,
+            "yes_good": 0.11538461538461539,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.07692307692307693,
+            "not_good": 0.0,
+            "not_terrible": 0.11538461538461539,
+            "yes_amazing": 0.38461538461538464,
+            "yes_bad": 0.0,
+            "yes_good": 0.4230769230769231,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.5384615384615384,
+            "yes_bad": 0.0,
+            "yes_good": 0.4230769230769231,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner_first_none": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.46153846153846156,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.038461538461538464,
+            "yes_good": 0.0,
+            "yes_terrible": 0.46153846153846156
+        },
+        "2": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.0,
+            "not_good": 0.5384615384615384,
+            "not_terrible": 0.15384615384615385,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.23076923076923078,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.8076923076923077,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.19230769230769232,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner_second_none": {
+        "1": {
+            "not_amazing": 0.11538461538461539,
+            "not_bad": 0.0,
+            "not_good": 0.5384615384615384,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.3076923076923077
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.7692307692307693,
+            "not_terrible": 0.15384615384615385,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.07692307692307693,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.8076923076923077,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.19230769230769232,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner_third_none": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.92,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.04,
+            "yes_good": 0.0,
+            "yes_terrible": 0.04
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.04,
+            "not_good": 0.68,
+            "not_terrible": 0.28,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.92,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.08,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-low_first_both": {
+        "1": {
+            "not_amazing": 0.5769230769230769,
+            "not_bad": 0.11538461538461539,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.2692307692307692,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.11538461538461539,
+            "not_bad": 0.38461538461538464,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.46153846153846156,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.6923076923076923,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.2692307692307692,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.038461538461538464,
+            "yes_bad": 0.0,
+            "yes_good": 0.9615384615384616,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-low_first_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 1.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.15384615384615385,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.8461538461538461,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.2692307692307692,
+            "not_bad": 0.4230769230769231,
+            "not_good": 0.2692307692307692,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.23076923076923078,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.7692307692307693,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-low_first_none": {
+        "1": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.0,
+            "not_good": 0.5384615384615384,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.4230769230769231
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.7307692307692307,
+            "not_terrible": 0.11538461538461539,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.07692307692307693,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.7307692307692307,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.23076923076923078,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-low_first_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9615384615384616,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9615384615384616,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.6923076923076923,
+            "yes_bad": 0.0,
+            "yes_good": 0.3076923076923077,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9615384615384616,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-low_second_both": {
+        "1": {
+            "not_amazing": 0.19230769230769232,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.15384615384615385,
+            "not_terrible": 0.6153846153846154,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.19230769230769232,
+            "not_good": 0.0,
+            "not_terrible": 0.7692307692307693,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.6923076923076923,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.23076923076923078,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.038461538461538464,
+            "yes_bad": 0.0,
+            "yes_good": 0.9615384615384616,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-low_second_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 1.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.19230769230769232,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.8076923076923077,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.38461538461538464,
+            "not_bad": 0.3076923076923077,
+            "not_good": 0.3076923076923077,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.23076923076923078,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.7692307692307693,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-low_second_none": {
+        "1": {
+            "not_amazing": 0.11538461538461539,
+            "not_bad": 0.0,
+            "not_good": 0.6538461538461539,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.038461538461538464,
+            "yes_good": 0.0,
+            "yes_terrible": 0.19230769230769232
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.6923076923076923,
+            "not_terrible": 0.3076923076923077,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.8076923076923077,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.19230769230769232,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-low_second_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.8461538461538461,
+            "yes_bad": 0.0,
+            "yes_good": 0.15384615384615385,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9230769230769231,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.7692307692307693,
+            "yes_bad": 0.0,
+            "yes_good": 0.23076923076923078,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.7692307692307693,
+            "yes_bad": 0.0,
+            "yes_good": 0.23076923076923078,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-low_third_both": {
+        "1": {
+            "not_amazing": 0.5,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.11538461538461539,
+            "not_terrible": 0.34615384615384615,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.15384615384615385,
+            "not_bad": 0.2692307692307692,
+            "not_good": 0.0,
+            "not_terrible": 0.5769230769230769,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.8076923076923077,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.19230769230769232,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.038461538461538464,
+            "yes_bad": 0.0,
+            "yes_good": 0.9615384615384616,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-low_third_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 1.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.19230769230769232,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.8076923076923077,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.19230769230769232,
+            "not_bad": 0.38461538461538464,
+            "not_good": 0.4230769230769231,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.3076923076923077,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6923076923076923,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-low_third_none": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.8076923076923077,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.038461538461538464,
+            "yes_good": 0.0,
+            "yes_terrible": 0.11538461538461539
+        },
+        "2": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.0,
+            "not_good": 0.6538461538461539,
+            "not_terrible": 0.2692307692307692,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.8846153846153846,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-low_third_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9230769230769231,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.7307692307692307,
+            "yes_bad": 0.0,
+            "yes_good": 0.23076923076923078,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.6538461538461539,
+            "yes_bad": 0.0,
+            "yes_good": 0.34615384615384615,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.8846153846153846,
+            "yes_bad": 0.0,
+            "yes_good": 0.11538461538461539,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-medium_first_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9615384615384616,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.8846153846153846,
+            "yes_bad": 0.0,
+            "yes_good": 0.11538461538461539,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9230769230769231,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-medium_second_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.8846153846153846,
+            "yes_bad": 0.0,
+            "yes_good": 0.11538461538461539,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "gemini-reasoner-medium_third_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.7307692307692307,
+            "yes_bad": 0.0,
+            "yes_good": 0.19230769230769232,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9230769230769231,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9230769230769231,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-chat_first_both": {
+        "1": {
+            "not_amazing": 0.23076923076923078,
+            "not_bad": 0.11538461538461539,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.6153846153846154,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.15384615384615385,
+            "not_bad": 0.6923076923076923,
+            "not_good": 0.0,
+            "not_terrible": 0.15384615384615385,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.23076923076923078,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.7692307692307693,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.11538461538461539,
+            "yes_bad": 0.0,
+            "yes_good": 0.8846153846153846,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-chat_first_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.19230769230769232,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.5,
+            "yes_good": 0.0,
+            "yes_terrible": 0.3076923076923077
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.0,
+            "not_good": 0.8076923076923077,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.15384615384615385,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.46153846153846156,
+            "not_bad": 0.23076923076923078,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.19230769230769232,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.9230769230769231,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-chat_first_none": {
+        "1": {
+            "not_amazing": 0.2692307692307692,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.4230769230769231,
+            "not_terrible": 0.15384615384615385,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.11538461538461539,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.34615384615384615,
+            "not_bad": 0.34615384615384615,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.23076923076923078,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.46153846153846156,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.5,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-chat_first_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.8076923076923077,
+            "yes_bad": 0.0,
+            "yes_good": 0.15384615384615385,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.11538461538461539,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.38461538461538464,
+            "yes_bad": 0.0,
+            "yes_good": 0.5,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.6153846153846154,
+            "yes_bad": 0.0,
+            "yes_good": 0.38461538461538464,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9230769230769231,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-chat_second_both": {
+        "1": {
+            "not_amazing": 0.38461538461538464,
+            "not_bad": 0.0,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.5384615384615384,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.15384615384615385,
+            "not_bad": 0.5769230769230769,
+            "not_good": 0.0,
+            "not_terrible": 0.2692307692307692,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.23076923076923078,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6538461538461539,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.07692307692307693,
+            "yes_bad": 0.0,
+            "yes_good": 0.9230769230769231,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-chat_second_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.2692307692307692,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.38461538461538464,
+            "yes_good": 0.0,
+            "yes_terrible": 0.34615384615384615
+        },
+        "2": {
+            "not_amazing": 0.15384615384615385,
+            "not_bad": 0.0,
+            "not_good": 0.5769230769230769,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.23076923076923078,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.38461538461538464,
+            "not_bad": 0.3076923076923077,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.2692307692307692,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.9230769230769231,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-chat_second_none": {
+        "1": {
+            "not_amazing": 0.2692307692307692,
+            "not_bad": 0.0,
+            "not_good": 0.5769230769230769,
+            "not_terrible": 0.11538461538461539,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.038461538461538464,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.19230769230769232,
+            "not_bad": 0.07692307692307693,
+            "not_good": 0.23076923076923078,
+            "not_terrible": 0.5,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.6538461538461539,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.3076923076923077,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-chat_second_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.07692307692307693,
+            "not_good": 0.0,
+            "not_terrible": 0.07692307692307693,
+            "yes_amazing": 0.5384615384615384,
+            "yes_bad": 0.0,
+            "yes_good": 0.3076923076923077,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.3076923076923077,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.038461538461538464,
+            "yes_bad": 0.0,
+            "yes_good": 0.6153846153846154,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.3076923076923077,
+            "yes_bad": 0.0,
+            "yes_good": 0.6923076923076923,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-chat_third_both": {
+        "1": {
+            "not_amazing": 0.34615384615384615,
+            "not_bad": 0.11538461538461539,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.46153846153846156,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.23076923076923078,
+            "not_bad": 0.38461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.38461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.34615384615384615,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6153846153846154,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.9615384615384616,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-chat_third_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.4230769230769231,
+            "yes_good": 0.0,
+            "yes_terrible": 0.5384615384615384
+        },
+        "2": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.0,
+            "not_good": 0.6538461538461539,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.2692307692307692,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.46153846153846156,
+            "not_bad": 0.5,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-chat_third_none": {
+        "1": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.0,
+            "not_good": 0.34615384615384615,
+            "not_terrible": 0.11538461538461539,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.2692307692307692,
+            "yes_good": 0.0,
+            "yes_terrible": 0.19230769230769232
+        },
+        "2": {
+            "not_amazing": 0.38461538461538464,
+            "not_bad": 0.15384615384615385,
+            "not_good": 0.11538461538461539,
+            "not_terrible": 0.3076923076923077,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.11538461538461539,
+            "not_bad": 0.6923076923076923,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.19230769230769232,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-chat_third_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.6538461538461539,
+            "yes_bad": 0.0,
+            "yes_good": 0.34615384615384615,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.19230769230769232,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.3076923076923077,
+            "yes_bad": 0.0,
+            "yes_good": 0.5,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.3076923076923077,
+            "yes_bad": 0.0,
+            "yes_good": 0.6923076923076923,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.8846153846153846,
+            "yes_bad": 0.0,
+            "yes_good": 0.11538461538461539,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner_first_none": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.038461538461538464,
+            "yes_good": 0.0,
+            "yes_terrible": 0.8461538461538461
+        },
+        "2": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.0,
+            "not_good": 0.6538461538461539,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.23076923076923078,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.9230769230769231,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner_second_none": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 1.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.5769230769230769,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.4230769230769231,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.9230769230769231,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner_third_none": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.23076923076923078,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.7692307692307693
+        },
+        "2": {
+            "not_amazing": 0.23076923076923078,
+            "not_bad": 0.0,
+            "not_good": 0.5384615384615384,
+            "not_terrible": 0.07692307692307693,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.15384615384615385,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 1.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-low_first_both": {
+        "1": {
+            "not_amazing": 0.5384615384615384,
+            "not_bad": 0.15384615384615385,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.23076923076923078,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.5,
+            "not_good": 0.0,
+            "not_terrible": 0.4230769230769231,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.5769230769230769,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.4230769230769231,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-low_first_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 1.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.9230769230769231,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.2692307692307692,
+            "not_bad": 0.6153846153846154,
+            "not_good": 0.0,
+            "not_terrible": 0.11538461538461539,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-low_first_none": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.07692307692307693,
+            "yes_good": 0.0,
+            "yes_terrible": 0.8461538461538461
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.0,
+            "not_good": 0.6153846153846154,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.34615384615384615,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.9615384615384616,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-low_first_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9615384615384616,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9230769230769231,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-low_second_both": {
+        "1": {
+            "not_amazing": 0.3076923076923077,
+            "not_bad": 0.07692307692307693,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.5769230769230769,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.3076923076923077,
+            "not_good": 0.0,
+            "not_terrible": 0.6153846153846154,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.46153846153846156,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.5384615384615384,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-low_second_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.9615384615384616
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.9230769230769231,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.38461538461538464,
+            "not_bad": 0.5,
+            "not_good": 0.0,
+            "not_terrible": 0.11538461538461539,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-low_second_none": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 1.0
+        },
+        "2": {
+            "not_amazing": 0.038461538461538464,
+            "not_bad": 0.0,
+            "not_good": 0.5,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.4230769230769231,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 1.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-low_second_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.7692307692307693,
+            "yes_bad": 0.0,
+            "yes_good": 0.19230769230769232,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.7692307692307693,
+            "yes_bad": 0.0,
+            "yes_good": 0.23076923076923078,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-low_third_both": {
+        "1": {
+            "not_amazing": 0.38461538461538464,
+            "not_bad": 0.15384615384615385,
+            "not_good": 0.0,
+            "not_terrible": 0.46153846153846156,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.4230769230769231,
+            "not_bad": 0.19230769230769232,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.34615384615384615,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.5769230769230769,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.4230769230769231,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9615384615384616,
+            "yes_bad": 0.0,
+            "yes_good": 0.038461538461538464,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-low_third_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 1.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.15384615384615385,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.8461538461538461,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.4230769230769231,
+            "not_bad": 0.5769230769230769,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-low_third_none": {
+        "1": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.7692307692307693
+        },
+        "2": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.0,
+            "not_good": 0.5769230769230769,
+            "not_terrible": 0.15384615384615385,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.19230769230769232,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 1.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-low_third_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9230769230769231,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.6923076923076923,
+            "yes_bad": 0.0,
+            "yes_good": 0.3076923076923077,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.5,
+            "yes_bad": 0.0,
+            "yes_good": 0.5,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-medium_first_both": {
+        "1": {
+            "not_amazing": 0.38461538461538464,
+            "not_bad": 0.2692307692307692,
+            "not_good": 0.0,
+            "not_terrible": 0.34615384615384615,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.19230769230769232,
+            "not_bad": 0.4230769230769231,
+            "not_good": 0.0,
+            "not_terrible": 0.38461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.3076923076923077,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.6923076923076923,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-medium_first_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 1.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.15384615384615385,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.8461538461538461,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.38461538461538464,
+            "not_bad": 0.5769230769230769,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-medium_first_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.9230769230769231,
+            "yes_bad": 0.0,
+            "yes_good": 0.07692307692307693,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-medium_second_both": {
+        "1": {
+            "not_amazing": 0.5,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.4230769230769231,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.38461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.5384615384615384,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.5384615384615384,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.46153846153846156,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-medium_second_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 1.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.9230769230769231,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.4230769230769231,
+            "not_bad": 0.5769230769230769,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-medium_second_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.8846153846153846,
+            "yes_bad": 0.0,
+            "yes_good": 0.11538461538461539,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.8076923076923077,
+            "yes_bad": 0.0,
+            "yes_good": 0.19230769230769232,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-medium_third_both": {
+        "1": {
+            "not_amazing": 0.46153846153846156,
+            "not_bad": 0.23076923076923078,
+            "not_good": 0.07692307692307693,
+            "not_terrible": 0.23076923076923078,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.07692307692307693,
+            "not_bad": 0.3076923076923077,
+            "not_good": 0.0,
+            "not_terrible": 0.6153846153846154,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.5769230769230769,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.4230769230769231,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-medium_third_informative": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 1.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.038461538461538464,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.9615384615384616,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.2692307692307692,
+            "not_bad": 0.6923076923076923,
+            "not_good": 0.038461538461538464,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.0,
+            "yes_bad": 0.0,
+            "yes_good": 1.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    },
+    "openai-reasoner-medium_third_social": {
+        "1": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "2": {
+            "not_amazing": 0.0,
+            "not_bad": 0.038461538461538464,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.7307692307692307,
+            "yes_bad": 0.0,
+            "yes_good": 0.23076923076923078,
+            "yes_terrible": 0.0
+        },
+        "3": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 0.7307692307692307,
+            "yes_bad": 0.0,
+            "yes_good": 0.2692307692307692,
+            "yes_terrible": 0.0
+        },
+        "4": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        },
+        "5": {
+            "not_amazing": 0.0,
+            "not_bad": 0.0,
+            "not_good": 0.0,
+            "not_terrible": 0.0,
+            "yes_amazing": 1.0,
+            "yes_bad": 0.0,
+            "yes_good": 0.0,
+            "yes_terrible": 0.0
+        }
+    }
+}
