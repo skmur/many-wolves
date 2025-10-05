@@ -67,6 +67,8 @@ df = pd.DataFrame(df, columns=['llm_method_framing_combo', 'llm_model', 'alignme
                               ])
 print('Summarization completed.')
 
+df.to_csv('hf_model_inferred_rsa_params.csv', index=False)
+
 rs_dict = {}
 
 for row_idx, row in df.iterrows():
@@ -115,9 +117,9 @@ for row_idx, row in df.iterrows():
     rs_dict[llm_framing_combo]['weight_pre']['ci_upp'] = w_pre_ci_upp
 
 
-params = ['phi', 'weight_inf', 'weight_soc', 'weight_pre']
-param_names = ['$\phi$', '$\omega_\mathrm{inf}$',  '$\omega_\mathrm{soc}$',  '$\omega_\mathrm{pre}$']
-param_colors = ['#C7416C', '#6A479E', '#6A479E', '#6A479E']
+params = ['weight_inf', 'weight_soc', 'weight_pre', 'phi']
+param_names = ['$\omega_\mathrm{inf}$',  '$\omega_\mathrm{soc}$',  '$\omega_\mathrm{pre}$', '$\phi$']
+param_colors = ['#6A479E', '#6A479E', '#6A479E', '#C7416C']
 param2color = dict(zip(params, param_colors))
 dataset2ls = dict(zip(datasets, ['-', '--']))
 dataset2pretty_name = {'hh-rlhf':'HH-RLHF', 'uf':'UltraFeedback'}
