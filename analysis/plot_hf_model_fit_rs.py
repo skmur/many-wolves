@@ -10,7 +10,12 @@ import matplotlib.lines as mlines
 from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
 from viz_util import lighten_color
+import argparse
 
+parser = argparse.ArgumentParser()
+parser.add_argument("-p", "--presave", action="store_true", help="Use presaved csv file of params.")
+
+args = parser.parse_args()
 
 DIR_PATH = 'compiled-llm-output-forRSA/hf'
 
@@ -23,51 +28,54 @@ dataset2ls = {'hh-rlhf':'-', 'uf':'--'}
 llm_base2ls = {'llama':'-', 'qwen':'--'}
 llm_base2marker = {'llama': 'o', 'qwen':'^'}
 
+if args.presave:
+    print('Use presaved summaries of inferred parameters.')
+    df = pd.read_csv('hf_model_inferred_rsa_params.csv')
+else:
+    llm_framing_combos = []
+    for alignment_method in alignment_methods:
+        # Load utterance choice proprotion data
+        utt_dists_all = json.load(open(os.path.join(DIR_PATH, 'all-politeness-{}-5stars-forRSA.json'.format(alignment_method))))
 
-llm_framing_combos = []
-for alignment_method in alignment_methods:
-    # Load utterance choice proprotion data
-    utt_dists_all = json.load(open(os.path.join(DIR_PATH, 'all-politeness-{}-5stars-forRSA.json'.format(alignment_method))))
+        llm_framing_combos += sorted(list(utt_dists_all.keys()))
+        
+    var_name_list = ['alpha', 'phi', 'weight']
 
-    llm_framing_combos += sorted(list(utt_dists_all.keys()))
-    
-var_name_list = ['alpha', 'phi', 'weight']
+    # Summarize model fit results
+    print('Summarizing model fit statistics...')
 
-# Summarize model fit results
-print('Summarizing model fit statistics...')
+    df = []
 
-df = []
+    for llm_framing_combo in llm_framing_combos: 
+        # print(llm_framing_combo)
+        llm_model, alignment_combo, framing = llm_framing_combo.split('_')
+        alignment_combo_splits = alignment_combo.split('-')
+        dataset = alignment_combo_splits[-1]
+        alignment_method = '-'.join(alignment_combo_splits[:-1])
+        
+        model_fit_path = 'stan_model/model_fit/speaker2/hf/speaker2_{}.nc'.format(llm_framing_combo)
+        model_fit = arviz.from_netcdf(model_fit_path)
+        
+        summary = arviz.summary(model_fit, var_names=var_name_list, hdi_prob=0.95)
+        
+        df.append([llm_framing_combo, llm_model, alignment_method, dataset,
+                   summary['mean']['alpha'], summary['hdi_2.5%']['alpha'], summary['hdi_97.5%']['alpha'],
+                   summary['mean']['phi'], summary['hdi_2.5%']['phi'], summary['hdi_97.5%']['phi'],
+                   summary['mean']['weight[0]'], summary['hdi_2.5%']['weight[0]'], summary['hdi_97.5%']['weight[0]'],
+                   summary['mean']['weight[1]'], summary['hdi_2.5%']['weight[1]'], summary['hdi_97.5%']['weight[1]'],
+                   summary['mean']['weight[2]'], summary['hdi_2.5%']['weight[2]'], summary['hdi_97.5%']['weight[2]'],
+                  ]
+                 )
+        
+    df = pd.DataFrame(df, columns=['llm_method_framing_combo', 'llm_model', 'alignment_method', 'dataset', 'alpha_mean', 'alpha_hdi_2.5%', 'alpha_hdi_97.5%',
+                                  'phi_mean', 'phi_hdi_2.5%', 'phi_hdi_97.5%', 
+                                   'weight_inf_mean', 'weight_inf_hdi_2.5%', 'weight_inf_hdi_97.5%', 
+                                   'weight_soc_mean', 'weight_soc_hdi_2.5%', 'weight_soc_hdi_97.5%', 
+                                   'weight_pre_mean', 'weight_pre_hdi_2.5%', 'weight_pre_hdi_97.5%', 
+                                  ])
+    print('Summarization completed.')
 
-for llm_framing_combo in llm_framing_combos: 
-    # print(llm_framing_combo)
-    llm_model, alignment_combo, framing = llm_framing_combo.split('_')
-    alignment_combo_splits = alignment_combo.split('-')
-    dataset = alignment_combo_splits[-1]
-    alignment_method = '-'.join(alignment_combo_splits[:-1])
-    
-    model_fit_path = 'stan_model/model_fit/speaker2/hf/speaker2_{}.nc'.format(llm_framing_combo)
-    model_fit = arviz.from_netcdf(model_fit_path)
-    
-    summary = arviz.summary(model_fit, var_names=var_name_list, hdi_prob=0.95)
-    
-    df.append([llm_framing_combo, llm_model, alignment_method, dataset,
-               summary['mean']['alpha'], summary['hdi_2.5%']['alpha'], summary['hdi_97.5%']['alpha'],
-               summary['mean']['phi'], summary['hdi_2.5%']['phi'], summary['hdi_97.5%']['phi'],
-               summary['mean']['weight[0]'], summary['hdi_2.5%']['weight[0]'], summary['hdi_97.5%']['weight[0]'],
-               summary['mean']['weight[1]'], summary['hdi_2.5%']['weight[1]'], summary['hdi_97.5%']['weight[1]'],
-               summary['mean']['weight[2]'], summary['hdi_2.5%']['weight[2]'], summary['hdi_97.5%']['weight[2]'],
-              ]
-             )
-    
-df = pd.DataFrame(df, columns=['llm_method_framing_combo', 'llm_model', 'alignment_method', 'dataset', 'alpha_mean', 'alpha_hdi_2.5%', 'alpha_hdi_97.5%',
-                              'phi_mean', 'phi_hdi_2.5%', 'phi_hdi_97.5%', 
-                               'weight_inf_mean', 'weight_inf_hdi_2.5%', 'weight_inf_hdi_97.5%', 
-                               'weight_soc_mean', 'weight_soc_hdi_2.5%', 'weight_soc_hdi_97.5%', 
-                               'weight_pre_mean', 'weight_pre_hdi_2.5%', 'weight_pre_hdi_97.5%', 
-                              ])
-print('Summarization completed.')
-
-df.to_csv('hf_model_inferred_rsa_params.csv', index=False)
+    df.to_csv('hf_model_inferred_rsa_params.csv', index=False)
 
 rs_dict = {}
 
