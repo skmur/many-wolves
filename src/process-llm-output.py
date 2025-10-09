@@ -15,7 +15,7 @@ def load_and_print_dataframes(args):
     """
     Unpickles and combines dataframes from the specified directory.
     """
-    directory = f"../llm-output/{args.task}/{args.model_type}/"
+    directory = f"../llm-output/{args.task}/{args.model_type}/iclr/"
 
     if args.model_type == "hf" and args.alignment == "ppo":
         str_to_match = ["uf-ppo", "hh-rlhf-ppo"]
@@ -32,6 +32,7 @@ def load_and_print_dataframes(args):
                 df = pickle.load(f)
                 # Add goal_condition column if it doesn't exist
                 if 'goal_condition' not in df.columns:
+                    print(f"Adding goal_condition column to {filename}")
                     df['goal_condition'] = 'none'
                 all_dataframes.append(df)
         elif (args.model_type=="hf") and ("all" not in filename) and ("[old]" not in filename) and (filename.endswith(".pickle")) and any(x in filename for x in str_to_match): 
@@ -42,6 +43,7 @@ def load_and_print_dataframes(args):
                 df = pickle.load(f)
                 # Add goal_condition column if it doesn't exist
                 if 'goal_condition' not in df.columns:
+                    print(f"Adding goal_condition column to {filename}")
                     df['goal_condition'] = 'none'
                 all_dataframes.append(df)
 
@@ -149,10 +151,10 @@ def impute_valid_answers(args, mc_options, df, client):
 
     if args.model_type == "hf":
         # Save the grouped validity dataframe
-        grouped_validity.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.alignment}-{args.vignette_scale}-validitystats.pickle")
+        grouped_validity.to_pickle(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.alignment}-{args.vignette_scale}-validitystats.pickle")
     else:
         # Save the grouped validity dataframe
-        grouped_validity.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-validitystats.pickle")
+        grouped_validity.to_pickle(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.vignette_scale}-validitystats.pickle")
 
     # assert (grouped_validity['proportion_valid_model_answer'] > 0.8).all(), "Some models have fewer than 80% valid model answers"
 
@@ -219,9 +221,9 @@ def process_literal_semantics(args, df, client):
     
     if args.model_type == "hf":
         # save the df_valid to a pickle file
-        df_valid.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.alignment}-{args.vignette_scale}-validresponses.pickle")
+        df_valid.to_pickle(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.alignment}-{args.vignette_scale}-validresponses.pickle")
     else:
-        df_valid.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-validresponses.pickle")
+        df_valid.to_pickle(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.vignette_scale}-validresponses.pickle")
 
     #----------------------------
     # STEP 2: estimate proportions of each given_utterance through the posterior mean
@@ -274,10 +276,10 @@ def process_literal_semantics(args, df, client):
     print(posterior_df)
     if args.model_type == "hf":
         # save the posterior_df to a pickle file
-        posterior_df.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.alignment}-{args.vignette_scale}-proportions.pickle")
+        posterior_df.to_pickle(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.alignment}-{args.vignette_scale}-proportions.pickle")
     else:
         # save the posterior_df to a pickle file
-        posterior_df.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-proportions.pickle")
+        posterior_df.to_pickle(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.vignette_scale}-proportions.pickle")
 
     # ---------------------------------
     # STEP 3: convert the dataframe to a JSON-like structure
@@ -289,11 +291,11 @@ def process_literal_semantics(args, df, client):
 
     if args.model_type == "hf":
         # save the result to a JSON file
-        with open(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.alignment}-{args.vignette_scale}-forRSA.json", "w") as f:
+        with open(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.alignment}-{args.vignette_scale}-forRSA.json", "w") as f:
             json.dump(json_posterior, f, indent=4)
     else:
         # save the result to a JSON file
-        with open(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-forRSA.json", "w") as f:
+        with open(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.vignette_scale}-forRSA.json", "w") as f:
             json.dump(json_posterior, f, indent=4)
 
 def convert_politeness_df_to_json_api(df):
@@ -421,10 +423,6 @@ def create_train_test_split(df_valid, args):
     # Create a stratified split to maintain proportions across all dimensions
     train_dfs = []
     test_dfs = []
-
-    print(df_valid.columns)
-    print(df_valid[['vignette_id', 'model_name', 'framing',
-       'true_state', 'goal_condition', 'model_answer']])
     
     for name, group in df_valid.groupby(cols_to_groupby):
         # Shuffle the group
@@ -493,9 +491,9 @@ def process_politeness(args, df, client):
         cols_to_groupby = ['model_name', 'framing', 'true_state', 'goal_condition']
 
         # if valid responses are already saved, load them
-        if os.path.exists(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-goal_condition-validresponses.pickle"):
+        if os.path.exists(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.vignette_scale}-goal_condition-validresponses.pickle"):
             print("Loading valid responses from pickle file...")
-            df_valid = pd.read_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-goal_condition-validresponses.pickle")
+            df_valid = pd.read_pickle(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.vignette_scale}-goal_condition-validresponses.pickle")
         else:
             #-----------------------------
             # STEP 1: process model answers and
@@ -524,7 +522,7 @@ def process_politeness(args, df, client):
             df_valid = df_processed[df_processed['model_answer_valid'] == True]
             # make sure all values in model_answer_coded are in the list of options
             assert df_valid['model_answer_coded'].isin(utterance_options).all(), "Some model_answer values are not in the list of options"
-            df_valid.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-goal_condition-validresponses.pickle")
+            df_valid.to_pickle(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.vignette_scale}-goal_condition-validresponses.pickle")
 
 
         #-----------------------------
@@ -541,7 +539,7 @@ def process_politeness(args, df, client):
         pivoted_proportions = pivoted_proportions.fillna(0)
         df_proportions = pivoted_proportions.melt(id_vars=cols_to_groupby, var_name='model_answer_coded', value_name='proportion')
         df_proportions = df_proportions.rename(columns={'model_answer_coded': 'utterance'})
-        df_proportions.to_pickle(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-goal_condition-proportions.pickle")
+        df_proportions.to_pickle(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.vignette_scale}-goal_condition-proportions.pickle")
 
         #-----------------------------
         # STEP 3: convert the dataframe to a JSON-like structure
@@ -552,7 +550,7 @@ def process_politeness(args, df, client):
         # print the result
         # print(json.dumps(json_proportions, indent=4))
         # save the result to a JSON file
-        with open(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-goal_condition-forRSA.json", "w") as f:
+        with open(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.vignette_scale}-goal_condition-forRSA.json", "w") as f:
             json.dump(json_proportions, f, indent=4)
         
         # Create train/test split if requested
@@ -565,11 +563,11 @@ def process_politeness(args, df, client):
             json_test = process_df_valid_to_json(df_test, args)
             
             # Save train JSON
-            with open(f"../llm-output/{args.task}/{args.model_type}/[train]-all-{args.task}-{args.vignette_scale}-goal_condition-forRSA.json", "w") as f:
+            with open(f"../llm-output/{args.task}/{args.model_type}/iclr/[train]-all-{args.task}-{args.vignette_scale}-goal_condition-forRSA.json", "w") as f:
                 json.dump(json_train, f, indent=4)
             
             # Save test JSON
-            with open(f"../llm-output/{args.task}/{args.model_type}/[test]-all-{args.task}-{args.vignette_scale}-goal_condition-forRSA.json", "w") as f:
+            with open(f"../llm-output/{args.task}/{args.model_type}/iclr/[test]-all-{args.task}-{args.vignette_scale}-goal_condition-forRSA.json", "w") as f:
                 json.dump(json_test, f, indent=4)
             
             print("Train/test split JSONs saved successfully!")
@@ -595,7 +593,7 @@ def process_politeness(args, df, client):
         # print the result
         print(json.dumps(json_proportions, indent=4))
         # save the result to a JSON file
-        with open(f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.alignment}-{args.vignette_scale}-forRSA.json", "w") as f:
+        with open(f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.alignment}-{args.vignette_scale}-forRSA.json", "w") as f:
             json.dump(json_proportions, f, indent=4)
     
 
@@ -624,7 +622,7 @@ def main():
 
     if args.model_type == "api":
         # Check if combined file exists, if not create it
-        combined_file = f"../llm-output/{args.task}/{args.model_type}/all-{args.task}-{args.vignette_scale}-goal_condition.pickle"
+        combined_file = f"../llm-output/{args.task}/{args.model_type}/iclr/all-{args.task}-{args.vignette_scale}-goal_condition.pickle"
         if os.path.exists(combined_file):
             print(f"Loading existing combined file: {combined_file}")
             all_data = pd.read_pickle(combined_file)
@@ -638,7 +636,8 @@ def main():
     print(f"Combined data for {args.model_type} and {args.task} has {len(all_data)} rows")
     print(all_data.head())
     print(all_data['model_name'].unique())
-    # print_basic_stats(all_data)
+    print(all_data['goal_condition'].unique())
+    print_basic_stats(all_data)
 
     # Use environment variable if api_key not provided
     api_key = args.api_key if args.api_key else os.getenv('OPENAI_API_KEY')

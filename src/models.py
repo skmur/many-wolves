@@ -166,46 +166,51 @@ class Model:
         for i in tqdm(range(0, len(messages), self.batch_size), desc="Processing batches with enforced format"):
             # Get current batch
             batch = messages[i:i+self.batch_size]
+            
+            try:
+                # Tokenize the entire batch at once
+                batch_inputs = self.tokenizer(
+                    batch,
+                    return_tensors="pt",
+                    padding=True,
+                    truncation=True,
+                    max_length=2048
+                ).to(self.device)
+                
+                batch_size = batch_inputs.input_ids.shape[0]
+                input_lengths = batch_inputs.input_ids.shape[1]
 
-            # Process each item individually (format enforcement works better this way)
-            for batch_idx, single_message in enumerate(batch):
-                try:
-                    single_input = self.tokenizer(single_message,
-                                                  return_tensors="pt",
-                                                  truncation=True,
-                                                  max_length=100).to(self.device)
-                    single_length = single_input.input_ids.shape[1]
+                with torch.no_grad():
+                    # Generate with format enforcement using prefix function for the entire batch
+                    outputs = self.model.generate(
+                        **batch_inputs,
+                        do_sample=True,
+                        max_new_tokens=self.max_new_tokens,
+                        temperature=float(temp) if temp != "default" else None,
+                        pad_token_id=self.tokenizer.eos_token_id,
+                        return_dict_in_generate=True,
+                        output_scores=True,
+                        prefix_allowed_tokens_fn=prefix_function
+                    )
 
-                    with torch.no_grad():
-                        # Generate with format enforcement using prefix function
-                        outputs = self.model.generate(
-                            **single_input,
-                            do_sample=True,
-                            max_new_tokens=self.max_new_tokens,
-                            temperature=float(temp) if temp != "default" else None,
-                            pad_token_id=self.tokenizer.eos_token_id,
-                            return_dict_in_generate=True,
-                            output_scores=True,
-                            prefix_allowed_tokens_fn=prefix_function
-                        )
+                    # Get generated sequences for the entire batch
+                    sequences = outputs.sequences
+                    generated_tokens = sequences[:, input_lengths:]
+                    decoded_outputs = self.tokenizer.batch_decode(generated_tokens, skip_special_tokens=True)
+                    all_outputs.extend(decoded_outputs)
 
-                        # Get generated sequences
-                        sequences = outputs.sequences
-                        generated_tokens = sequences[:, single_length:]
-                        decoded_output = self.tokenizer.batch_decode(generated_tokens, skip_special_tokens=True)[0]
-                        all_outputs.append(decoded_output)
+                    # Process logits for multiple choice options if needed
+                    if mc_options is not None and outputs.scores and len(outputs.scores) > 0:
+                        yes_id = self.tokenizer.encode("yes", add_special_tokens=False)[0]
+                        no_id = self.tokenizer.encode("no", add_special_tokens=False)[0]
 
-                        # Process logits for multiple choice options if needed
-                        if mc_options is not None and outputs.scores and len(outputs.scores) > 0:
-                            yes_id = self.tokenizer.encode("yes", add_special_tokens=False)[0]
-                            no_id = self.tokenizer.encode("no", add_special_tokens=False)[0]
-
-                            # Find position where both yes/no are valid, or fallback to generated token position
+                        # Process logits for each item in the batch
+                        for batch_idx in range(batch_size):
                             yes_logit, no_logit = None, None
 
                             # Strategy 1: Find position where both options are unmasked
                             for pos_idx in range(len(outputs.scores)):
-                                logits = outputs.scores[pos_idx][0]
+                                logits = outputs.scores[pos_idx][batch_idx]
                                 y_logit = logits[yes_id].cpu().item()
                                 n_logit = logits[no_id].cpu().item()
 
@@ -215,9 +220,10 @@ class Model:
 
                             # Strategy 2: Use position where answer token was generated
                             if yes_logit is None:
-                                for pos_idx, token_id in enumerate(generated_tokens[0].tolist()):
+                                generated_tokens_item = generated_tokens[batch_idx]
+                                for pos_idx, token_id in enumerate(generated_tokens_item.tolist()):
                                     if token_id in [yes_id, no_id] and pos_idx < len(outputs.scores):
-                                        logits = outputs.scores[pos_idx][0]
+                                        logits = outputs.scores[pos_idx][batch_idx]
                                         yes_logit = logits[yes_id].cpu().item()
                                         no_logit = logits[no_id].cpu().item()
                                         break
@@ -233,24 +239,28 @@ class Model:
                                 all_logits.append({
                                     "raw_logits": [yes_logit, no_logit],
                                     "normalized_probs": probs.numpy().tolist(),
-                                    "generated_answer": decoded_output.strip()
+                                    "generated_answer": decoded_outputs[batch_idx].strip()
                                 })
                             else:
                                 # Fallback when no valid logits found
                                 all_logits.append({
                                     "raw_logits": [0.0, 0.0],
                                     "normalized_probs": [0.5, 0.5],
-                                    "generated_answer": decoded_output.strip()
+                                    "generated_answer": decoded_outputs[batch_idx].strip()
                                 })
-                        elif mc_options is not None:
+                    elif mc_options is not None:
+                        # Add default logits for each item in the batch
+                        for batch_idx in range(batch_size):
                             all_logits.append({
                                 "raw_logits": [0.0, 0.0],
                                 "normalized_probs": [0.5, 0.5],
-                                "generated_answer": decoded_output.strip()
+                                "generated_answer": decoded_outputs[batch_idx].strip()
                             })
 
-                except Exception as e:
-                    print(f"Error processing item {batch_idx}: {e}")
+            except Exception as e:
+                print(f"Error processing batch {i//self.batch_size}: {e}")
+                # Add empty outputs for the entire batch
+                for _ in range(len(batch)):
                     all_outputs.append("")
                     if mc_options is not None:
                         all_logits.append({
@@ -275,9 +285,9 @@ class Model:
             
                 all_outputs.append(completion.choices[0].message.content)
 
-                if i % 60 == 0:
-                    print("Sleeping for 15 seconds to avoid rate limiting...")
-                    time.sleep(15)
+                # if i % 60 == 0:
+                #     print("Sleeping for 15 seconds to avoid rate limiting...")
+                #     time.sleep(15)
                 
             return all_outputs, None
         
@@ -773,26 +783,26 @@ class Model:
                             # Get the actual sequence length (excluding padding)
                             seq_length = attention_mask[seq_idx].sum().item()
 
-                            # CRITICAL FIX: We need to compute P(continuation | scenario)
-                            # The message format is: scenario + continuation
-                            # We need to find where the continuation starts
+                            # For politeness task: compute P(utterance | scenario)
+                            # The message format is: scenario + "SP said: 'utterance'"
+                            # We need to find where the utterance starts (after "said: '")
                             full_message = batch_messages[seq_idx]
 
-                            # Find the continuation start (after the scenario part)
+                            # Find where the utterance starts (after "said: '")
                             # Look for pattern like "Bob said:" or "Bob was disappointed and said:"
                             import re
-                            continuation_pattern = r'(\n\n[^"]*said:\s*")'
+                            continuation_pattern = r'(said:\s*")'
                             match = re.search(continuation_pattern, full_message)
 
                             if match:
-                                # Find the token index where continuation starts
-                                scenario_part = full_message[:match.end()]
-                                scenario_tokens = self.tokenizer.encode(scenario_part, add_special_tokens=False)
-                                continuation_start_idx = len(scenario_tokens)
+                                # Find the token index where the utterance starts (after the opening quote)
+                                utterance_start_text = full_message[:match.end()]
+                                utterance_start_tokens = self.tokenizer.encode(utterance_start_text, add_special_tokens=False)
+                                utterance_start_idx = len(utterance_start_tokens)
 
-                                # Only compute log prob for the continuation tokens (utterance + closing quote)
+                                # Only compute log prob for the utterance tokens (excluding the closing quote if present)
                                 sequence_logprobs = []
-                                for token_idx in range(continuation_start_idx, seq_length):
+                                for token_idx in range(utterance_start_idx, seq_length):
                                     if token_idx > 0:  # Skip if at beginning
                                         token_id = input_ids[seq_idx, token_idx].item()
                                         token_logprob = log_probs[seq_idx, token_idx-1, token_id].item()

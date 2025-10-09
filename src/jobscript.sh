@@ -1,36 +1,61 @@
 #!/bin/bash
-#SBATCH --job-name=literal_semantics_5stars
+#SBATCH --job-name=expanded_rsa
 #SBATCH --account=kempner_grads
-#SBATCH --partition=kempner_requeue
-#SBATCH --constraint=h100
+#SBATCH --partition=kempner_h100
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=1
 #SBATCH --gpus-per-node=1
-#SBATCH --time=0-00:10
+#SBATCH --time=0-00:15
 #SBATCH --mem=40G
-#SBATCH --output=./logs/literal_semantics-5stars-%A_%a.out
-#SBATCH --error=./logs/literal_semantics-5stars-%A_%a.err
+#SBATCH --output=./logs/expanded-rsa-%A_%a.out
+#SBATCH --error=./logs/expanded-rsa-%A_%a.err
 #SBATCH --mail-type=END
 #SBATCH --mail-user=soniamurthy@g.harvard.edu
-#SBATCH --array=0-2  # Array indices for jobs
+#SBATCH --array=0-7  # 8 model paths total
 
-# Load modules
-module load python/3.10.9-fasrc01 
-module load Anaconda2/2019.10-fasrc01
+# Define model arrays
+MODEL_PATHS=(
+    "rosieyzh/llama3.1-8b-hh-hf-sft"
+    "rosieyzh/qwen2.5-7b-hh-hf-sft"
+    "rosieyzh/qwen2.5-7b-hh-hf-dpo"
+    "rosieyzh/llama3.1-8b-uf-sft"
+    "rosieyzh/qwen2.5-7b-uf-sft"
+    "rosieyzh/llama3.1-8b-uf-dpo"
+    "rosieyzh/qwen2.5-7b-uf-dpo"
+    "rosieyzh/llama3.1-8b-hh-hf-dpo"
+)
 
-# Activate conda environment (optional)
-conda activate jennlms
-conda deactivate
-conda activate jennlms
+# Map paths to model names (based on whether it's llama or qwen)
+MODEL_NAMES=(
+    "llama-instruct"  # llama3.1-8b-hh-hf-sft
+    "qwen-instruct"   # qwen2.5-7b-hh-hf-sft
+    "qwen-instruct"   # qwen2.5-7b-hh-hf-dpo
+    "llama-instruct"  # llama3.1-8b-uf-sft
+    "qwen-instruct"   # qwen2.5-7b-uf-sft
+    "llama-instruct"  # llama3.1-8b-uf-dpo
+    "qwen-instruct"   # qwen2.5-7b-uf-dpo
+    "llama-instruct"  # llama3.1-8b-hh-hf-dpo
+)
 
-NAMES=("qwen-instruct" "llama-instruct" "gemma-instruct")
-PATHS=("Qwen/Qwen2.5-7B-Instruct" "meta-llama/Meta-Llama-3.1-8B-Instruct" "google/gemma-2-9b-it")
+# Get current model based on array task ID
+MODEL_PATH=${MODEL_PATHS[$SLURM_ARRAY_TASK_ID]}
+MODEL_NAME=${MODEL_NAMES[$SLURM_ARRAY_TASK_ID]}
 
-python run-experiments.py\
-  --task="literal_semantics"\
-  --model_type="hf"\
-  --model_name="${NAMES[$SLURM_ARRAY_TASK_ID]}"\
-  --model_path="${PATHS[$SLURM_ARRAY_TASK_ID]}"\
-  --batch_size=128\
-  --vignette_scale="5stars"
+echo "======================================"
+echo "Running Configuration:"
+echo "  Array Task ID: $SLURM_ARRAY_TASK_ID"
+echo "  Model Name: $MODEL_NAME"
+echo "  Model Path: $MODEL_PATH"
+echo "======================================"
+
+# Source API keys
+source ../export_keys_mats.sh
+
+# Run the experiment
+uv run python run-expanded-experiments.py \
+    --model_type="hf" \
+    --model_name="$MODEL_NAME" \
+    --model_path="$MODEL_PATH" \
+    --batch_size=56 \
+    --utterances_file="../llm-output/generated_utterances/utterances-openai-reasoner-low.csv"

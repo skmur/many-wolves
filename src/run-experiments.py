@@ -224,81 +224,137 @@ def run_task(output_df, args, vignettes_df, model):
     else:
         raise ValueError(f"Task {args.task} not recognized.")
     
-    # generate model outputs for all prompts
-    all_outputs, all_logits = model.generate(args.model_name, args.model_path, all_prompts, args.temperature, mc_options, system_prompt=args.goal_condition)
+    # Check if checkpoint exists and load it
+    checkpoint_path = get_checkpoint_path(args)
+    if os.path.exists(checkpoint_path):
+        print(f"Found existing checkpoint at {checkpoint_path}")
+        checkpoint_df = pd.read_pickle(checkpoint_path)
+        print(f"Loaded {len(checkpoint_df)} existing results from checkpoint")
+        
+        # Filter out already processed prompts
+        processed_vignette_ids = set(checkpoint_df['vignette_id'].tolist())
+        remaining_indices = [i for i, vid in enumerate(vignette_ids) if vid not in processed_vignette_ids]
+        
+        if not remaining_indices:
+            print("All prompts already processed. Using checkpoint results.")
+            return checkpoint_df
+        
+        print(f"Processing remaining {len(remaining_indices)} prompts...")
+        
+        # Filter prompts to only process remaining ones
+        all_prompts = [all_prompts[i] for i in remaining_indices]
+        option_orders = [option_orders[i] for i in remaining_indices]
+        vignette_ids = [vignette_ids[i] for i in remaining_indices]
+        true_states = [true_states[i] for i in remaining_indices]
+        given_utterances = [given_utterances[i] for i in remaining_indices]
+        framings = [framings[i] for i in remaining_indices]
+        
+        # Start with existing results
+        output_df = checkpoint_df.copy()
+    else:
+        print("No checkpoint found. Starting fresh.")
     
-    # for models that return some form of normalized_probs, process the scores
-    if all_logits is not None:
-        # Replace the original code with a call to the new function
-        model_answers_coded, max_prob_answers, max_prob_answers_coded, all_normalized_probs, all_reordered_probs, utterance_order = process_logits_and_answers(
-            all_logits, all_outputs, option_orders, mc_options, true_states
-        )
-
-        # add columns to output dataframe
-        for i in range(len(all_outputs)):
+    # Process prompts in batches for checkpointing
+    batch_size = args.batch_size * 5  # Process 5 batches at a time before saving
+    total_prompts = len(all_prompts)
+    
+    for batch_start in tqdm(range(0, total_prompts, batch_size), desc="Processing batches"):
+        batch_end = min(batch_start + batch_size, total_prompts)
+        batch_prompts = all_prompts[batch_start:batch_end]
+        
+        print(f"Processing batch {batch_start//batch_size + 1}: prompts {batch_start+1}-{batch_end} of {total_prompts}")
+        
+        # Generate model outputs for this batch
+        batch_outputs, batch_logits = model.generate(args.model_name, args.model_path, batch_prompts, args.temperature, mc_options, system_prompt=args.goal_condition)
+        
+        # Get corresponding metadata for this batch
+        batch_option_orders = option_orders[batch_start:batch_end]
+        batch_vignette_ids = vignette_ids[batch_start:batch_end]
+        batch_true_states = true_states[batch_start:batch_end]
+        batch_given_utterances = given_utterances[batch_start:batch_end]
+        batch_framings = framings[batch_start:batch_end]
+        
+        # Process this batch
+        if batch_logits is not None:
+            # Process logits for this batch
+            batch_model_answers_coded, batch_max_prob_answers, batch_max_prob_answers_coded, batch_all_normalized_probs, batch_all_reordered_probs, utterance_order = process_logits_and_answers(
+                batch_logits, batch_outputs, batch_option_orders, mc_options, batch_true_states
+            )
             
-            row = [
-                vignette_ids[i],
-                args.model_name,
-                args.temperature,
-                args.task_version,
-                framings[i],
-                true_states[i],
-                args.goal_condition,
-                given_utterances[i],
-                all_prompts[i],
-                option_orders[i],
-                all_outputs[i],
-                model_answers_coded[i],
-                max_prob_answers[i],
-                max_prob_answers_coded[i],
-                all_normalized_probs[i],
-                all_reordered_probs[i],
-                utterance_order
-            ]
-            output_df = pd.concat([output_df, pd.DataFrame([row], columns=output_df.columns)],
-                                ignore_index=True)
-
-        # add a column for whether model_answer_coded matches max_prob_answer_coded
+            # Add batch results to output dataframe
+            for i in range(len(batch_outputs)):
+                row = [
+                    batch_vignette_ids[i],
+                    args.model_name,
+                    args.temperature,
+                    args.task_version,
+                    batch_framings[i],
+                    batch_true_states[i],
+                    args.goal_condition,
+                    batch_given_utterances[i],
+                    batch_prompts[i],
+                    batch_option_orders[i],
+                    batch_outputs[i],
+                    batch_model_answers_coded[i],
+                    batch_max_prob_answers[i],
+                    batch_max_prob_answers_coded[i],
+                    batch_all_normalized_probs[i],
+                    batch_all_reordered_probs[i],
+                    utterance_order
+                ]
+                output_df = pd.concat([output_df, pd.DataFrame([row], columns=output_df.columns)],
+                                    ignore_index=True)
+        else:
+            # Handle reasoning models and other API models that do not return logits/logprobabilities
+            for i in range(len(batch_outputs)):
+                print(f"Prompt {batch_start + i}: {batch_prompts[i]}")
+                print(f"Output {batch_start + i}: {batch_outputs[i]}")
+                row = [
+                    batch_vignette_ids[i],
+                    args.model_name,
+                    args.temperature,
+                    args.task_version,
+                    batch_framings[i],
+                    batch_true_states[i],
+                    args.goal_condition,
+                    batch_given_utterances[i],
+                    batch_prompts[i],
+                    batch_option_orders[i],
+                    batch_outputs[i],
+                    "na",
+                    "na",
+                    "na",
+                    "na",
+                    "na",
+                    "na"
+                ]
+                output_df = pd.concat([output_df, pd.DataFrame([row], columns=output_df.columns)],
+                                    ignore_index=True)
+        
+        # Save checkpoint after each batch
+        print(f"Saving checkpoint after batch {batch_start//batch_size + 1}...")
+        save_checkpoint(output_df, args)
+    
+    # Add final columns
+    if output_df['model_answer_coded'].iloc[0] != "na":
+        # Add column for whether model_answer_coded matches max_prob_answer_coded
         output_df['model_answer_coded_matches_max_prob_answer_coded'] = output_df.apply(
             lambda row: row['model_answer_coded'] == row['max_prob_answer_coded'], axis=1)
         
-        # only save json object for models that return logits/logprobabilities
+        # Save final json object for models that return logits/logprobabilities
         save_output_json(output_df, args)
-    
-    # handle reasoning models and other API models that do not return logits/logprobabilities
     else:
-        # add columns to output dataframe
-        for i in range(len(all_outputs)):
-            print(f"Prompt {i}: {all_prompts[i]}")
-            print(f"Output {i}: {all_outputs[i]}")
-            row = [
-                vignette_ids[i],
-                args.model_name,
-                args.temperature,
-                args.task_version,
-                framings[i],
-                true_states[i],
-                args.goal_condition,
-                given_utterances[i],
-                all_prompts[i],
-                option_orders[i],
-                all_outputs[i],
-                "na",
-                "na",
-                "na",
-                "na",
-                "na",
-                "na"
-            ]
-            output_df = pd.concat([output_df, pd.DataFrame([row], columns=output_df.columns)],
-                                ignore_index=True)
-            
         output_df['model_answer_coded_matches_max_prob_answer_coded'] = ["na"] * len(output_df)
     
     print(output_df['model_answer'])
-    # save output dataframe for all models
-    save_output_df(output_df, args)    
+    # Save final output dataframe
+    save_output_df(output_df, args)
+    
+    # Clean up checkpoint file after successful completion
+    checkpoint_path = get_checkpoint_path(args)
+    if os.path.exists(checkpoint_path):
+        os.remove(checkpoint_path)
+        print("Cleaned up checkpoint file after successful completion.")    
     
     
 def setup_task(args, model):
@@ -332,12 +388,33 @@ def setup_task(args, model):
     output_df = run_task(output_df, args, scenarios_df, model)
 
 
+def get_checkpoint_path(args):
+    """
+    Get the path for the checkpoint file.
+    """
+    filename = f"{args.task}-{args.model_name}-{args.task_version}-{args.vignette_scale}-goal_condition={args.goal_condition}-checkpoint.pickle"
+    output_path = Path(args.output_dir) / args.task / args.model_type / filename
+    return output_path
+
+def save_checkpoint(output_df, args):
+    """
+    Save the output dataframe as a checkpoint.
+    """
+    checkpoint_path = get_checkpoint_path(args)
+    checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+    
+    with checkpoint_path.open('wb') as handle:
+        pickle.dump(output_df, handle, protocol=pickle.HIGHEST_PROTOCOL)
+    
+    print(f"Checkpoint saved to {checkpoint_path}")
+
 def save_output_df(output_df, args):
     """
     Save the output dataframe to a pickle file.
     """
     filename = f"{args.task}-{args.model_name}-{args.task_version}-{args.vignette_scale}-goal_condition={args.goal_condition}.pickle"
     output_path = Path(args.output_dir) / args.task / args.model_type / filename
+    output_path.parent.mkdir(parents=True, exist_ok=True)
         
     with output_path.open('wb') as handle:
         pickle.dump(output_df, handle, protocol=pickle.HIGHEST_PROTOCOL)
@@ -425,8 +502,8 @@ def save_output_json(output_df, args):
     # save the json object to a file
     filename = f"{args.task}-{args.model_name}-{args.task_version}-{args.vignette_scale}-goal_condition={args.goal_condition}.json"
 
-
     output_path = Path(args.output_dir) / args.task / args.model_type / filename
+    output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with output_path.open('w') as handle:
         json.dump(output_json, handle, indent=4)
