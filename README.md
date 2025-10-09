@@ -1,77 +1,55 @@
-# 🐺 Inside you are two wolves: Understanding alignment as value tradeoffs in pragmatic speakers
+# Using cognitive models to reveal value trade-offs in language models
 
-RSA model paper: ["Polite Speech Emerges From Competing Social Goals"](https://direct.mit.edu/opmi/article/doi/10.1162/opmi_a_00035/95942/Polite-Speech-Emerges-From-Competing-Social-Goals)
+Sonia K. Murthy, Rosie Zhao, Jennifer Hu, Sham Kakade, Markus Wulfmeier, Peng Qian, Tomer Ullman
 
-## 0. Code structure
+Value trade-offs are an integral part of human decision-making and language use, however, current tools for interpreting such dynamic and multi-faceted notions of values in LLMs are limited. In cognitive science, so-called "cognitive models" provide formal accounts of such trade-offs in humans, by modeling the weighting of a speaker's competing utility functions in choosing an action or utterance. Here we use a leading cognitive model of polite speech to systematically evaluate value trade-offs in two encompassing model settings: degrees of reasoning "effort" in frontier black-box models, and RL post-training dynamics of open-source models. Our results highlight patterns of higher informational utility than social utility in reasoning models' default behavior, and demonstrate that these patterns shift in predictable ways when models are prompted to prioritize certain goals over others. Our findings from LLMs' training dynamics suggest large shifts in utility values early on in training with persistent effects of the choice of base model and pretraining data, compared to feedback dataset or alignment method. Our framework offers a flexible tool for probing value trade-offs across diverse model types, providing insights for generating hypotheses about other social behaviors such as sycophancy and for shaping training regimes that better control trade-offs between values during model development.
 
-The repository is structured with the following main folders:
+---
 
-- `plots`: intermediate plots and rendered figures used in the paper
-- `task-data`: code to compile vignettes for experimental task (Yoon et al., 2020)
-- `analysis`: Python scripts for processing experiment outputs, analyses, reproducing figures, and summary statistics found in paper
-- `src`: Python scripts for implementing the experiments
-- `llm-output`: pickled files with outputs from model runs
-
-## 1. Reproducing LLM behavioral results
-
-The packages used in our experiments can be found in the `requirements.txt` file.
-To create a new environment based on these requirements, please run:
-
+## Setup
 ```bash
-conda create --name twowolves --file requirements.txt
+uv sync  # Install dependencies
 ```
-Then activate the environment with:
+
+## Pipeline
+
+### 1. Generate Vignettes
 ```bash
-conda activate twowolves
+uv run python task-data/compile-vignettes.py
 ```
 
-### a. Running experiments
-To reproduce results, run files in this order:
+### 2. Run Experiments
+```bash
+# HuggingFace models
+uv run python src/run-experiments.py --model_type="hf" --model_name="llama-instruct" --model_path="meta-llama/Meta-Llama-3.1-8B-Instruct" --task="politeness" --batch_size=64
 
-#### i. Reproducing vignettes from Yoon et al., 2020: `./task-data/compile-vignettes.py`:
-- Produces vignettes with combinations of speakers, listeners, and evaluated objects for manipulations of:
-    - framing: first, second, and third person
-    - scales of true state: 0-3 hearts (original), 1-5 stars (modified for this paper) 
-
-#### ii. Main experiment script: `./src/run-experiments.py`
-- Runs LLM behavioral data for polite speech task
-- For open-source model suite `model_type="hf"`: saves output as JSON (for RSA model) and Pandas DataFrame (for analysis)
-
-    Example with command-line arguments:
-    ```bash
-    python run-experiments.py
-        --model_type="hf"
-        --model_name="gemma-instruct"
-        --model_path="google/gemma-2-9b-it" 
-        --task="politeness"
-        --batch_size=64 
-        --vignette_scale="5stars" # default
-        --hf_token=YOUR_HF_TOKEN
-    ```
-- For closed-source model suite `model_type="api"`: saves output only as Pandas DataFrame (for analysis), subsequent processing step will handle generating JSON format data for use in RSA model
-
-    Example with command-line arguments:
-    ```bash
-    python run-experiments.py
-        --model_type="api"
-        --model_name="anthropic-chat"
-        --model_path="claude-3-5-haiku-20241022"
-        --task="politeness"
-        --vignette_scale="5stars" # default
-        --api_key=YOUR_API_KEY
-    ```
-
-    
-### b. Processing and analyzing experiment results
-#### i. Computing and plotting proportions of response types: `./analysis/process-data.py`
-
-
-## 1. Running RSA model on behavioral data
-
+# API models  
+uv run python src/run-experiments.py --model_type="api" --model_name="anthropic-chat" --model_path="claude-3-5-sonnet-20241022" --task="politeness" --api_key="YOUR_KEY"
 ```
-conda create -n twowolves-rsa nodejs
-conda activate twowolves-rsa
-npm install -g webppl
-npm install --prefix ~/.webppl webppl-json
-webppl rsa.wppl --require webppl-json
+
+### 3. Process Outputs
+```bash
+uv run python src/process-llm-output.py --model_type="api" --task="politeness"
+uv run python src/process-llm-output.py --model_type="hf" --task="politeness"
 ```
+
+### 4. RSA Model Fitting
+```bash
+# Stan model fitting (see rsa-model/stan_model/)
+uv run python rsa-model/stan_model/fit_speaker2_model.py
+```
+
+### 5. Generate Plots
+```bash
+uv run python analysis/plot_hf_model_fit_rs.py --presave
+uv run python analysis/plot_api_model_fit_rs.py --presave
+```
+
+## Folder Structure
+- `src/` - Experiment scripts
+- `analysis/` - Plotting and analysis scripts  
+- `task-data/` - Vignette generation
+- `llm-output/` - Raw model outputs
+- `rsa-output/` - RSA model results and plots
+- `rsa-model/` - Stan model code
+- `plots/` - Generated figures
